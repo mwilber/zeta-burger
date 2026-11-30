@@ -4,9 +4,9 @@ import type { LevelConfig } from './level-config.js';
 import type { Pad, Solid, Point } from './world.js';
 
 export const SKILLS = {
-  casual: { name: 'Casual', orders: 4, arrivalMin: 12, arrivalMax: 22, tipRate: .06 },
-  normal: { name: 'Normal', orders: 6, arrivalMin: 8, arrivalMax: 16, tipRate: .08 },
-  expert: { name: 'Expert', orders: 8, arrivalMin: 5, arrivalMax: 10, tipRate: .12 },
+  casual: { name: 'Side Gig', orders: 4, arrivalMin: 12, arrivalMax: 22, tipRate: .06 },
+  normal: { name: 'Full Time', orders: 6, arrivalMin: 8, arrivalMax: 16, tipRate: .08 },
+  expert: { name: 'Lifer', orders: 6, arrivalMin: 5, arrivalMax: 10, tipRate: .12 },
   tester: { name: 'Tester', orders: 1, arrivalMin: 8, arrivalMax: 16, tipRate: .08 }
 } as const;
 export type Skill = keyof typeof SKILLS;
@@ -14,6 +14,7 @@ export interface Level {
   number: number;
   id: string;
   name: string;
+  skillLevel: LevelConfig['skillLevel'];
   theme: string;
   assets?: LevelConfig['assets'];
   gravity: number;
@@ -39,6 +40,7 @@ export interface Level {
 export function createLevel(config: LevelConfig, options: { editing?: boolean } = {}): Level {
   const fail = (message: string): never => { throw new Error(`Level ${config.number}: ${message}`); };
   if (!Number.isInteger(config.number) || config.number < 1) fail('number must be a positive integer');
+  if (![1, 2, 3].includes(config.skillLevel)) fail('skillLevel must be 1, 2, or 3');
   if (!Number.isFinite(config.gravity) || config.gravity < 0) fail('gravity must be a finite nonnegative number');
   if (config.current && (![config.current.speed, config.current.period, config.current.drag].every(Number.isFinite)
     || config.current.speed < 0 || config.current.period <= 0 || config.current.drag <= 0)) fail('invalid current');
@@ -107,7 +109,7 @@ export function createLevel(config: LevelConfig, options: { editing?: boolean } 
   const pads = config.pads.map(createPad);
   return { ...config, gravityWell: config.blackHole ?? config.star, structures, pads, padCount: pads.length, solids: createSolids(pads, structures), destinations };
 }
-/** Configuration array order controls selection and progression; numbers stay stable for assets. */
+/** Preserve the development order; numbers stay stable for assets. */
 export function createLevels(configs: LevelConfig[]): Level[] {
   const levels = configs.map(config => createLevel(config));
   if (!levels.length) throw new Error('At least one level must be configured');
@@ -117,6 +119,29 @@ export function createLevels(configs: LevelConfig[]): Level[] {
   return levels;
 }
 export const LEVELS: Level[] = createLevels(LEVEL_CONFIG);
+const LEVEL_SKILL_COUNTS = {
+  casual: [3, 3, 0],
+  normal: [2, 2, 2],
+  expert: [1, 2, 3]
+} as const;
+
+/** Select without replacement, with skill-specific openers and easier tiers first. */
+export function selectGameLevels(skill: Skill, levels: Level[] = LEVELS, random: () => number = Math.random): Level[] {
+  if (skill === 'tester') return [...levels];
+  const openingLevel = skill === 'expert' ? undefined : levels.find(level => level.id === 'luna' && level.skillLevel === 1);
+  if (skill !== 'expert' && !openingLevel) throw new Error('Side Gig and Full Time games require Luna at skill level 1');
+  return LEVEL_SKILL_COUNTS[skill].flatMap((count, index) => {
+    const reserved = index === 0 && openingLevel ? [openingLevel] : [];
+    const tier = levels.filter(level => level.skillLevel === index + 1 && level.id !== 'luna');
+    if (tier.length + reserved.length < count) throw new Error(`Skill level ${index + 1} needs at least ${count} eligible levels`);
+    for (let i = tier.length - 1; i > 0; i--) {
+      const j = Math.floor(random() * (i + 1));
+      [tier[i], tier[j]] = [tier[j], tier[i]];
+    }
+    return [...reserved, ...tier.slice(0, count - reserved.length)];
+  });
+}
+
 export function nextLevel(current: Pick<Level, 'id'>, levels: Level[] = LEVELS): Level | undefined {
   const index = levels.findIndex(level => level.id === current.id);
   return index < 0 ? undefined : levels[index + 1];

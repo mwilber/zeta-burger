@@ -121,6 +121,8 @@ function seek(game, x, y, landId = null) {
 }
 for (const target of level.destinations) test(`fly across the skyline to pad ${target} and return to the restaurant without losing a life`, () => {
   const game = playing(() => (target - .5) / 5);
+  // Exercise this specific flight route independently of destination shuffling.
+  game.orders[0].target = target;
   const restaurant = level.pads.find(p => p.id === level.restaurant), rx = restaurant.x + restaurant.width / 2;
   seek(game, 640, 110); seek(game, rx, 110); seek(game, rx, restaurant.y - 80); seek(game, rx, restaurant.y - PHYSICS.footY, restaurant.id);
   for (let i = 0; i < 10 * 120 && !game.order; i++) game.step(dt, idle);
