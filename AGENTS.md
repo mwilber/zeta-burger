@@ -13,6 +13,12 @@ available in Tester and Design modes.
 Keep existing level numbers, IDs, and asset filenames stable when reordering.
 The current order is Avalanche (13), Blizzard (12), Srormfront (11), Grotto (10), Freeman (9), Megalopolis (8), Abyss (7), Event Horizon (6), Zero G (5), Trick Or Treat (4), Obsession (3), Meteor Shower (2), then Luna (1).
 
+At level start, precompute `Game.deliverySequence` from shuffled rounds of the
+delivery pad IDs, excluding the restaurant. Append rounds and truncate to the
+selected skill's order count. Each delivery pad receives one order per complete
+round before any pad repeats in the next round; scheduled orders follow this
+sequence. Rebuild it for every level start or restart.
+
 All levels fuel at the restaurant; dedicated fuel pads are removed. Hold F or
 hold the visible right-side mobile FUEL button while docked to buy fuel. Pumping
 stops on release, takeoff, a full tank, or insufficient funds. `REFUELING` in

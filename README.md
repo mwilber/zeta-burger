@@ -97,6 +97,8 @@ Start floating at the **top center of the play field**, with no initial drift an
 
 Each level begins with a fixed schedule of orders. The first order always arrives **five seconds after the level starts**, with its tip countdown beginning on arrival. Later orders arrive at random intervals measured from the previous arrival, even while another order is aboard. Every order starts its own **$5–$10** tip countdown on arrival; waiting and onboard orders lose tip value independently. Current tips hover above the package icons in flight and at the restaurant; the dispatch strip shows every active order. Negative tips subtract from your bank on delivery.
 
+Delivery destinations are planned at level start in `Game.deliverySequence`. Each round shuffles all delivery pad IDs (excluding the restaurant), and rounds are appended until the selected skill's order count is reached, trimming the final round if necessary. No delivery pad repeats within a round, so every pad receives an order before a new round begins. Orders follow this fixed sequence; restarting or advancing to another level builds a new sequence.
+
 | Skill | Total orders | Arrival interval | Tip decrease |
 | --- | --- | --- | --- |
 | Casual | 4 | 12–22 seconds | $0.06/second |
