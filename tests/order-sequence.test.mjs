@@ -41,7 +41,7 @@ test('orders are picked up and delivered in the precomputed sequence with noncon
   const level = createLevel(config), game = new Game(seededRandom(39), level);
   game.start('expert');
   const sequence = [...game.deliverySequence];
-  for (const id of level.destinations) assert.equal(sequence.filter(target => target === id).length, 4);
+  for (const id of level.destinations) assert.equal(sequence.filter(target => target === id).length, SKILLS.expert.orders / level.destinations.length);
   for (const order of game.orders) order.status = 'waiting';
   for (const target of sequence) {
     game.ship.landed = level.restaurant; game.servicedPad = null; game.dwell = game.serviceDelay;

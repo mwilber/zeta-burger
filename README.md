@@ -103,7 +103,7 @@ Delivery destinations are planned at level start in `Game.deliverySequence`. Eac
 | --- | --- | --- | --- |
 | Casual | 4 | 12–22 seconds | $0.06/second |
 | Normal | 6 | 8–16 seconds | $0.08/second |
-| Expert | 8 | 5–10 seconds | $0.12/second |
+| Expert | 6 | 5–10 seconds | $0.12/second |
 | Tester | 1 | First order at 5 seconds; no later arrivals | $0.08/second |
 
 The level ends when all orders are delivered, or when all scheduled orders have arrived and **every undelivered tip would leave your bank below zero** (`bank + tip < 0`). Your savings cover negative tips: with $9.38 in the bank, a tip of −$9.38 is still affordable; a lower tip is not. The shift continues while any remaining delivery is affordable or orders are still incoming. Losing the shift displays **“You’re fired!”**. Choose a skill before starting: Casual, Normal, and Expert select six random levels, with easier levels first. Completing all deliveries automatically starts the next level in that game's lineup without a result dialog. The result screen appears after the sixth level or a failed shift and shows the end reason and delivered/total progress. Tester retains direct level selection and development-order progression.
