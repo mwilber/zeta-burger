@@ -1,7 +1,7 @@
 import { Game, PHYSICS, FUEL, START_DELAY } from './engine.js';
 import type { Controls, Phase } from './engine.js';
-import { LEVELS, SKILLS, nextLevel } from './levels.js';
-import type { Skill } from './levels.js';
+import { LEVELS, SKILLS, nextLevel, selectGameLevels } from './levels.js';
+import type { Level, Skill } from './levels.js';
 import { Renderer } from './renderer.js';
 import { Sound } from './audio.js';
 import { LevelEditor } from './level-editor.js';
@@ -31,6 +31,9 @@ for (const level of LEVELS) levelSelect.add(new Option(`${level.number} · ${lev
 get('level-picker').hidden = LEVELS.length === 1;
 let starting = false;
 let advanceFailed = false;
+let gameLevels: Level[] = [];
+interface StartAttempt { level: Level; levels: Level[]; skill: Skill; continuing: boolean; designMode: boolean }
+let failedStart: StartAttempt | undefined;
 levelSelect.addEventListener('change', () => {
   if (editor.active) { editor.open(levelSelect.value); return; }
   if (game.designMode && !starting) { void start(); return; }
@@ -111,22 +114,36 @@ get('editor').addEventListener('click', () => {
 });
 async function start(continuing = false, designMode = game.designMode) {
   if (starting) return;
-  let level;
-  try { level = editor.levelForPlay(levelSelect.value) ?? LEVELS.find(level => level.id === levelSelect.value)!; }
+  let attempt = continuing ? failedStart : undefined;
+  try {
+    if (!attempt) {
+      const skill = continuing ? game.skill : skillSelect.value as Skill;
+      const levels = continuing ? gameLevels : designMode ? [] : skill === 'tester' ? LEVELS
+        : selectGameLevels(skill).map(level => editor.levelForPlay(level.id) ?? level);
+      const selected = continuing ? nextLevel(game.level, levels)
+        : !designMode && skill !== 'tester' ? levels[0]
+        : editor.levelForPlay(levelSelect.value) ?? LEVELS.find(level => level.id === levelSelect.value);
+      if (!selected) return;
+      const level = editor.levelForPlay(selected.id) ?? selected;
+      attempt = { level, levels, skill, continuing, designMode };
+    }
+  }
   catch { toast('This draft needs a restaurant and a delivery platform. Open the editor to finish it.'); return; }
-  const skill = continuing ? game.skill : skillSelect.value as Skill;
+  const { level, levels, skill, continuing: carryBank, designMode: designing } = attempt;
+  levelSelect.value = level.id;
   advanceFailed = false;
   starting = true; updateHud();
   const loaded = await renderer.setLevel(level);
   starting = false;
-  if (!loaded) { advanceFailed = true; toast(`Could not load ${level.name} artwork. Retry to continue.`); updateHud(); return; }
-  sound.stopAll(continuing);
-  game.start(skill, level, { carryBank: continuing, designMode }); resetInputs(); overlay.hidden = true;
+  if (!loaded) { failedStart = attempt; advanceFailed = true; toast(`Could not load ${level.name} artwork. Retry to continue.`); updateHud(); return; }
+  failedStart = undefined; gameLevels = levels;
+  sound.stopAll(carryBank);
+  game.start(skill, level, { carryBank, designMode: designing }); resetInputs(); overlay.hidden = true;
   accumulator = 0; last = performance.now(); renderer.particles = [];
-  toast(designMode ? 'Design mode · Saucer idle, tips frozen, world running.' : continuing ? `${level.name} is about to begin…` : 'Your shift is about to begin…');
-  if (continuing && (document.hidden || dialog.open)) {
+  toast(designing ? 'Design mode · Saucer idle, tips frozen, world running.' : carryBank ? `${level.name} is about to begin…` : 'Your shift is about to begin…');
+  if (carryBank && (document.hidden || dialog.open)) {
     game.pause(); sound.stopAll(); helpPaused = dialog.open;
-  } else if (!designMode) playStartJingle(continuing);
+  } else if (!designing) playStartJingle(carryBank);
   stage.focus({ preventScroll: true }); updateHud();
 }
 function playStartJingle(keepSpeech = false) {
@@ -147,7 +164,7 @@ function openHelp() {
 }
 get('help').addEventListener('click', openHelp);
 designButton.addEventListener('click', () => { void start(false, !game.designMode); });
-skillSelect.addEventListener('change', () => { if (game.designMode && !starting) void start(); });
+skillSelect.addEventListener('change', () => { if (game.designMode && !starting) void start(); else updateHud(); });
 get('close-help').addEventListener('click', () => dialog.close());
 get('help-done').addEventListener('click', () => dialog.close());
 dialog.addEventListener('close', () => { if (helpPaused && game.phase === 'paused') pause(); helpPaused = false; });
@@ -196,6 +213,7 @@ function updateHud() {
   document.body.classList.toggle('touch-playing', touchActive);
   skillSelect.disabled = editor.active || starting || (!game.designMode && game.phase !== 'ready' && game.phase !== 'gameover');
   levelSelect.disabled = skillSelect.disabled;
+  get('level-picker').hidden = !editor.active && !game.designMode && skillSelect.value !== 'tester';
   designButton.disabled = starting || editor.active;
   get<HTMLButtonElement>('editor').disabled = starting;
   hud.pause.disabled = editor.active;
@@ -208,7 +226,8 @@ function updateHud() {
   text(get('world-name'), game.level.name.toUpperCase());
   const intro = document.querySelector<HTMLElement>('#intro-description');
   const cavern = game.level.structures.some(structure => structure.outline);
-  if (intro) text(intro, `${game.level.star ? 'Fly inside' : game.level.current ? 'Dive into' : 'Start above'} ${game.level.name}. Your first order arrives in 5 seconds. Deliver every order. Hold F at the restaurant to buy fuel, or hold the FUEL button on mobile.${game.level.storm?.precipitation === 'sleet' ? ' Abrupt gusts sweep white sleet across the alpine stations. Dodge ship-sized snowflakes falling slowly from the sky; they can hit your hull or gear even while docked.' : game.level.storm ? ' Abrupt gusts push your saucer through heavy rain. Watch for arcs and accelerating zaps on landing pads: they warn of lightning 3.5 seconds ahead. Stay landed for immunity, or clear the bolt before it strikes.' : game.level.boulders ? ' Fly between the mountains and land on their numbered ledges. Giant boulders bounce and roll downhill, then break apart at the valley floor. Landing stops new boulders on your side; rocks already rolling remain dangerous.' : cavern ? ' Pick up burgers outside, then enter the mountain. Follow the passages around the central boulders; cavern walls are solid. Only numbered pads allow landing.' : game.level.structures.length ? ' Tall towers block the city. Fly above the skyline, then descend onto numbered rooftop and balcony pads.' : game.level.current ? ' The ocean current carries you and the stations left and right. Match the drifting pad and dock for safety from fish.' : game.level.star ? ' Named for Freeman Dyson, this sphere surrounds a central star with a gentler gravitational pull. Keep clear of its bright surface. Land on any pad to stop the pull.' : game.level.blackHole ? ' The central black hole pulls harder up close. Stay on the outer rim; crossing the event horizon destroys your saucer. Land on any pad to stop the pull.' : game.level.gravity === 0 ? ' No gravity: use thrust to brake. Hold Down on a moving pad for 250 ms to clamp.' : ''}${game.level.fallingObstacleLimit ? ' Watch for falling obstacles!' : ''}${game.level.seekerCount && !game.level.current ? ' Seekers hunt you in flight. Land on any pad for safety.' : ''}`);
+  if (intro && game.phase === 'ready' && skillSelect.value !== 'tester') text(intro, 'Play six randomly selected levels, with easier levels first. Choose your skill above to set the mix. Your first order arrives 5 seconds after each level starts. Deliver every order. Hold F at the restaurant to buy fuel, or hold the FUEL button on mobile.');
+  else if (intro) text(intro, `${game.level.star ? 'Fly inside' : game.level.current ? 'Dive into' : 'Start above'} ${game.level.name}. Your first order arrives in 5 seconds. Deliver every order. Hold F at the restaurant to buy fuel, or hold the FUEL button on mobile.${game.level.storm?.precipitation === 'sleet' ? ' Abrupt gusts sweep white sleet across the alpine stations. Dodge ship-sized snowflakes falling slowly from the sky; they can hit your hull or gear even while docked.' : game.level.storm ? ' Abrupt gusts push your saucer through heavy rain. Watch for arcs and accelerating zaps on landing pads: they warn of lightning 3.5 seconds ahead. Stay landed for immunity, or clear the bolt before it strikes.' : game.level.boulders ? ' Fly between the mountains and land on their numbered ledges. Giant boulders bounce and roll downhill, then break apart at the valley floor. Landing stops new boulders on your side; rocks already rolling remain dangerous.' : cavern ? ' Pick up burgers outside, then enter the mountain. Follow the passages around the central boulders; cavern walls are solid. Only numbered pads allow landing.' : game.level.structures.length ? ' Tall towers block the city. Fly above the skyline, then descend onto numbered rooftop and balcony pads.' : game.level.current ? ' The ocean current carries you and the stations left and right. Match the drifting pad and dock for safety from fish.' : game.level.star ? ' Named for Freeman Dyson, this sphere surrounds a central star with a gentler gravitational pull. Keep clear of its bright surface. Land on any pad to stop the pull.' : game.level.blackHole ? ' The central black hole pulls harder up close. Stay on the outer rim; crossing the event horizon destroys your saucer. Land on any pad to stop the pull.' : game.level.gravity === 0 ? ' No gravity: use thrust to brake. Hold Down on a moving pad for 250 ms to clamp.' : ''}${game.level.fallingObstacleLimit ? ' Watch for falling obstacles!' : ''}${game.level.seekerCount && !game.level.current ? ' Seekers hunt you in flight. Land on any pad for safety.' : ''}`);
   text(get('help-dwell'), String(game.serviceDelay));
   text(get('help-restaurant'), `pad ${game.level.restaurant}`);
   text(get('help-gas'), `Land at the restaurant on pad ${game.level.restaurant} and hold F, or hold the FUEL button on the right on mobile. Fuel fills at ${pump.refillRate}% per second and costs ${money(pump.pricePerUnit * 10)} per 10% of the tank, deducted as you pump. Release to stop; pumping also stops when the tank is full or your bank runs out.`);
@@ -241,7 +260,7 @@ function updateHud() {
   text(hud.pause, game.phase === 'paused' ? '▷' : 'Ⅱ');
   if (editor.active) { overlay.hidden = true; previousPhase = game.phase; return; }
   if (game.phase !== previousPhase) {
-    const next = game.phase === 'gameover' && game.endReason === 'delivered' ? nextLevel(game.level) : undefined;
+    const next = game.phase === 'gameover' && game.endReason === 'delivered' ? nextLevel(game.level, gameLevels) : undefined;
     if (next && !advanceFailed) {
       // Keep the completed field visible while its successor loads, with no result dialog.
       overlay.hidden = true;
@@ -260,7 +279,7 @@ function updateHud() {
       const reason = game.endReason === 'delivered' ? 'Every order delivered. Final level complete!' : game.endReason === 'tips' ? 'No remaining tip can keep your bank at or above $0.' : 'Your last saucer was lost.';
       overlay.innerHTML = next && advanceFailed
         ? `<div class="overlay-card"><div class="card-tag">LEVEL COULD NOT LOAD</div><h2>${next.name} is waiting.</h2><p>Its artwork could not load. Retry to continue your game.</p><button class="primary-button" data-action="restart">RETRY NEXT LEVEL <span>→</span></button></div>`
-        : `<div class="overlay-card"><div class="card-tag">${game.endReason === 'delivered' ? 'GAME COMPLETE' : 'SHIFT ENDED'}</div><h2>${game.endReason === 'delivered' ? 'That’s a wrap, pilot.' : 'You’re fired!'}</h2><p>Level ${game.level.number} · ${game.level.name}<br>${reason}<br>${game.delivered}/${game.totalOrders} deliveries · Your bank: <b>${money(game.bank)}</b><br>Best shift: ${money(best)}</p><button class="primary-button" data-action="restart">REPLAY LEVEL <span>→</span></button><small class="intro-note">Choose your level and skill above for the next shift.</small></div>`;
+        : `<div class="overlay-card"><div class="card-tag">${game.endReason === 'delivered' ? 'GAME COMPLETE' : 'SHIFT ENDED'}</div><h2>${game.endReason === 'delivered' ? 'That’s a wrap, pilot.' : 'You’re fired!'}</h2><p>Level ${game.level.number} · ${game.level.name}<br>${reason}<br>${game.delivered}/${game.totalOrders} deliveries · Your bank: <b>${money(game.bank)}</b><br>Best shift: ${money(best)}</p><button class="primary-button" data-action="restart">NEW GAME <span>→</span></button><small class="intro-note">Choose your skill above. New games select a fresh set of six levels. Tester allows direct level selection.</small></div>`;
     }
   }
 }
@@ -275,7 +294,7 @@ function frame(now: number) {
   while (accumulator >= fixedStep) { game.step(fixedStep, input); accumulator -= fixedStep; }
   if (frozen) accumulator = 0;
   for (const event of game.events.splice(0)) {
-    if (event.type === 'gameover' && event.endReason === 'delivered' && nextLevel(game.level)) continue;
+    if (event.type === 'gameover' && event.endReason === 'delivered' && nextLevel(game.level, gameLevels)) continue;
     if (event.type !== 'gear' && event.type !== 'gameover' && event.type !== 'falling-obstacle-impact' && event.type !== 'lightning' && event.type !== 'lightning-arc') toast(event.message, event.type === 'arrival' || event.type === 'pickup' || event.type === 'delivery');
     renderer.burst(event); sound.play(event);
   }

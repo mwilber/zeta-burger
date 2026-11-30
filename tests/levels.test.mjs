@@ -2,11 +2,51 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { accessSync } from 'node:fs';
 import { LEVEL_CONFIG } from '../dist/src/level-config.js';
-import { LEVELS, createLevel, createLevels, nextLevel, levelAssetNames, levelAssetPath } from '../dist/src/levels.js';
+import { LEVELS, createLevel, createLevels, nextLevel, selectGameLevels, levelAssetNames, levelAssetPath } from '../dist/src/levels.js';
 import { Game, START_DELAY, PHYSICS } from '../dist/src/engine.js';
 
 const luna = LEVELS.find(level => level.id === 'luna');
 const copyConfig = () => structuredClone(LEVEL_CONFIG.find(level => level.id === 'luna'));
+
+test('every level has its assigned skill rating', () => {
+  assert.deepEqual(Object.fromEntries(LEVELS.map(level => [level.id, level.skillLevel])), {
+    avalanche: 3, blizzard: 3, srormfront: 2, grotto: 2, freeman: 2,
+    megalopolis: 1, abyss: 2, 'event-horizon': 3, 'zero-g': 1,
+    'trick-or-treat': 2, obsession: 3, 'meteor-shower': 2, luna: 1
+  });
+});
+
+test('games select six unique levels with the requested mix and easier tiers first', () => {
+  const original = [...LEVELS];
+  for (const [skill, expected] of Object.entries({ casual: [3, 3, 0], normal: [2, 2, 2], expert: [1, 2, 3] })) {
+    const selections = new Set(), orders = new Set();
+    for (let seed = 1; seed <= 100; seed++) {
+      let state = seed;
+      const random = () => { state = (Math.imul(state, 1664525) + 1013904223) >>> 0; return state / 2 ** 32; };
+      const levels = selectGameLevels(skill, LEVELS, random);
+      assert.equal(levels.length, 6);
+      assert.equal(new Set(levels.map(level => level.id)).size, 6);
+      assert.ok(levels.every(level => LEVELS.includes(level)));
+      assert.deepEqual([1, 2, 3].map(tier => levels.filter(level => level.skillLevel === tier).length), expected);
+      assert.deepEqual(levels.map(level => level.skillLevel), levels.map(level => level.skillLevel).sort());
+      for (let i = 0; i < levels.length; i++) assert.equal(nextLevel(levels[i], levels), levels[i + 1]);
+      selections.add(levels.map(level => level.id).sort().join(','));
+      orders.add(levels.filter(level => level.skillLevel === 2).map(level => level.id).join(','));
+    }
+    assert.ok(selections.size > 1, `${skill} varies the chosen levels`);
+    assert.ok(orders.size > 1, `${skill} varies the order within a tier`);
+  }
+  assert.deepEqual(LEVELS, original, 'selection preserves development order');
+});
+
+test('Tester preserves development progression and ratings reject missing or invalid values', () => {
+  assert.deepEqual(selectGameLevels('tester'), LEVELS);
+  assert.notEqual(selectGameLevels('tester'), LEVELS);
+  for (const skillLevel of [undefined, 0, 4, 1.5, '2', NaN]) {
+    assert.throws(() => createLevel({ ...copyConfig(), skillLevel }), /skillLevel/);
+  }
+  assert.throws(() => selectGameLevels('normal', LEVELS.filter(level => level.skillLevel !== 3)), /Skill level 3/);
+});
 
 test('configuration order controls progression regardless of level numbers', () => {
   const configs = [8, 1, 4].map(number => ({ ...copyConfig(), number, id: `world-${number}` }));

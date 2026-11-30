@@ -20,7 +20,7 @@ export class EditorDraft {
   constructor(config?: LevelConfig, number = Math.max(...LEVEL_CONFIG.map(level => level.number)) + 1) {
     this.isNew = !config;
     this.config = config ? clone(config) : {
-      number, id: `custom-${number}`, name: `Custom level ${number}`, theme: 'A new delivery route.',
+      number, id: `custom-${number}`, name: `Custom level ${number}`, skillLevel: 2, theme: 'A new delivery route.',
       gravity: 100, thrustScale: 1, start: { x: 640, y: 80 }, restaurant: 0,
       fallingObstacleLimit: 0, seekerCount: 0, structures: [], pads: [],
       assets: { background: 'background-1', effects: 'effects-1' }

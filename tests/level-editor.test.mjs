@@ -29,6 +29,7 @@ test('existing drafts isolate configuration and move the complete station and co
   assert.deepEqual(draft.config.pads.find(pad => pad.id === 1).motion, original.pads.find(pad => pad.id === 1).motion);
   assert.equal(exported(draft).number, original.number);
   assert.equal(exported(draft).id, original.id);
+  assert.equal(exported(draft).skillLevel, original.skillLevel);
 });
 
 test('platform counts preserve mandatory roles and exports reuse real assets beyond original IDs', () => {
@@ -57,6 +58,7 @@ test('blank drafts require a restaurant and delivery platform and support paid r
   const level = exported(draft), game = new Game(() => .5, level);
   assert.equal(level.number, Math.max(...LEVEL_CONFIG.map(level => level.number)) + 1);
   assert.equal(level.padCount, 2);
+  assert.equal(level.skillLevel, 2);
   assertAssetsExist(level);
   game.start('casual'); game.step(START_DELAY, noInput);
   game.ship = game.spawnAtStation(); game.bank = 1; game.fuel = 40;

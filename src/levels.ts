@@ -14,6 +14,7 @@ export interface Level {
   number: number;
   id: string;
   name: string;
+  skillLevel: LevelConfig['skillLevel'];
   theme: string;
   assets?: LevelConfig['assets'];
   gravity: number;
@@ -39,6 +40,7 @@ export interface Level {
 export function createLevel(config: LevelConfig, options: { editing?: boolean } = {}): Level {
   const fail = (message: string): never => { throw new Error(`Level ${config.number}: ${message}`); };
   if (!Number.isInteger(config.number) || config.number < 1) fail('number must be a positive integer');
+  if (![1, 2, 3].includes(config.skillLevel)) fail('skillLevel must be 1, 2, or 3');
   if (!Number.isFinite(config.gravity) || config.gravity < 0) fail('gravity must be a finite nonnegative number');
   if (config.current && (![config.current.speed, config.current.period, config.current.drag].every(Number.isFinite)
     || config.current.speed < 0 || config.current.period <= 0 || config.current.drag <= 0)) fail('invalid current');
@@ -107,7 +109,7 @@ export function createLevel(config: LevelConfig, options: { editing?: boolean } 
   const pads = config.pads.map(createPad);
   return { ...config, gravityWell: config.blackHole ?? config.star, structures, pads, padCount: pads.length, solids: createSolids(pads, structures), destinations };
 }
-/** Configuration array order controls selection and progression; numbers stay stable for assets. */
+/** Preserve the development order; numbers stay stable for assets. */
 export function createLevels(configs: LevelConfig[]): Level[] {
   const levels = configs.map(config => createLevel(config));
   if (!levels.length) throw new Error('At least one level must be configured');
@@ -117,6 +119,26 @@ export function createLevels(configs: LevelConfig[]): Level[] {
   return levels;
 }
 export const LEVELS: Level[] = createLevels(LEVEL_CONFIG);
+const LEVEL_SKILL_COUNTS = {
+  casual: [3, 3, 0],
+  normal: [2, 2, 2],
+  expert: [1, 2, 3]
+} as const;
+
+/** Select without replacement, shuffling within each tier so easier levels come first. */
+export function selectGameLevels(skill: Skill, levels: Level[] = LEVELS, random: () => number = Math.random): Level[] {
+  if (skill === 'tester') return [...levels];
+  return LEVEL_SKILL_COUNTS[skill].flatMap((count, index) => {
+    const tier = levels.filter(level => level.skillLevel === index + 1);
+    if (tier.length < count) throw new Error(`Skill level ${index + 1} needs at least ${count} levels`);
+    for (let i = tier.length - 1; i > 0; i--) {
+      const j = Math.floor(random() * (i + 1));
+      [tier[i], tier[j]] = [tier[j], tier[i]];
+    }
+    return tier.slice(0, count);
+  });
+}
+
 export function nextLevel(current: Pick<Level, 'id'>, levels: Level[] = LEVELS): Level | undefined {
   const index = levels.findIndex(level => level.id === current.id);
   return index < 0 ? undefined : levels[index + 1];

@@ -2,7 +2,12 @@
 
 During development, level order behaves like a LIFO stack: the newest level is
 played first. Prepend new levels to `LEVEL_CONFIG` in `src/level-config.ts`.
-The array controls the starting level, selector order, and automatic progression.
+The array controls the development selector and Tester progression. Casual,
+Normal, and Expert games select six unique levels at random, shuffled within
+ascending `skillLevel` tiers (1 = Casual, 2 = Normal, 3 = Expert). Their tier
+counts are respectively 3/3/0, 2/2/2, and 1/2/3. Keep a game's selected lineup
+through progression; a new game selects again. Direct level selection remains
+available in Tester and Design modes.
 Keep existing level numbers, IDs, and asset filenames stable when reordering.
 The current order is Avalanche (13), Blizzard (12), Srormfront (11), Grotto (10), Freeman (9), Megalopolis (8), Abyss (7), Event Horizon (6), Zero G (5), Trick Or Treat (4), Obsession (3), Meteor Shower (2), then Luna (1).
 
