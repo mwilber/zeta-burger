@@ -5,7 +5,9 @@ played first. Prepend new levels to `LEVEL_CONFIG` in `src/level-config.ts`.
 The array controls the development selector and Tester progression. Casual,
 Normal, and Expert games select six unique levels at random, shuffled within
 ascending `skillLevel` tiers (1 = Casual, 2 = Normal, 3 = Expert). Their tier
-counts are respectively 3/3/0, 2/2/2, and 1/2/3. Keep a game's selected lineup
+counts are respectively 3/3/0, 2/2/2, and 1/2/3. Casual and Normal always start
+with Luna; Expert selects its skill 1 opener from the other skill 1 levels.
+Keep a game's selected lineup
 through progression; a new game selects again. Direct level selection remains
 available in Tester and Design modes.
 Keep existing level numbers, IDs, and asset filenames stable when reordering.

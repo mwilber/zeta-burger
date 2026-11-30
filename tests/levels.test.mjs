@@ -27,6 +27,8 @@ test('games select six unique levels with the requested mix and easier tiers fir
       assert.equal(levels.length, 6);
       assert.equal(new Set(levels.map(level => level.id)).size, 6);
       assert.ok(levels.every(level => LEVELS.includes(level)));
+      if (skill === 'expert') assert.ok(!levels.some(level => level.id === 'luna'));
+      else assert.equal(levels[0].id, 'luna');
       assert.deepEqual([1, 2, 3].map(tier => levels.filter(level => level.skillLevel === tier).length), expected);
       assert.deepEqual(levels.map(level => level.skillLevel), levels.map(level => level.skillLevel).sort());
       for (let i = 0; i < levels.length; i++) assert.equal(nextLevel(levels[i], levels), levels[i + 1]);
@@ -37,6 +39,18 @@ test('games select six unique levels with the requested mix and easier tiers fir
     assert.ok(orders.size > 1, `${skill} varies the order within a tier`);
   }
   assert.deepEqual(LEVELS, original, 'selection preserves development order');
+});
+
+test('Normal and Expert can choose either non-Luna skill 1 level', () => {
+  for (const skill of ['normal', 'expert']) {
+    const candidates = [0, .999999].map(value => {
+      const levels = selectGameLevels(skill, LEVELS, () => value);
+      return levels[skill === 'normal' ? 1 : 0].id;
+    });
+    assert.deepEqual(new Set(candidates), new Set(['megalopolis', 'zero-g']));
+  }
+  const withoutLuna = LEVELS.filter(level => level.id !== 'luna');
+  for (const skill of ['casual', 'normal']) assert.throws(() => selectGameLevels(skill, withoutLuna), /require Luna/);
 });
 
 test('Tester preserves development progression and ratings reject missing or invalid values', () => {

@@ -197,6 +197,8 @@ Casual, Normal, and Expert games select **six unique levels at random** when a n
 | Normal | 2 | 2 | 2 |
 | Expert | 1 | 2 | 3 |
 
+Casual and Normal always start with **Luna**, which counts toward their skill 1 quota. Expert starts with a random skill 1 level other than Luna (**Megalopolis** or **Zero G**). Remaining levels are randomly selected and shuffled within their tiers.
+
 Skill 1 contains Megalopolis, Zero G, and Luna. Skill 2 contains Srormfront, Grotto, Freeman, Abyss, Trick Or Treat, and Meteor Shower. Skill 3 contains Avalanche, Blizzard, Event Horizon, and Obsession.
 
 **Tester and Design modes retain direct level selection.** Tester follows `LEVEL_CONFIG` order after the selected level. During development, keep configurations as a **LIFO stack (newest first)** by prepending new levels. The current development order is **Avalanche → Blizzard → Srormfront → Grotto → Freeman → Megalopolis → Abyss → Event Horizon → Zero G → Trick Or Treat → Obsession → Meteor Shower → Luna**. Keep each level's `number` and `id` unchanged so its graphics filenames and identity stay the same.

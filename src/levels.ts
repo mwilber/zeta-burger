@@ -125,17 +125,20 @@ const LEVEL_SKILL_COUNTS = {
   expert: [1, 2, 3]
 } as const;
 
-/** Select without replacement, shuffling within each tier so easier levels come first. */
+/** Select without replacement, with skill-specific openers and easier tiers first. */
 export function selectGameLevels(skill: Skill, levels: Level[] = LEVELS, random: () => number = Math.random): Level[] {
   if (skill === 'tester') return [...levels];
+  const openingLevel = skill === 'expert' ? undefined : levels.find(level => level.id === 'luna' && level.skillLevel === 1);
+  if (skill !== 'expert' && !openingLevel) throw new Error('Casual and Normal games require Luna at skill level 1');
   return LEVEL_SKILL_COUNTS[skill].flatMap((count, index) => {
-    const tier = levels.filter(level => level.skillLevel === index + 1);
-    if (tier.length < count) throw new Error(`Skill level ${index + 1} needs at least ${count} levels`);
+    const reserved = index === 0 && openingLevel ? [openingLevel] : [];
+    const tier = levels.filter(level => level.skillLevel === index + 1 && level.id !== 'luna');
+    if (tier.length + reserved.length < count) throw new Error(`Skill level ${index + 1} needs at least ${count} eligible levels`);
     for (let i = tier.length - 1; i > 0; i--) {
       const j = Math.floor(random() * (i + 1));
       [tier[i], tier[j]] = [tier[j], tier[i]];
     }
-    return tier.slice(0, count);
+    return [...reserved, ...tier.slice(0, count - reserved.length)];
   });
 }
 
