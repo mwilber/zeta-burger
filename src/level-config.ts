@@ -49,7 +49,7 @@ export interface LevelConfig {
   number: number;
   id: string;
   name: string;
-  // Level difficulty: 1 = Casual, 2 = Normal, 3 = Expert.
+  // Level difficulty: 1 = Side Gig, 2 = Full Time, 3 = Lifer.
   skillLevel: 1 | 2 | 3;
   theme: string;
   // Optional SVG basenames (without extension), keyed by logical asset name.

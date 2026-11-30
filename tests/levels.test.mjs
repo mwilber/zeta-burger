@@ -41,7 +41,7 @@ test('games select six unique levels with the requested mix and easier tiers fir
   assert.deepEqual(LEVELS, original, 'selection preserves development order');
 });
 
-test('Normal and Expert can choose either non-Luna skill 1 level', () => {
+test('Full Time and Lifer can choose either non-Luna skill 1 level', () => {
   for (const skill of ['normal', 'expert']) {
     const candidates = [0, .999999].map(value => {
       const levels = selectGameLevels(skill, LEVELS, () => value);

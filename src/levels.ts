@@ -4,9 +4,9 @@ import type { LevelConfig } from './level-config.js';
 import type { Pad, Solid, Point } from './world.js';
 
 export const SKILLS = {
-  casual: { name: 'Casual', orders: 4, arrivalMin: 12, arrivalMax: 22, tipRate: .06 },
-  normal: { name: 'Normal', orders: 6, arrivalMin: 8, arrivalMax: 16, tipRate: .08 },
-  expert: { name: 'Expert', orders: 6, arrivalMin: 5, arrivalMax: 10, tipRate: .12 },
+  casual: { name: 'Side Gig', orders: 4, arrivalMin: 12, arrivalMax: 22, tipRate: .06 },
+  normal: { name: 'Full Time', orders: 6, arrivalMin: 8, arrivalMax: 16, tipRate: .08 },
+  expert: { name: 'Lifer', orders: 6, arrivalMin: 5, arrivalMax: 10, tipRate: .12 },
   tester: { name: 'Tester', orders: 1, arrivalMin: 8, arrivalMax: 16, tipRate: .08 }
 } as const;
 export type Skill = keyof typeof SKILLS;
@@ -129,7 +129,7 @@ const LEVEL_SKILL_COUNTS = {
 export function selectGameLevels(skill: Skill, levels: Level[] = LEVELS, random: () => number = Math.random): Level[] {
   if (skill === 'tester') return [...levels];
   const openingLevel = skill === 'expert' ? undefined : levels.find(level => level.id === 'luna' && level.skillLevel === 1);
-  if (skill !== 'expert' && !openingLevel) throw new Error('Casual and Normal games require Luna at skill level 1');
+  if (skill !== 'expert' && !openingLevel) throw new Error('Side Gig and Full Time games require Luna at skill level 1');
   return LEVEL_SKILL_COUNTS[skill].flatMap((count, index) => {
     const reserved = index === 0 && openingLevel ? [openingLevel] : [];
     const tier = levels.filter(level => level.skillLevel === index + 1 && level.id !== 'luna');
