@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Game, PHYSICS } from '../dist/src/engine.js';
+import { Game, PHYSICS, START_DELAY } from '../dist/src/engine.js';
 import { LEVELS } from '../dist/src/levels.js';
 const luna = LEVELS.find(level => level.id === 'luna');
 const PADS = luna.pads;
@@ -22,7 +22,7 @@ function seek(game, x, y, landId = null) {
 }
 for (let target=1; target<=5; target++) test(`Fly top center → restaurant → pad ${target} → restaurant without teleporting or losing a life`, () => {
   const game = new Game(() => (target - .5)/5, luna); game.start('casual');
-  for (let i = 0; i < 360; i++) game.step(dt, { up: false, down: false, left: false, right: false });
+  for (let i = 0; i < START_DELAY / dt; i++) game.step(dt, { up: false, down: false, left: false, right: false });
   // Move clear of the observatory before descending toward the restaurant.
   seek(game,640,125); seek(game,428,125); seek(game,428,450); seek(game,428,538,0);
   for(let i=0;i<3600 && !game.order;i++) game.step(dt,{up:false,down:false,left:false,right:false});

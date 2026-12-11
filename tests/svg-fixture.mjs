@@ -2,7 +2,7 @@ import { Renderer } from '../dist/src/renderer.js';
 import { readFileSync } from 'node:fs';
 // Small SVG node stand-in for the existing flight/effect regression tests.
 // Browser visual QA covers actual SVG parsing, loading, and layout.
-function node() {
+export function node() {
   const attributes = new Map(), descendants = new Map();
   return {
     style: {}, children: [], textContent: '',

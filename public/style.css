@@ -103,6 +103,7 @@ main { padding-top:12px; }
 }
 
 .flight-ui { position:absolute; inset:0; pointer-events:none; }
+.level-intro .bank-stat, .level-intro .hud-center, .level-intro .sub-hud, .level-intro .toast { visibility:hidden; }
 
 .sub-hud {
   position:absolute;

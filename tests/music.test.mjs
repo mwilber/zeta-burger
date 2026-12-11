@@ -12,7 +12,7 @@ test('each jingle has three monophonic synth parts and a fourth percussion part'
       events.forEach((event, i) => {
         assert.ok(event.beat >= 0 && event.length > 0);
         if (i) assert.ok(events[i - 1].beat + events[i - 1].length <= event.beat, 'each part stays monophonic');
-        assert.ok((event.beat + event.length) * score.beatSeconds + .002 < START_DELAY, 'arrangements finish within three seconds');
+        assert.ok((event.beat + event.length) * score.beatSeconds + .002 < START_DELAY, 'arrangements finish within the start delay');
       });
     }
     const [lead, arpeggio, bass] = score.channels;

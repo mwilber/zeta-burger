@@ -161,7 +161,7 @@ test('all pads have clear valley approaches, safe landings, and departure lanes'
 test('countdown, pause, editing, final crash, restart, and level changes respect boulder lifecycle', () => {
   const game = new Game(() => .5, level); game.start('casual');
   const midpointDelay = (level.boulders.spawnIntervalMin + level.boulders.spawnIntervalMax) / 2;
-  run(game, 2.9); assert.equal(game.boulders.length, 0); assert.equal(game.boulderSpawnTime, midpointDelay);
+  run(game, START_DELAY - .1); assert.equal(game.boulders.length, 0); assert.equal(game.boulderSpawnTime, midpointDelay);
   run(game, .1); assert.equal(game.phase, 'playing');
   game.ship = game.spawnAtStation(); run(game, midpointDelay + .1); assert.ok(game.boulders.length);
   game.pause(); const before = JSON.stringify({ rocks: game.boulders, delay: game.boulderSpawnTime, time: game.time });

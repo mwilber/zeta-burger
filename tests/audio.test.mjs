@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Sound } from '../dist/src/audio.js';
-import { Game, LANDING_BOUNCE, PHYSICS, ZERO_G } from '../dist/src/engine.js';
+import { Game, START_DELAY, LANDING_BOUNCE, PHYSICS, ZERO_G } from '../dist/src/engine.js';
 import { LEVELS } from '../dist/src/levels.js';
 import SamJs from '../dist/src/vendor/sam-js.js';
 import { DISPATCH_VOICE, THANKS_VOICES } from '../dist/src/speech.js';
@@ -52,11 +52,11 @@ function audio() {
 
 function playing(level = luna) {
   const game = new Game(() => .5, level); game.start();
-  game.step(3, idle);
+  game.step(START_DELAY, idle);
   return game;
 }
 
-test('start jingle is audible by default and completes during the three-second start delay', () => {
+test('start jingle is audible by default and completes during the five-second start delay', () => {
   const { sound, context, nodes } = audio(); sound.startJingle();
   assert.equal(sound.enabled, true); assert.equal(context.resumeCalls, 1);
   assert.ok(nodes.length > 20, 'compact arrangement retains the layered accompaniment');

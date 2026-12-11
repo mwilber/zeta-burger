@@ -12,7 +12,7 @@ export const PHYSICS = { upThrust: 285, downThrust: 285, sideThrust: 180, footY:
 export const LANDING_BOUNCE = { duration: .25, count: 3, height: 10, nearCrashRatio: .75 };
 export const ZERO_G = { clingDelay: .25, rebound: 8 };
 export const CRASH_DURATION = 1.5;
-export const START_DELAY = 3;
+export const START_DELAY = 5;
 export const FUEL = { capacity: 100, upRate: 1.8, downRate: 1.8, sideRate: .9, low: 25 };
 // Shared economy defaults; level overrides keep pricing independent of skill settings.
 // $0.10 per percentage point means $1 buys 10% of the tank.
@@ -102,6 +102,7 @@ export class Game {
   get needsLandingThrust(): boolean { return this.ship.landed !== null && !this.clinging; }
   get refueling(): RefuelingConfig { return { ...REFUELING, ...this.level.refueling }; }
   get atRestaurant(): boolean { return this.ship.landed === this.level.restaurant && this.clinging; }
+  get introActive(): boolean { return !this.designMode && this.countdownTime > 0 && (this.phase === 'countdown' || this.phase === 'paused'); }
   get canRefuel(): boolean { return this.phase === 'playing' && this.atRestaurant && this.fuel < FUEL.capacity && this.bank > 0; }
   get serviceDelay(): number { return this.level.gravity === 0 ? ZERO_G.clingDelay : PHYSICS.dwell; }
   start(skill: Skill = this.skill, level: Level = this.level, options: { carryBank?: boolean; designMode?: boolean; editing?: boolean } = {}) {

@@ -140,7 +140,8 @@ async function start(continuing = false, designMode = game.designMode) {
   sound.stopAll(carryBank);
   game.start(skill, level, { carryBank, designMode: designing }); resetInputs(); overlay.hidden = true;
   accumulator = 0; last = performance.now(); renderer.particles = [];
-  toast(designing ? 'Design mode · Saucer idle, tips frozen, world running.' : carryBank ? `${level.name} is about to begin…` : 'Your shift is about to begin…');
+  if (designing) toast('Design mode · Saucer idle, tips frozen, world running.');
+  else { text(get('toast'), `Warping to ${level.name}. Your shift starts in ${START_DELAY} seconds.`); get('toast').classList.remove('visible'); }
   if (carryBank && (document.hidden || dialog.open)) {
     game.pause(); sound.stopAll(); helpPaused = dialog.open;
   } else if (!designing) playStartJingle(carryBank);
@@ -204,6 +205,7 @@ window.addEventListener('blur', () => { resetInputs(); if (game.phase === 'playi
 document.addEventListener('visibilitychange', () => { if (document.hidden) { resetInputs(); if (game.phase === 'playing' || game.phase === 'idle' || game.phase === 'countdown' || game.phase === 'crashed') pause(); } });
 window.addEventListener('resize', resetInputs);
 function updateHud() {
+  world.classList.toggle('level-intro', game.introActive);
   const touchActive = mobileTouch.matches && !editor.active && !game.designMode && !dialog.open
     && (game.phase === 'countdown' || game.phase === 'playing' || game.phase === 'crashed');
   touch.setActive(touchActive, game.phase === 'playing', game.atRestaurant);
