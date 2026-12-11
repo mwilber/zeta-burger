@@ -22,5 +22,5 @@
 <path d="M51 18 H65 Q70 18 70 23 V36 Q70 41 65 41 H51 Q46 41 46 36 V23 Q46 18 51 18 Z" fill="#012633e6"/>
 <rect x="46.5" y="18.5" width="23" height="22" fill="none" stroke="#ffd43b" stroke-width="1"/>
 <text x="58" y="34" fill="#ffd43b" font-family="monospace" font-size="14" font-weight="bold" text-anchor="middle">0</text>
-<text x="58" y="63" fill="#dcfff0b0" font-family="monospace" font-size="8" text-anchor="middle">ZETA BURGER</text>
+<text x="58" y="63" fill="#fbf0e0b0" font-family="monospace" font-size="8" text-anchor="middle">ZETA BURGER</text>
 </svg>

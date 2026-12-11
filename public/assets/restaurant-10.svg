@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 62 92">
   <title>Zeta Burger mountain station</title>
 
-  <path d="M0 92V8L12.4 0H49.6L62 8V92Z" fill="#0f2f36"/>
-  <path d="M1 92V9L12.4 1H49.6L61 9V92" fill="none" stroke="#7bb798" stroke-width="1"/>
+  <path d="M0 92V8L12.4 0H49.6L62 8V92Z" fill="#131932"/>
+  <path d="M1 92V9L12.4 1H49.6L61 9V92" fill="none" stroke="#995cd6" stroke-width="1"/>
   <path d="M3 11H59" stroke="#ffbc32" stroke-width="2"/>
-  <rect x="4" y="16" width="54" height="15" rx="1" fill="#06252d" stroke="#ffbc32" stroke-width=".6"/>
+  <rect x="4" y="16" width="54" height="15" rx="1" fill="#0e1325" stroke="#ffbc32" stroke-width=".6"/>
   <text x="31" y="26.5" font-family="monospace" font-weight="bold" text-anchor="middle" font-size="11" fill="#ffbc32">ZETA</text>
-  <path d="M5 85V37H57V85" fill="#2a5966" stroke="#54a082" stroke-width=".7"/>
-  <path d="M31 38V85" stroke="#07272e"/>
+  <path d="M5 85V37H57V85" fill="#283568" stroke="#7a31c3" stroke-width=".7"/>
+  <path d="M31 38V85" stroke="#0f1326"/>
   <path d="M8 41H54" stroke="#ffbc32" stroke-opacity=".6" stroke-width="2"/>
   <circle cx="35" cy="73" r="1.2" fill="#ffbc32"/>
-  <path d="M9 55Q31 38 53 55Z" fill="#fcb45a"/><path d="M9 59H53" stroke="#b5fb5b" stroke-width="3"/><path d="M9 63H53" stroke="#fca857" stroke-width="4"/>
+  <path d="M9 55Q31 38 53 55Z" fill="#fcb45a"/><path d="M9 59H53" stroke="#ab79dd" stroke-width="3"/><path d="M9 63H53" stroke="#fca857" stroke-width="4"/>
   
 
 </svg>

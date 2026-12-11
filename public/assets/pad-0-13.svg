@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -90 126 160">
 <title>Zeta Burger landing pad</title>
 
-<rect width="116" height="10" rx="1" fill="#226366"/><path d="M1 1H115" stroke="#ffd43b" stroke-width="3"/>
+<rect width="116" height="10" rx="1" fill="#701f18"/><path d="M1 1H115" stroke="#ffd43b" stroke-width="3"/>
 <path d="M6 6H110" stroke="#cdd382" stroke-dasharray="5 8"/>
-<path d="M0 -2V-6M116 -2V-6" stroke="#91c59e" stroke-width="2"/><circle cy="-7" r="2" fill="#ffd43b"/><circle cx="116" cy="-7" r="2" fill="#ffd43b"/>
+<path d="M0 -2V-6M116 -2V-6" stroke="#e2af74" stroke-width="2"/><circle cy="-7" r="2" fill="#ffd43b"/><circle cx="116" cy="-7" r="2" fill="#ffd43b"/>
 
-<rect x="46" y="17" width="24" height="23" rx="2" fill="#195c5f" stroke="#ffd43b" stroke-opacity=".6"/>
+<rect x="46" y="17" width="24" height="23" rx="2" fill="#631c15" stroke="#ffd43b" stroke-opacity=".6"/>
 <text x="58" y="34" fill="#ffd43b" font-family="monospace" font-size="16" text-anchor="middle" font-weight="bold">0</text>
 <text x="58" y="57" fill="#e8e8a2" font-family="monospace" font-size="7" text-anchor="middle">ZETA BURGER</text>
 </svg>

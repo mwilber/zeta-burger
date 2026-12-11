@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-80 -90 160 180" overflow="visible">
   <defs>
     <radialGradient id="thrust-glow" gradientUnits="userSpaceOnUse" fx="0" fy="20" cx="0" cy="20" r="43" fr="1">
-      <stop offset="0" stop-color="#65f2fc40"/><stop offset="1" stop-color="#65f2fc00"/>
+      <stop offset="0" stop-color="#22e5ff40"/><stop offset="1" stop-color="#22e5ff00"/>
     </radialGradient>
   </defs>
   <style>
-    .zeta-tip[data-negative="true"] { fill: #fc63d0; }
+    .zeta-tip[data-negative="true"] { fill: #ff496c; }
   </style>
   <!-- Templates are cloned by the renderer; geometry and colors stay in this file. -->
   <g id="star-small"><rect width=".9" height=".9" fill="#a8e5e9"/></g>
@@ -16,20 +16,20 @@
   <g id="gear" fill="none" stroke-linecap="round" stroke-linejoin="round">
     <path d="M-12 7L-14.5 12 -16 20 M12 7L14.5 12 16 20" stroke="#100c24" stroke-width="3.3"/>
     <path d="M-19 21H-13 M13 21H19" stroke="#100c24" stroke-width="2.8"/>
-    <path d="M-12 7L-14.5 12 -16 20 M12 7L14.5 12 16 20" stroke="#a1d8c2" stroke-width="2.5"/>
-    <circle cx="-14.5" cy="12" r="1.8" fill="#a1d8c2" stroke="#100c24" stroke-width=".6"/>
-    <circle cx="14.5" cy="12" r="1.8" fill="#a1d8c2" stroke="#100c24" stroke-width=".6"/>
-    <path d="M-19 21H-13 M13 21H19" stroke="#a3ff12" stroke-width="2"/>
+    <path d="M-12 7L-14.5 12 -16 20 M12 7L14.5 12 16 20" stroke="#b9c9ec" stroke-width="2.5"/>
+    <circle cx="-14.5" cy="12" r="1.8" fill="#b9c9ec" stroke="#100c24" stroke-width=".6"/>
+    <circle cx="14.5" cy="12" r="1.8" fill="#b9c9ec" stroke="#100c24" stroke-width=".6"/>
+    <path d="M-19 21H-13 M13 21H19" stroke="#ffd43b" stroke-width="2"/>
   </g>
   <g id="ship-shadow"><ellipse cy="24" rx="27" ry="3" fill="#15012655"/></g>
   <g id="vertical-thrust">
     <ellipse cy="22" rx="38" ry="28" fill="url(#thrust-glow)"/>
-    <ellipse data-wave="0" fill="none" stroke="#65f2fc"/>
-    <ellipse data-wave="1" fill="none" stroke="#fc5acf"/>
-    <ellipse data-wave="2" fill="none" stroke="#65f2fc"/>
-    <ellipse data-wave="3" fill="none" stroke="#fc5acf"/>
+    <ellipse data-wave="0" fill="none" stroke="#22e5ff"/>
+    <ellipse data-wave="1" fill="none" stroke="#ffd43b"/>
+    <ellipse data-wave="2" fill="none" stroke="#22e5ff"/>
+    <ellipse data-wave="3" fill="none" stroke="#ffd43b"/>
   </g>
-  <g id="horizontal-thrust" fill="none" stroke="#65f2fc" stroke-width="1.5">
+  <g id="horizontal-thrust" fill="none" stroke="#22e5ff" stroke-width="1.5">
     <ellipse data-wave="0"/><ellipse data-wave="1"/><ellipse data-wave="2"/>
   </g>
   <g id="carried-order" font-family="monospace" text-anchor="middle">
@@ -52,7 +52,7 @@
     </g>
     <text data-refuel="" y="-66" fill="#65f2fc" font-size="10" font-weight="bold"/>
   </g>
-  <g id="particle" data-crash-colors="#fc76d6,#fc6ed5,#abe6ea" data-service-color="#fc5acf">
+  <g id="particle" data-crash-colors="#ffd43b,#ff496c,#b16cff" data-service-color="#fc5acf">
     <rect width="1" height="1" rx=".25"/>
   </g>
   <g id="crash-message" font-family="monospace" text-anchor="middle">

@@ -188,7 +188,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 204,
       "y": 247,
       "width": 108,
-      "color": "#14ffd2",
+      "color": "#ffb83b",
       "island": {
         "x": -28,
         "width": 146
@@ -224,7 +224,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 946,
       "y": 282,
       "width": 116,
-      "color": "#14ffd2",
+      "color": "#ffb83b",
       "island": {
         "x": -10,
         "width": 154
@@ -420,7 +420,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 143,
       "y": 618,
       "width": 102,
-      "color": "#22e5ff",
+      "color": "#ffb53f",
       "island": {
         "x": -74,
         "width": 204
@@ -438,7 +438,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 1039,
       "y": 288,
       "width": 104,
-      "color": "#22e5ff",
+      "color": "#ffb53f",
       "island": {
         "x": -36,
         "width": 217
@@ -474,7 +474,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 416,
       "y": 619,
       "width": 104,
-      "color": "#22e5ff",
+      "color": "#ffb53f",
       "island": {
         "x": -50,
         "width": 214
@@ -520,10 +520,10 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
   pads: [
     { id: 0, name: 'Zeta Burger', x: 100, y: 210, width: 116, color: '#ffbc32', building: { x: -78, width: 62, height: 72, kind: 'restaurant' } },
     { id: 1, name: 'Trailhead Lodge', x: 595, y: 180, width: 110, color: '#ffbc32', building: { x: 124, width: 40, height: 57, kind: 'lodge' } },
-    { id: 2, name: 'Echo Station', x: 1100, y: 355, width: 110, color: '#14ffd2', building: { x: 122, width: 35, height: 56, kind: 'echo' } },
+    { id: 2, name: 'Echo Station', x: 1100, y: 355, width: 110, color: '#bf8aff', building: { x: 122, width: 35, height: 56, kind: 'echo' } },
     { id: 3, name: 'Deepstone Lab', x: 700, y: 710, width: 110, color: '#b16cff', building: { x: -53, width: 38, height: 53, kind: 'lab' } },
     { id: 4, name: 'Crystal Refuge', x: 1110, y: 665, width: 110, color: '#ffbc32', building: { x: 124, width: 32, height: 55, kind: 'refuge' } },
-    { id: 5, name: 'Cavern Outpost', x: 80, y: 615, width: 130, color: '#14ffd2', building: { x: -62, width: 38, height: 53, kind: 'outpost' } }
+    { id: 5, name: 'Cavern Outpost', x: 80, y: 615, width: 130, color: '#bf8aff', building: { x: -62, width: 38, height: 53, kind: 'outpost' } }
   ]
 }, {
   "number": 9,
@@ -589,7 +589,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 1061,
       "y": 201,
       "width": 104,
-      "color": "#14ffd2",
+      "color": "#ff863b",
       "island": {
         "x": -36,
         "width": 217
@@ -879,7 +879,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 665,
       "y": 317,
       "width": 104,
-      "color": "#14ffd2",
+      "color": "#e29831",
       "island": {
         "x": -36,
         "width": 217
@@ -1436,7 +1436,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 190,
       "y": 403,
       "width": 116,
-      "color": "#a3ff12",
+      "color": "#ffd43b",
       "island": {
         "x": -112,
         "width": 254
@@ -1472,7 +1472,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 989,
       "y": 413,
       "width": 104,
-      "color": "#22e5ff",
+      "color": "#78cfff",
       "island": {
         "x": -36,
         "width": 217

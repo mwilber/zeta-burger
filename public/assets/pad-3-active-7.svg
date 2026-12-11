@@ -22,5 +22,5 @@
 <path d="M45 18 H59 Q64 18 64 23 V36 Q64 41 59 41 H45 Q40 41 40 36 V23 Q40 18 45 18 Z" fill="#012633e6"/>
 <rect x="40.5" y="18.5" width="23" height="22" fill="none" stroke="#ffd43b" stroke-width="1"/>
 <text x="52" y="34" fill="#ffd43b" font-family="monospace" font-size="14" font-weight="bold" text-anchor="middle">3</text>
-<text x="52" y="63" fill="#dcfff0b0" font-family="monospace" font-size="8" text-anchor="middle">NAUTILUS LODGE</text>
+<text x="52" y="63" fill="#fbf0e0b0" font-family="monospace" font-size="8" text-anchor="middle">NAUTILUS LODGE</text>
 </svg>

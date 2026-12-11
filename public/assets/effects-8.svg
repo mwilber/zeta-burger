@@ -5,7 +5,7 @@
     </radialGradient>
   </defs>
   <style>
-    .zeta-tip[data-negative="true"] { fill: #22e5ff; }
+    .zeta-tip[data-negative="true"] { fill: #ff496c; }
   </style>
   <!-- Templates are cloned by the renderer; geometry and colors stay in this file. -->
   <g id="star-small"><rect width=".9" height=".9" fill="#c6b8ed"/></g>
@@ -16,18 +16,18 @@
   <g id="gear" fill="none" stroke-linecap="round" stroke-linejoin="round">
     <path d="M-12 7L-14.5 12 -16 20 M12 7L14.5 12 16 20" stroke="#100c24" stroke-width="3.3"/>
     <path d="M-19 21H-13 M13 21H19" stroke="#100c24" stroke-width="2.8"/>
-    <path d="M-12 7L-14.5 12 -16 20 M12 7L14.5 12 16 20" stroke="#a1d8c2" stroke-width="2.5"/>
-    <circle cx="-14.5" cy="12" r="1.8" fill="#a1d8c2" stroke="#100c24" stroke-width=".6"/>
-    <circle cx="14.5" cy="12" r="1.8" fill="#a1d8c2" stroke="#100c24" stroke-width=".6"/>
-    <path d="M-19 21H-13 M13 21H19" stroke="#a3ff12" stroke-width="2"/>
+    <path d="M-12 7L-14.5 12 -16 20 M12 7L14.5 12 16 20" stroke="#b9c9ec" stroke-width="2.5"/>
+    <circle cx="-14.5" cy="12" r="1.8" fill="#b9c9ec" stroke="#100c24" stroke-width=".6"/>
+    <circle cx="14.5" cy="12" r="1.8" fill="#b9c9ec" stroke="#100c24" stroke-width=".6"/>
+    <path d="M-19 21H-13 M13 21H19" stroke="#ffd43b" stroke-width="2"/>
   </g>
   <g id="ship-shadow"><ellipse cy="24" rx="27" ry="3" fill="#041a3a55"/></g>
   <g id="vertical-thrust">
     <ellipse cy="22" rx="38" ry="28" fill="url(#thrust-glow)"/>
     <ellipse data-wave="0" fill="none" stroke="#22e5ff"/>
-    <ellipse data-wave="1" fill="none" stroke="#22e5ff"/>
+    <ellipse data-wave="1" fill="none" stroke="#ffd43b"/>
     <ellipse data-wave="2" fill="none" stroke="#22e5ff"/>
-    <ellipse data-wave="3" fill="none" stroke="#22e5ff"/>
+    <ellipse data-wave="3" fill="none" stroke="#ffd43b"/>
   </g>
   <g id="horizontal-thrust" fill="none" stroke="#22e5ff" stroke-width="1.5">
     <ellipse data-wave="0"/><ellipse data-wave="1"/><ellipse data-wave="2"/>
@@ -52,7 +52,7 @@
     </g>
     <text data-refuel="" y="-66" fill="#22e5ff" font-size="10" font-weight="bold"/>
   </g>
-  <g id="particle" data-crash-colors="#22e5ff,#22e5ff,#c6b8ed" data-service-color="#22e5ff">
+  <g id="particle" data-crash-colors="#ffd43b,#ff496c,#b16cff" data-service-color="#22e5ff">
     <rect width="1" height="1" rx=".25"/>
   </g>
   <g id="crash-message" font-family="monospace" text-anchor="middle">
