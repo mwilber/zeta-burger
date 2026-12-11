@@ -75,7 +75,8 @@ its access; replace the GitHub secret when rotating it. The app name is configur
 in the workflow as `HEROKU_APP_NAME`.
 
 To preview the production server locally, run `npm run build && npm start` and
-open http://localhost:5173 (or set `PORT` to another port).
+open http://localhost:5173 (or set `PORT` to another port). `npm start` stops existing
+production or development servers running from this checkout before starting the new server.
 
 ## Play
 
