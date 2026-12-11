@@ -12,7 +12,8 @@ export function node() {
       if (!descendants.has(selector)) descendants.set(selector, node());
       return descendants.get(selector);
     },
-    append(...children) { children.forEach(child => { child.parentElement = this; this.children.push(child); }); }
+    append(...children) { children.forEach(child => { child.parentElement = this; this.children.push(child); }); },
+    replaceChildren(...children) { this.children = []; this.append(...children); }
   };
 }
 export function svgRendererFixture() {

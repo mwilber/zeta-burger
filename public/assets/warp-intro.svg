@@ -19,9 +19,14 @@
     <g text-anchor="middle" font-family="'Courier New', monospace" paint-order="stroke" stroke="#030710" stroke-width="4" stroke-linejoin="round">
       <text x="640" y="130" fill="#bdf77d" font-size="16" letter-spacing="6">WARP IN PROGRESS</text>
       <text data-warp-title="" x="640" y="256" fill="#f2f6ff" font-size="62" font-weight="bold"/>
-      <text x="640" y="625" fill="#a4b5d3" font-size="15" letter-spacing="4">NEXT DELIVERY SECTOR</text>
     </g>
-    <path d="M480 662h320" stroke="#49617e" stroke-width="2"/>
-    <path data-warp-progress="" d="M480 662h320" stroke="#bdf77d" stroke-width="3" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+    <g font-family="'Courier New', monospace">
+      <rect x="180" y="536" width="920" height="126" rx="12" fill="#080e1c" fill-opacity=".94" stroke="#35465c"/>
+      <path d="M212 560v78" stroke="#bdf77d" stroke-width="3"/>
+      <text x="240" y="568" fill="#bdf77d" font-size="14" letter-spacing="3">FLIGHT BRIEF</text>
+      <text data-warp-theme="" x="240" y="602" fill="#e0e9f6" font-size="20"/>
+    </g>
+    <path d="M480 706h320" stroke="#49617e" stroke-width="2"/>
+    <path data-warp-progress="" d="M480 706h320" stroke="#bdf77d" stroke-width="3" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
   </g>
 </svg>

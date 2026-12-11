@@ -35,11 +35,24 @@ export class LevelIntro {
   }
 
   setLevel(level: Level) {
-    this.root.setAttribute('aria-label', `Warping to ${level.name}`);
+    this.root.setAttribute('aria-label', `Warping to ${level.name}. ${level.theme}`);
     const title = this.root.querySelector('[data-warp-title]')!;
     title.textContent = level.name.toUpperCase();
     // Draft level names can be longer than the built-in names.
     set(title, { 'font-size': Math.min(62, 1500 / Math.max(1, level.name.length)) });
+    const lines = [''];
+    for (const word of level.theme.trim().split(/\s+/)) {
+      const index = lines.length - 1;
+      const next = lines[index] ? `${lines[index]} ${word}` : word;
+      if (next.length > 64 && lines[index]) lines.push(word);
+      else lines[index] = next;
+    }
+    this.root.querySelector('[data-warp-theme]')!.replaceChildren(...lines.map((line, index) => {
+      const span = document.createElementNS(SVG, 'tspan');
+      set(span, { x: 240, dy: index ? 28 : 0 });
+      span.textContent = line;
+      return span;
+    }));
   }
 
   draw(remaining: number, reducedMotion: boolean) {
