@@ -9,16 +9,48 @@
   <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./style.css">
 </head>
-<body>
+<body class="at-start-screen">
   <div class="app">
     <header class="header">
       <a class="brand" href="./" aria-label="Zeta Burger home"><img src="./assets/icon.svg" alt="" width="43" height="43"><span>ZETA<span class="brand-accent">BURGER</span><small>INTERGALACTIC DELIVERY SERVICE</small></span></a>
       <div class="header-right">
         <div class="header-controls" role="group" aria-label="Header controls"><span class="live-dot"></span><span class="sector">SECTOR 07 <span> / </span> OPEN FOR DELIVERY</span><button class="icon-button" id="editor" aria-label="Level editor" title="Level editor" aria-expanded="false" aria-controls="editor-toolbar">✎</button><button class="icon-button" id="sound" aria-label="Mute sound" title="Mute sound" aria-pressed="true">♫</button><button class="icon-button" id="help" aria-label="How to play" title="How to play">?</button></div>
-        <div class="dev-controls" role="group" aria-label="Dev controls"><button id="design" class="design-button" aria-pressed="false" title="Toggle design mode. Switching modes restarts the selected level.">DESIGN MODE</button><label id="level-picker" for="level" hidden>LEVEL <select id="level" aria-label="Level"></select></label><label for="skill">SKILL <select id="skill"><option value="casual">Side Gig · 4 orders</option><option value="normal" selected>Full Time · 6 orders</option><option value="expert">Lifer · 6 orders</option><option value="tester">Tester · 1 order</option></select></label></div>
+        <div class="dev-controls" role="group" aria-label="Dev controls"><button id="design" class="design-button" aria-pressed="false" title="Toggle design mode. Switching modes restarts the selected level.">DESIGN MODE</button><div id="header-game-options"></div></div>
       </div>
     </header>
     <main>
+      <section class="start-screen" id="start-screen" aria-labelledby="start-title">
+        <div class="start-copy">
+          <p class="eyebrow">NOW HIRING · SECTOR 07</p>
+          <h1 id="start-title">ZETA<span>BURGER</span></h1>
+          <p class="start-tagline">Hot burgers. Cold space.</p>
+          <p class="start-description">Take the night shift. Pilot your saucer across the cosmos, deliver every order, and keep the tips.</p>
+          <div class="start-settings" id="start-settings">
+            <div class="shift-options" id="shift-options">
+              <label for="skill">CHOOSE YOUR SHIFT <select id="skill"><option value="casual">Side Gig · 4 orders</option><option value="normal" selected>Full Time · 6 orders</option><option value="expert">Lifer · 6 orders</option><option value="tester">Tester · 1 order</option></select></label>
+              <label id="level-picker" for="level" hidden>LEVEL <select id="level" aria-label="Level"></select></label>
+            </div>
+          </div>
+          <p class="start-shift-description" id="start-shift-description">Six worlds. A fresh route every game.</p>
+          <div class="start-actions">
+            <button class="primary-button" id="start"><span id="start-label">START YOUR SHIFT</span><span aria-hidden="true">→</span></button>
+            <button class="start-help" id="start-help">HOW TO PLAY <span aria-hidden="true">↗</span></button>
+          </div>
+          <p class="start-status" id="start-status" role="status" aria-live="polite"></p>
+          <p class="start-record" id="start-best">BEST SHIFT $0.00</p>
+        </div>
+        <div class="start-art" aria-hidden="true">
+          <div class="start-orbit start-orbit-outer"></div><div class="start-orbit start-orbit-inner"></div>
+          <div class="start-planet"></div>
+          <img class="start-saucer" src="./assets/saucer.svg" alt="">
+          <span class="start-art-label">SPECIAL DELIVERY. EXTRA TERRESTRIAL.</span>
+        </div>
+        <div class="start-instructions" aria-label="Your mission">
+          <p><span>01 / PICK UP</span>Dock at the restaurant.</p>
+          <p><span>02 / DELIVER</span>Find the highlighted pad.</p>
+          <p><span>03 / CASH IN</span>Fly fast. Land gently. Keep the tip.</p>
+        </div>
+      </section>
       <section id="editor-toolbar" class="editor-toolbar" aria-label="Level editor toolbar" hidden>
         <div class="editor-row editor-heading"><strong>LEVEL EDITOR <span>· WORLD FROZEN</span></strong><button id="editor-done" type="button">Done</button></div>
         <div class="editor-row">
@@ -55,6 +87,7 @@
         <p class="editor-hint">Drag a platform to move its whole station. Use X / Y for precise placement. Platform count includes the restaurant, where pilots can buy fuel. New levels start empty; the first added platform is the restaurant. Add at least one delivery platform too. Drafts stay here until you reload.</p>
         <p id="editor-status" class="editor-status" role="status" aria-live="polite"></p>
       </section>
+      <div id="gameplay" hidden>
       <p class="level-heading" id="level-name">LEVEL 8 · MEGALOPOLIS</p>
       <section class="arcade" aria-label="Zeta Burger arcade game">
         <div class="world-wrap" id="world-wrap">
@@ -76,14 +109,13 @@
             </div>
             <div class="toast" id="toast" role="status" aria-live="polite"></div>
           </div>
-          <div class="overlay" id="overlay">
-            <div class="overlay-card" id="intro-card"><div class="card-tag">YOUR SAUCER IS READY</div><h2>Special delivery.<br><em>Extra terrestrial.</em></h2><p id="intro-description">Start above Luna. Your first order arrives in 5 seconds.<br>Deliver every order. Hold F at the restaurant to buy fuel.</p><button class="primary-button" id="start">START YOUR SHIFT <span>→</span></button><div class="intro-controls"><span><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> THRUST</span><span><kbd>G</kbd> GEAR</span><span><kbd>F</kbd> FUEL AT RESTAURANT</span></div><small class="intro-note">Lift-off auto-retracts gear. Lower it for a soft landing.</small><p class="touch-guide">Swipe on the left to thrust. Tap on the right for gear. Hold the FUEL button at the restaurant to buy fuel. Page controls lock during play.</p></div>
-          </div>
+          <div class="overlay" id="overlay" hidden></div>
         </div>
       </section>
       <p class="touch-guide">Touch and swipe on the left to thrust. Hold the FUEL button at the restaurant to buy fuel. Tap elsewhere on the right to toggle gear. Diagonals share thrust equally. Page controls lock during flight.</p>
       <footer class="flight-manual"><div class="control-guide"><span class="footer-label">FLIGHT MANUAL</span><span><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> <b>Thrust</b></span><span><kbd>G</kbd> / <kbd>SPACE</kbd> <b>Landing gear</b></span><span><kbd>F</kbd> <b>Hold to fuel at restaurant</b></span><span><kbd>P</kbd> <b>Pause</b></span></div><span class="footer-note">Easy on the landing. The fries are fragile.</span></footer>
       <div class="bottom-line"><span>HANDCRAFTED FOR THE COSMOS <span>✦</span></span><span id="best">BEST SHIFT $0.00</span></div>
+      </div>
     </main>
   </div>
   <div id="touch-controls" class="touch-controls" aria-label="Touch flight controls" hidden>

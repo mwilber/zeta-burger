@@ -30,6 +30,7 @@ const designButton = get<HTMLButtonElement>('design');
 for (const level of LEVELS) levelSelect.add(new Option(`${level.number} · ${level.name}`, level.id));
 get('level-picker').hidden = LEVELS.length === 1;
 let starting = false;
+let startError = '';
 let advanceFailed = false;
 let gameLevels: Level[] = [];
 interface StartAttempt { level: Level; levels: Level[]; skill: Skill; continuing: boolean; designMode: boolean }
@@ -128,14 +129,14 @@ async function start(continuing = false, designMode = game.designMode) {
       attempt = { level, levels, skill, continuing, designMode };
     }
   }
-  catch { toast('This draft needs a restaurant and a delivery platform. Open the editor to finish it.'); return; }
+  catch { startError = 'This draft needs a restaurant and a delivery platform. Open the editor to finish it.'; toast(startError); updateHud(); return; }
   const { level, levels, skill, continuing: carryBank, designMode: designing } = attempt;
   levelSelect.value = level.id;
   advanceFailed = false;
-  starting = true; updateHud();
+  starting = true; startError = ''; updateHud();
   const loaded = await renderer.setLevel(level);
   starting = false;
-  if (!loaded) { failedStart = attempt; advanceFailed = true; toast(`Could not load ${level.name} artwork. Retry to continue.`); updateHud(); return; }
+  if (!loaded) { failedStart = attempt; advanceFailed = true; startError = `Could not load ${level.name} artwork. Please try again.`; toast(startError); updateHud(); return; }
   failedStart = undefined; gameLevels = levels;
   sound.stopAll(carryBank);
   game.start(skill, level, { carryBank, designMode: designing }); resetInputs(); overlay.hidden = true;
@@ -145,7 +146,7 @@ async function start(continuing = false, designMode = game.designMode) {
   if (carryBank && (document.hidden || dialog.open)) {
     game.pause(); sound.stopAll(); helpPaused = dialog.open;
   } else if (!designing) playStartJingle(carryBank);
-  stage.focus({ preventScroll: true }); updateHud();
+  updateHud(); stage.focus({ preventScroll: true });
 }
 function playStartJingle(keepSpeech = false) {
   try { sound.startJingle(START_DELAY - game.countdownTime, keepSpeech); }
@@ -158,12 +159,21 @@ function pause() {
   updateHud();
 }
 function toggleGear() { game.toggleGear(); }
+function showStartScreen() {
+  sound.stopAll(); resetInputs();
+  game.phase = 'ready'; game.designMode = false; game.endReason = null;
+  failedStart = undefined; advanceFailed = false; startError = ''; gameLevels = [];
+  overlay.hidden = true; get('toast').classList.remove('visible');
+  updateHud(); get('start').focus({ preventScroll: true });
+}
 function openHelp() {
   helpPaused = !editor.active && (game.phase === 'playing' || game.phase === 'idle' || game.phase === 'countdown' || game.phase === 'crashed');
   if (helpPaused) pause();
   resetInputs(); dialog.showModal();
 }
 get('help').addEventListener('click', openHelp);
+get('start-help').addEventListener('click', openHelp);
+get('start').addEventListener('click', () => { void start(); });
 designButton.addEventListener('click', () => { void start(false, !game.designMode); });
 skillSelect.addEventListener('change', () => { if (game.designMode && !starting) void start(); else updateHud(); });
 get('close-help').addEventListener('click', () => dialog.close());
@@ -181,7 +191,8 @@ get('sound').addEventListener('click', () => {
 hud.pause.addEventListener('click', pause);
 overlay.addEventListener('click', event => {
   const button = (event.target as HTMLElement).closest('button');
-  if (button?.id === 'start' || button?.dataset.action === 'restart') void start(advanceFailed);
+  if (button?.dataset.action === 'restart') void start(advanceFailed);
+  else if (button?.dataset.action === 'new-game') showStartScreen();
   else if (button?.dataset.action === 'resume') pause();
 });
 const handled = new Set(['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'KeyA', 'KeyD', 'KeyW', 'KeyS', 'KeyG', 'KeyF', 'Space', 'KeyP', 'Escape', 'Enter']);
@@ -191,9 +202,11 @@ window.addEventListener('keydown', event => {
     || event.target instanceof HTMLTextAreaElement || !handled.has(event.code)) return;
   if (event.target instanceof HTMLButtonElement && (event.code === 'Enter' || event.code === 'Space')) return;
   if (event.code === 'Enter') {
-    if (game.phase === 'ready' || game.phase === 'gameover') { event.preventDefault(); void start(advanceFailed); }
+    if (game.phase === 'ready') { event.preventDefault(); void start(); }
+    else if (game.phase === 'gameover') { event.preventDefault(); if (advanceFailed) void start(true); else showStartScreen(); }
     return;
   }
+  if (game.phase === 'ready') return;
   event.preventDefault();
   if (event.repeat) return;
   if (event.code === 'KeyG' || event.code === 'Space') toggleGear();
@@ -205,6 +218,17 @@ window.addEventListener('blur', () => { resetInputs(); if (game.phase === 'playi
 document.addEventListener('visibilitychange', () => { if (document.hidden) { resetInputs(); if (game.phase === 'playing' || game.phase === 'idle' || game.phase === 'countdown' || game.phase === 'crashed') pause(); } });
 window.addEventListener('resize', resetInputs);
 function updateHud() {
+  const atStart = game.phase === 'ready' && !editor.active;
+  get('start-screen').hidden = !atStart; get('gameplay').hidden = atStart;
+  document.body.classList.toggle('at-start-screen', atStart);
+  const options = get('shift-options'), optionsHost = get(atStart ? 'start-settings' : 'header-game-options');
+  if (options.parentElement !== optionsHost) optionsHost.append(options);
+  get<HTMLButtonElement>('start').disabled = starting;
+  text(get('start-label'), starting ? 'PREPARING YOUR SHIFT…' : 'START YOUR SHIFT');
+  text(get('start-status'), starting ? 'Plotting your delivery route…' : startError);
+  text(get('start-shift-description'), skillSelect.value === 'tester'
+    ? 'Choose a level. One order per stop. Every route is yours to explore.'
+    : `Six shuffled worlds · ${SKILLS[skillSelect.value as Skill].orders} orders per world · Three saucers`);
   world.classList.toggle('level-intro', game.introActive);
   const touchActive = mobileTouch.matches && !editor.active && !game.designMode && !dialog.open
     && (game.phase === 'countdown' || game.phase === 'playing' || game.phase === 'crashed');
@@ -226,10 +250,7 @@ function updateHud() {
   text(get('order-total'), String(orderCount));
   text(get('level-name'), `LEVEL ${game.level.number} · ${game.level.name.toUpperCase()}`);
   text(get('world-name'), game.level.name.toUpperCase());
-  const intro = document.querySelector<HTMLElement>('#intro-description');
   const cavern = game.level.structures.some(structure => structure.outline);
-  if (intro && game.phase === 'ready' && skillSelect.value !== 'tester') text(intro, 'Play six randomly selected levels, with easier levels first. Choose your skill above to set the mix. Your first order arrives 5 seconds after each level starts. Deliver every order. Hold F at the restaurant to buy fuel, or hold the FUEL button on mobile.');
-  else if (intro) text(intro, `${game.level.star ? 'Fly inside' : game.level.current ? 'Dive into' : 'Start above'} ${game.level.name}. Your first order arrives in 5 seconds. Deliver every order. Hold F at the restaurant to buy fuel, or hold the FUEL button on mobile.${game.level.storm?.precipitation === 'sleet' ? ' Abrupt gusts sweep white sleet across the alpine stations. Dodge ship-sized snowflakes falling slowly from the sky; they can hit your hull or gear even while docked.' : game.level.storm ? ' Abrupt gusts push your saucer through heavy rain. Watch for arcs and accelerating zaps on landing pads: they warn of lightning 3.5 seconds ahead. Stay landed for immunity, or clear the bolt before it strikes.' : game.level.boulders ? ' Fly between the mountains and land on their numbered ledges. Giant boulders bounce and roll downhill, then break apart at the valley floor. Landing stops new boulders on your side; rocks already rolling remain dangerous.' : cavern ? ' Pick up burgers outside, then enter the mountain. Follow the passages around the central boulders; cavern walls are solid. Only numbered pads allow landing.' : game.level.structures.length ? ' Tall towers block the city. Fly above the skyline, then descend onto numbered rooftop and balcony pads.' : game.level.current ? ' The ocean current carries you and the stations left and right. Match the drifting pad and dock for safety from fish.' : game.level.star ? ' Named for Freeman Dyson, this sphere surrounds a central star with a gentler gravitational pull. Keep clear of its bright surface. Land on any pad to stop the pull.' : game.level.blackHole ? ' The central black hole pulls harder up close. Stay on the outer rim; crossing the event horizon destroys your saucer. Land on any pad to stop the pull.' : game.level.gravity === 0 ? ' No gravity: use thrust to brake. Hold Down on a moving pad for 250 ms to clamp.' : ''}${game.level.fallingObstacleLimit ? ' Watch for falling obstacles!' : ''}${game.level.seekerCount && !game.level.current ? ' Seekers hunt you in flight. Land on any pad for safety.' : ''}`);
   text(get('help-dwell'), String(game.serviceDelay));
   text(get('help-restaurant'), `pad ${game.level.restaurant}`);
   text(get('help-gas'), `Land at the restaurant on pad ${game.level.restaurant} and hold F, or hold the FUEL button on the right on mobile. Fuel fills at ${pump.refillRate}% per second and costs ${money(pump.pricePerUnit * 10)} per 10% of the tank, deducted as you pump. Release to stop; pumping also stops when the tank is full or your bank runs out.`);
@@ -258,6 +279,7 @@ function updateHud() {
     try { localStorage.setItem('zeta-burger-best', String(best)); } catch { /* Nonessential persistence. */ }
   }
   text(hud.best, `BEST SHIFT ${money(best)}`);
+  text(get('start-best'), `BEST SHIFT ${money(best)}`);
   hud.pause.setAttribute('aria-label', game.phase === 'paused' ? 'Resume game' : 'Pause game');
   text(hud.pause, game.phase === 'paused' ? '▷' : 'Ⅱ');
   if (editor.active) { overlay.hidden = true; previousPhase = game.phase; return; }
@@ -274,14 +296,14 @@ function updateHud() {
       toast(`${game.totalOrders} ${game.totalOrders === 1 ? 'order' : 'orders'} this shift. The first arrives at pad ${game.level.restaurant} in 5 seconds.`);
     }
     previousPhase = game.phase;
-    overlay.hidden = game.phase !== 'ready' && game.phase !== 'paused' && game.phase !== 'gameover';
+    overlay.hidden = game.phase !== 'paused' && game.phase !== 'gameover';
     if (game.phase === 'paused') overlay.innerHTML = `<div class="overlay-card"><div class="card-tag">TAKE A BREATHER</div><h2>Parked in orbit.</h2><p>Your shift, fuel, arrivals, and tip timers are paused.</p><button class="primary-button" data-action="resume">${game.designMode ? 'BACK TO DESIGN MODE' : 'BACK TO THE SHIFT'} <span>→</span></button></div>`;
     if (game.phase === 'gameover') {
       resetInputs();
       const reason = game.endReason === 'delivered' ? 'Every order delivered. Final level complete!' : game.endReason === 'tips' ? 'No remaining tip can keep your bank at or above $0.' : 'Your last saucer was lost.';
       overlay.innerHTML = next && advanceFailed
         ? `<div class="overlay-card"><div class="card-tag">LEVEL COULD NOT LOAD</div><h2>${next.name} is waiting.</h2><p>Its artwork could not load. Retry to continue your game.</p><button class="primary-button" data-action="restart">RETRY NEXT LEVEL <span>→</span></button></div>`
-        : `<div class="overlay-card"><div class="card-tag">${game.endReason === 'delivered' ? 'GAME COMPLETE' : 'SHIFT ENDED'}</div><h2>${game.endReason === 'delivered' ? 'That’s a wrap, pilot.' : 'You’re fired!'}</h2><p>Level ${game.level.number} · ${game.level.name}<br>${reason}<br>${game.delivered}/${game.totalOrders} deliveries · Your bank: <b>${money(game.bank)}</b><br>Best shift: ${money(best)}</p><button class="primary-button" data-action="restart">NEW GAME <span>→</span></button><small class="intro-note">Choose your skill above. New games select a fresh set of six levels. Tester allows direct level selection.</small></div>`;
+        : `<div class="overlay-card"><div class="card-tag">${game.endReason === 'delivered' ? 'GAME COMPLETE' : 'SHIFT ENDED'}</div><h2>${game.endReason === 'delivered' ? 'That’s a wrap, pilot.' : 'You’re fired!'}</h2><p>Level ${game.level.number} · ${game.level.name}<br>${reason}<br>${game.delivered}/${game.totalOrders} deliveries · Your bank: <b>${money(game.bank)}</b><br>Best shift: ${money(best)}</p><button class="primary-button" data-action="new-game">NEW GAME <span>→</span></button><small class="intro-note">Start a new game to choose your shift and select a fresh delivery route.</small></div>`;
     }
   }
 }
