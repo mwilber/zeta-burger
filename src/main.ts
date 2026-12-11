@@ -179,6 +179,8 @@ function openHelp() {
 get('help').addEventListener('click', openHelp);
 get('start-help').addEventListener('click', openHelp);
 get('start').addEventListener('click', () => { void start(); });
+get('result-home').addEventListener('click', showStartScreen);
+get('result-retry').addEventListener('click', () => { void start(true); });
 designButton.addEventListener('click', () => { void start(false, !game.designMode); });
 skillSelect.addEventListener('change', () => { if (game.designMode && !starting) void start(); else updateHud(); });
 get('close-help').addEventListener('click', () => dialog.close());
@@ -197,9 +199,7 @@ get('sound').addEventListener('click', () => {
 hud.pause.addEventListener('click', pause);
 overlay.addEventListener('click', event => {
   const button = (event.target as HTMLElement).closest('button');
-  if (button?.dataset.action === 'restart') void start(advanceFailed);
-  else if (button?.dataset.action === 'new-game') showStartScreen();
-  else if (button?.dataset.action === 'resume') pause();
+  if (button?.dataset.action === 'resume') pause();
 });
 const handled = new Set(['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'KeyA', 'KeyD', 'KeyW', 'KeyS', 'KeyG', 'KeyF', 'Space', 'KeyP', 'Escape', 'Enter']);
 window.addEventListener('keydown', event => {
@@ -212,7 +212,7 @@ window.addEventListener('keydown', event => {
     else if (game.phase === 'gameover') { event.preventDefault(); if (advanceFailed) void start(true); else showStartScreen(); }
     return;
   }
-  if (game.phase === 'ready') return;
+  if (game.phase === 'ready' || game.phase === 'gameover') return;
   event.preventDefault();
   if (event.repeat) return;
   if (event.code === 'KeyG' || event.code === 'Space') toggleGear();
@@ -225,8 +225,15 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { res
 window.addEventListener('resize', resetInputs);
 function updateHud() {
   const atStart = game.phase === 'ready' && !editor.active;
-  get('start-screen').hidden = !atStart; get('gameplay').hidden = atStart;
+  const next = game.phase === 'gameover' && game.endReason === 'delivered' ? nextLevel(game.level, gameLevels) : undefined;
+  const atResults = game.phase === 'gameover' && !editor.active && (!next || advanceFailed);
+  get('start-screen').hidden = !atStart; get('result-screen').hidden = !atResults;
+  get('gameplay').hidden = atStart || atResults;
   document.body.classList.toggle('at-start-screen', atStart);
+  document.body.classList.toggle('at-result-screen', atResults);
+  get<HTMLButtonElement>('result-home').disabled = starting;
+  get<HTMLButtonElement>('result-retry').disabled = starting;
+  text(get('result-status'), starting ? 'Preparing your next stop…' : '');
   const options = get('shift-options'), optionsHost = get(atStart ? 'start-settings' : 'header-game-options');
   if (options.parentElement !== optionsHost) optionsHost.append(options);
   get<HTMLButtonElement>('start').disabled = starting;
@@ -290,7 +297,6 @@ function updateHud() {
   text(hud.pause, game.phase === 'paused' ? '▷' : 'Ⅱ');
   if (editor.active) { overlay.hidden = true; previousPhase = game.phase; return; }
   if (game.phase !== previousPhase) {
-    const next = game.phase === 'gameover' && game.endReason === 'delivered' ? nextLevel(game.level, gameLevels) : undefined;
     if (next && !advanceFailed) {
       // Keep the completed field visible while its successor loads, with no result dialog.
       overlay.hidden = true;
@@ -302,14 +308,25 @@ function updateHud() {
       toast(`${game.totalOrders} ${game.totalOrders === 1 ? 'order' : 'orders'} this shift. The first arrives at pad ${game.level.restaurant} in 5 seconds.`);
     }
     previousPhase = game.phase;
-    overlay.hidden = game.phase !== 'paused' && game.phase !== 'gameover';
+    overlay.hidden = game.phase !== 'paused';
     if (game.phase === 'paused') overlay.innerHTML = `<div class="overlay-card"><div class="card-tag">TAKE A BREATHER</div><h2>Parked in orbit.</h2><p>Your shift, fuel, arrivals, and tip timers are paused.</p><button class="primary-button" data-action="resume">${game.designMode ? 'BACK TO DESIGN MODE' : 'BACK TO THE SHIFT'} <span>→</span></button></div>`;
     if (game.phase === 'gameover') {
       resetInputs();
-      const reason = game.endReason === 'delivered' ? 'Every order delivered. Final level complete!' : game.endReason === 'tips' ? 'No remaining tip can keep your bank at or above $0.' : 'Your last saucer was lost.';
-      overlay.innerHTML = next && advanceFailed
-        ? `<div class="overlay-card"><div class="card-tag">LEVEL COULD NOT LOAD</div><h2>${next.name} is waiting.</h2><p>Its artwork could not load. Retry to continue your game.</p><button class="primary-button" data-action="restart">RETRY NEXT LEVEL <span>→</span></button></div>`
-        : `<div class="overlay-card"><div class="card-tag">${game.endReason === 'delivered' ? 'GAME COMPLETE' : 'SHIFT ENDED'}</div><h2>${game.endReason === 'delivered' ? 'That’s a wrap, pilot.' : 'You’re fired!'}</h2><p>Level ${game.level.number} · ${game.level.name}<br>${reason}<br>${game.delivered}/${game.totalOrders} deliveries · Your bank: <b>${money(game.bank)}</b><br>Best shift: ${money(best)}</p><button class="primary-button" data-action="new-game">NEW GAME <span>→</span></button><small class="intro-note">Start a new game to choose your shift and select a fresh delivery route.</small></div>`;
+      const retry = !!next && advanceFailed, won = game.endReason === 'delivered' && !retry;
+      get('result-screen').dataset.outcome = retry ? 'retry' : won ? 'win' : 'loss';
+      text(get('result-stamp'), retry ? '↻' : won ? '✓' : '×');
+      text(get('result-tag'), retry ? 'ROUTE INTERRUPTED' : won ? 'GAME COMPLETE' : 'SHIFT ENDED');
+      text(get('result-title'), retry ? 'Next stop is waiting.' : won ? 'Shift complete.' : 'You’re fired!');
+      text(get('result-message'), retry ? `${next!.name} artwork could not load. Retry to continue your game.`
+        : won ? 'Every order delivered. Your route is complete. The galaxy thanks you.'
+        : game.endReason === 'tips' ? 'No remaining delivery can cover your losses. Time to clock out.'
+        : 'Your last saucer was lost. Even the best pilots have a rough shift.');
+      text(get('result-route'), `LAST STOP · ${game.level.name.toUpperCase()}`);
+      text(get('result-bank'), money(game.bank));
+      text(get('result-deliveries'), `${game.delivered} / ${game.totalOrders}`);
+      text(get('result-best'), money(best));
+      get('result-retry').hidden = !retry;
+      window.scrollTo(0, 0); get('result-home').focus({ preventScroll: true });
     }
   }
 }

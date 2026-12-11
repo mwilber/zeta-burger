@@ -51,6 +51,28 @@
           <p><span>03 / CASH IN</span>Fly fast. Land gently. Keep the tip.</p>
         </div>
       </section>
+      <section class="result-screen" id="result-screen" aria-labelledby="result-title" hidden>
+        <div class="result-art" aria-hidden="true">
+          <div class="result-halo"></div>
+          <img src="./assets/saucer.svg" alt="">
+          <span class="result-stamp" id="result-stamp">✓</span>
+        </div>
+        <p class="eyebrow" id="result-tag">GAME COMPLETE</p>
+        <h1 id="result-title">Shift complete.</h1>
+        <p class="result-message" id="result-message"></p>
+        <p class="result-route" id="result-route"></p>
+        <dl class="result-stats">
+          <div><dt>YOUR BANK</dt><dd id="result-bank">$0.00</dd></div>
+          <div><dt>FINAL STOP DELIVERIES</dt><dd id="result-deliveries">0 / 0</dd></div>
+          <div><dt>BEST SHIFT</dt><dd id="result-best">$0.00</dd></div>
+        </dl>
+        <div class="result-actions">
+          <button class="primary-button" id="result-home">BACK TO START <span aria-hidden="true">→</span></button>
+          <button class="start-help" id="result-retry" hidden>RETRY NEXT LEVEL <span aria-hidden="true">↻</span></button>
+        </div>
+        <p class="result-status" id="result-status" role="status" aria-live="polite"></p>
+        <p class="result-footer">A fresh route. Another chance at a great shift.</p>
+      </section>
       <section id="editor-toolbar" class="editor-toolbar" aria-label="Level editor toolbar" hidden>
         <div class="editor-row editor-heading"><strong>LEVEL EDITOR <span>· WORLD FROZEN</span></strong><button id="editor-done" type="button">Done</button></div>
         <div class="editor-row">
