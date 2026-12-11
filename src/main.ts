@@ -145,17 +145,22 @@ async function start(continuing = false, designMode = game.designMode) {
   else { text(get('toast'), `Warping to ${level.name}. Your shift starts in ${START_DELAY} seconds.`); get('toast').classList.remove('visible'); }
   if (carryBank && (document.hidden || dialog.open)) {
     game.pause(); sound.stopAll(); helpPaused = dialog.open;
-  } else if (!designing) playStartJingle(carryBank);
+  } else if (!designing) playWarpIntro(carryBank);
   updateHud(); stage.focus({ preventScroll: true });
 }
-function playStartJingle(keepSpeech = false) {
-  try { sound.startJingle(START_DELAY - game.countdownTime, keepSpeech); }
-  catch { /* The start delay still works when audio is unavailable. */ }
+function playWarpIntro(keepSpeech = false) {
+  try { sound.startWarpIntro(START_DELAY - game.countdownTime, keepSpeech); }
+  catch { /* The animation still runs when audio is unavailable. */ }
+}
+function playLevelJingle() {
+  try { sound.startJingle(game.time, true); }
+  catch { /* Flight still starts when audio is unavailable. */ }
 }
 function pause() {
   game.pause(); resetInputs();
   if (game.phase === 'paused') sound.stopAll();
-  else if (game.phase === 'countdown') playStartJingle();
+  else if (game.phase === 'countdown') playWarpIntro();
+  else if (game.phase === 'playing') playLevelJingle();
   updateHud();
 }
 function toggleGear() { game.toggleGear(); }
@@ -185,7 +190,8 @@ get('sound').addEventListener('click', () => {
     button.innerHTML = enabled ? '♫' : '♫<span class="sound-slash">/</span>';
     button.setAttribute('aria-label', enabled ? 'Mute sound' : 'Enable sound');
     button.setAttribute('aria-pressed', String(enabled)); button.title = enabled ? 'Mute sound' : 'Enable sound';
-    if (enabled && game.phase === 'countdown') playStartJingle();
+    if (enabled && game.phase === 'countdown') playWarpIntro();
+    else if (enabled && game.phase === 'playing') playLevelJingle();
   } catch { toast('Audio is unavailable in this browser.'); sound.enabled = false; }
 });
 hud.pause.addEventListener('click', pause);
@@ -292,7 +298,7 @@ function updateHud() {
       return;
     }
     if (game.phase === 'playing' && previousPhase === 'countdown') {
-      sound.stopJingle();
+      playLevelJingle();
       toast(`${game.totalOrders} ${game.totalOrders === 1 ? 'order' : 'orders'} this shift. The first arrives at pad ${game.level.restaurant} in 5 seconds.`);
     }
     previousPhase = game.phase;
