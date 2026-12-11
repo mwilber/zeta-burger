@@ -171,7 +171,7 @@ test('falling obstacle explosions reuse the ship particle count, palette, and li
     const renderer = svgRendererFixture(); renderer.burst({ type, x: 100, y: 200, message: '' });
     assert.equal(renderer.particles.length, 65);
     assert.ok(renderer.particles.every(p => p.x === 100 && p.y === 200 && p.life <= CRASH_DURATION));
-    assert.ok(renderer.particles.every(p => ['#ffd297', '#ff918f', '#dabaff'].includes(p.color)));
+    assert.ok(renderer.particles.every(p => ['#ffd43b', '#ff496c', '#b16cff'].includes(p.color)));
     renderer.update(CRASH_DURATION); assert.equal(renderer.particles.length, 0);
   }
 });
