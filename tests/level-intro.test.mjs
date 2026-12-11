@@ -58,8 +58,7 @@ test('warp art animates the shared player saucer and stars under the selected le
   for (const level of LEVELS) {
     intro.setLevel(level);
     assert.equal(title.textContent, level.name.toUpperCase());
-    assert.equal(root.querySelector('[data-warp-number]').textContent, `LEVEL ${level.number}`);
-    assert.equal(root.getAttribute('aria-label'), `Warping to level ${level.number}: ${level.name}`);
+    assert.equal(root.getAttribute('aria-label'), `Warping to ${level.name}`);
   }
   intro.draw(5, false); assert.equal(content.getAttribute('opacity'), '0');
   intro.draw(4, false); assert.equal(content.getAttribute('opacity'), '1');

@@ -35,8 +35,7 @@ export class LevelIntro {
   }
 
   setLevel(level: Level) {
-    this.root.setAttribute('aria-label', `Warping to level ${level.number}: ${level.name}`);
-    this.root.querySelector('[data-warp-number]')!.textContent = `LEVEL ${level.number}`;
+    this.root.setAttribute('aria-label', `Warping to ${level.name}`);
     const title = this.root.querySelector('[data-warp-title]')!;
     title.textContent = level.name.toUpperCase();
     // Draft level names can be longer than the built-in names.
