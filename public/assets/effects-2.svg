@@ -1,62 +1,62 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-80 -90 160 180" overflow="visible">
   <defs>
     <radialGradient id="thrust-glow" gradientUnits="userSpaceOnUse" fx="0" fy="20" cx="0" cy="20" r="43" fr="1">
-      <stop offset="0" stop-color="#bac9dd40"/><stop offset="1" stop-color="#bac9dd00"/>
+      <stop offset="0" stop-color="#88b3ec40"/><stop offset="1" stop-color="#88b3ec00"/>
     </radialGradient>
   </defs>
   <style>
-    .zeta-tip[data-negative="true"] { fill: #919cac; }
+    .zeta-tip[data-negative="true"] { fill: #8aa5cc; }
   </style>
   <!-- Templates are cloned by the renderer; geometry and colors stay in this file. -->
-  <g id="star-small"><rect width=".9" height=".9" fill="#bccbdf"/></g>
+  <g id="star-small"><rect width=".9" height=".9" fill="#8ab4ee"/></g>
   <g id="star-large">
-    <rect width="1.8" height="1.8" fill="#bccbdf"/>
-    <path d="M-3 .8H4 M.8 -3V4" fill="none" stroke="#b0bed1" stroke-width=".5"/>
+    <rect width="1.8" height="1.8" fill="#8ab4ee"/>
+    <path d="M-3 .8H4 M.8 -3V4" fill="none" stroke="#7fa7df" stroke-width=".5"/>
   </g>
   <g id="gear" fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M-12 7L-14.5 12 -16 20 M12 7L14.5 12 16 20" stroke="#231f20" stroke-width="3.3"/>
-    <path d="M-19 21H-13 M13 21H19" stroke="#231f20" stroke-width="2.8"/>
-    <path d="M-12 7L-14.5 12 -16 20 M12 7L14.5 12 16 20" stroke="#c7d6d0" stroke-width="2.5"/>
-    <circle cx="-14.5" cy="12" r="1.8" fill="#c7d6d0" stroke="#231f20" stroke-width=".6"/>
-    <circle cx="14.5" cy="12" r="1.8" fill="#c7d6d0" stroke="#231f20" stroke-width=".6"/>
-    <path d="M-19 21H-13 M13 21H19" stroke="#bdf77d" stroke-width="2"/>
+    <path d="M-12 7L-14.5 12 -16 20 M12 7L14.5 12 16 20" stroke="#100c24" stroke-width="3.3"/>
+    <path d="M-19 21H-13 M13 21H19" stroke="#100c24" stroke-width="2.8"/>
+    <path d="M-12 7L-14.5 12 -16 20 M12 7L14.5 12 16 20" stroke="#a1d8c2" stroke-width="2.5"/>
+    <circle cx="-14.5" cy="12" r="1.8" fill="#a1d8c2" stroke="#100c24" stroke-width=".6"/>
+    <circle cx="14.5" cy="12" r="1.8" fill="#a1d8c2" stroke="#100c24" stroke-width=".6"/>
+    <path d="M-19 21H-13 M13 21H19" stroke="#a3ff12" stroke-width="2"/>
   </g>
-  <g id="ship-shadow"><ellipse cy="24" rx="27" ry="3" fill="#191b1e55"/></g>
+  <g id="ship-shadow"><ellipse cy="24" rx="27" ry="3" fill="#0f141c55"/></g>
   <g id="vertical-thrust">
     <ellipse cy="22" rx="38" ry="28" fill="url(#thrust-glow)"/>
-    <ellipse data-wave="0" fill="none" stroke="#bac9dd"/>
-    <ellipse data-wave="1" fill="none" stroke="#cdddf3"/>
-    <ellipse data-wave="2" fill="none" stroke="#bac9dd"/>
-    <ellipse data-wave="3" fill="none" stroke="#cdddf3"/>
+    <ellipse data-wave="0" fill="none" stroke="#88b3ec"/>
+    <ellipse data-wave="1" fill="none" stroke="#b1caeb"/>
+    <ellipse data-wave="2" fill="none" stroke="#88b3ec"/>
+    <ellipse data-wave="3" fill="none" stroke="#b1caeb"/>
   </g>
-  <g id="horizontal-thrust" fill="none" stroke="#bac9dd" stroke-width="1.5">
+  <g id="horizontal-thrust" fill="none" stroke="#88b3ec" stroke-width="1.5">
     <ellipse data-wave="0"/><ellipse data-wave="1"/><ellipse data-wave="2"/>
   </g>
   <g id="carried-order" font-family="monospace" text-anchor="middle">
-    <rect x="16" y="-18" width="9" height="10" rx="1" fill="#a7b4c6"/>
-    <rect x="18" y="-21" width="5" height="3" rx="1" fill="#abb9cc"/>
-    <path d="M18 -13H23" stroke="#555c65"/>
-    <text class="zeta-tip" data-tip="" x="21" y="-30" fill="#d2e2f9" font-size="12" font-weight="bold"/>
-    <text data-destination="" y="-46" fill="#d2e2f9" font-size="9"/>
+    <rect x="16" y="-18" width="9" height="10" rx="1" fill="#80a4d6"/>
+    <rect x="18" y="-21" width="5" height="3" rx="1" fill="#7ba4da"/>
+    <path d="M18 -13H23" stroke="#4b678c"/>
+    <text class="zeta-tip" data-tip="" x="21" y="-30" fill="#bacfee" font-size="12" font-weight="bold"/>
+    <text data-destination="" y="-46" fill="#bacfee" font-size="9"/>
   </g>
   <g id="waiting-order" font-family="monospace" text-anchor="middle">
-    <rect x="-7" y="-12" width="14" height="14" rx="2" fill="#a7b4c6"/>
-    <path d="M0 -12V2" stroke="#6c7581" stroke-width="2"/>
-    <text class="zeta-tip" data-tip="" y="-22" fill="#cdddf3" font-size="12" font-weight="bold"/>
-    <text data-count="" y="15" fill="#c1d0e5" font-size="9"/>
+    <rect x="-7" y="-12" width="14" height="14" rx="2" fill="#80a4d6"/>
+    <path d="M0 -12V2" stroke="#5e7faa" stroke-width="2"/>
+    <text class="zeta-tip" data-tip="" y="-22" fill="#b1caeb" font-size="12" font-weight="bold"/>
+    <text data-count="" y="15" fill="#8eb9f5" font-size="9"/>
   </g>
   <g id="service" font-family="monospace" text-anchor="middle">
     <g data-dwell="">
-      <rect x="-18" y="-56" width="36" height="3" rx="1" fill="#383c42"/>
-      <rect data-progress="" x="-18" y="-56" height="3" rx="1" fill="#cdddf3"/>
+      <rect x="-18" y="-56" width="36" height="3" rx="1" fill="#16275b"/>
+      <rect data-progress="" x="-18" y="-56" height="3" rx="1" fill="#b1caeb"/>
     </g>
-    <text data-refuel="" y="-66" fill="#bac9dd" font-size="10" font-weight="bold"/>
+    <text data-refuel="" y="-66" fill="#88b3ec" font-size="10" font-weight="bold"/>
   </g>
-  <g id="particle" data-crash-colors="#c3d3e8,#99a4b5,#b3c1d5" data-service-color="#cdddf3">
+  <g id="particle" data-crash-colors="#a0bfe7,#87a3ce,#81aae3" data-service-color="#b1caeb">
     <rect width="1" height="1" rx=".25"/>
   </g>
   <g id="crash-message" font-family="monospace" text-anchor="middle">
-    <text x="640" y="420" fill="#bbc9dd" font-size="22" font-weight="bold">SAUCER LOST</text>
-    <text data-message="" x="640" y="449" fill="#aab8ca" font-size="10"/>
+    <text x="640" y="420" fill="#89b2eb" font-size="22" font-weight="bold">SAUCER LOST</text>
+    <text data-message="" x="640" y="449" fill="#7da5d9" font-size="10"/>
   </g>
 </svg>

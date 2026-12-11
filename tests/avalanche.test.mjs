@@ -179,6 +179,6 @@ test('boulder disintegration produces visible granite fragments', () => {
   const renderer = svgRendererFixture();
   renderer.burst({ type: 'boulder-impact', message: '', x: 640, y: 690 });
   assert.equal(renderer.particles.length, 65);
-  assert.ok(renderer.particles.every(p => ['#c6baa2', '#877c6c', '#554e48'].includes(p.color)));
+  assert.ok(renderer.particles.every(p => ['#daba7c', '#b08f5e', '#765940'].includes(p.color)));
   assert.ok(renderer.particles.every(p => p.x === 640 && p.y === 690 && p.life > 0));
 });

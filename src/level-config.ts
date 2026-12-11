@@ -170,7 +170,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 317,
       "y": 443,
       "width": 116,
-      "color": "#ffd397",
+      "color": "#ffd43b",
       "island": {
         "x": -28,
         "width": 154
@@ -188,7 +188,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 204,
       "y": 247,
       "width": 108,
-      "color": "#a6e9d8",
+      "color": "#14ffd2",
       "island": {
         "x": -28,
         "width": 146
@@ -206,7 +206,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 413,
       "y": 640,
       "width": 108,
-      "color": "#ffd397",
+      "color": "#ffd43b",
       "island": {
         "x": -28,
         "width": 146
@@ -224,7 +224,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 946,
       "y": 282,
       "width": 116,
-      "color": "#a6e9d8",
+      "color": "#14ffd2",
       "island": {
         "x": -10,
         "width": 154
@@ -242,7 +242,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 823,
       "y": 511,
       "width": 108,
-      "color": "#ffd397",
+      "color": "#ffd43b",
       "island": {
         "x": -10,
         "width": 146
@@ -290,7 +290,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 486,
       "y": 562,
       "width": 116,
-      "color": "#ffd397",
+      "color": "#ffd43b",
       "island": {
         "x": -112,
         "width": 254
@@ -308,7 +308,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 125,
       "y": 286,
       "width": 102,
-      "color": "#a6e9f4",
+      "color": "#22e5ff",
       "island": {
         "x": -74,
         "width": 204
@@ -326,7 +326,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 1077,
       "y": 602,
       "width": 104,
-      "color": "#a6e9f4",
+      "color": "#22e5ff",
       "island": {
         "x": -36,
         "width": 217
@@ -344,7 +344,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 942,
       "y": 291,
       "width": 104,
-      "color": "#a6e9f4",
+      "color": "#22e5ff",
       "island": {
         "x": -50,
         "width": 214
@@ -362,7 +362,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 109,
       "y": 498,
       "width": 104,
-      "color": "#ffd397",
+      "color": "#ffd43b",
       "island": {
         "x": -95,
         "width": 233
@@ -402,7 +402,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 163,
       "y": 364,
       "width": 116,
-      "color": "#ffd789",
+      "color": "#ffd43b",
       "island": {
         "x": -112,
         "width": 254
@@ -420,7 +420,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 143,
       "y": 618,
       "width": 102,
-      "color": "#8de4ef",
+      "color": "#22e5ff",
       "island": {
         "x": -74,
         "width": 204
@@ -438,7 +438,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 1039,
       "y": 288,
       "width": 104,
-      "color": "#8de4ef",
+      "color": "#22e5ff",
       "island": {
         "x": -36,
         "width": 217
@@ -456,7 +456,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 995,
       "y": 618,
       "width": 104,
-      "color": "#ffd789",
+      "color": "#ffd43b",
       "island": {
         "x": -24,
         "width": 272
@@ -474,7 +474,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 416,
       "y": 619,
       "width": 104,
-      "color": "#8de4ef",
+      "color": "#22e5ff",
       "island": {
         "x": -50,
         "width": 214
@@ -492,7 +492,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 758,
       "y": 619,
       "width": 104,
-      "color": "#ffd789",
+      "color": "#ffd43b",
       "island": {
         "x": -95,
         "width": 233
@@ -518,12 +518,12 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
   seekerCount: 0,
   structures: GROTTO_BOULDERS,
   pads: [
-    { id: 0, name: 'Zeta Burger', x: 100, y: 210, width: 116, color: '#ffc479', building: { x: -78, width: 62, height: 72, kind: 'restaurant' } },
-    { id: 1, name: 'Trailhead Lodge', x: 595, y: 180, width: 110, color: '#ffc479', building: { x: 124, width: 40, height: 57, kind: 'lodge' } },
-    { id: 2, name: 'Echo Station', x: 1100, y: 355, width: 110, color: '#83d9c7', building: { x: 122, width: 35, height: 56, kind: 'echo' } },
-    { id: 3, name: 'Deepstone Lab', x: 700, y: 710, width: 110, color: '#bba5ec', building: { x: -53, width: 38, height: 53, kind: 'lab' } },
-    { id: 4, name: 'Crystal Refuge', x: 1110, y: 665, width: 110, color: '#ffc479', building: { x: 124, width: 32, height: 55, kind: 'refuge' } },
-    { id: 5, name: 'Cavern Outpost', x: 80, y: 615, width: 130, color: '#83d9c7', building: { x: -62, width: 38, height: 53, kind: 'outpost' } }
+    { id: 0, name: 'Zeta Burger', x: 100, y: 210, width: 116, color: '#ffbc32', building: { x: -78, width: 62, height: 72, kind: 'restaurant' } },
+    { id: 1, name: 'Trailhead Lodge', x: 595, y: 180, width: 110, color: '#ffbc32', building: { x: 124, width: 40, height: 57, kind: 'lodge' } },
+    { id: 2, name: 'Echo Station', x: 1100, y: 355, width: 110, color: '#14ffd2', building: { x: 122, width: 35, height: 56, kind: 'echo' } },
+    { id: 3, name: 'Deepstone Lab', x: 700, y: 710, width: 110, color: '#b16cff', building: { x: -53, width: 38, height: 53, kind: 'lab' } },
+    { id: 4, name: 'Crystal Refuge', x: 1110, y: 665, width: 110, color: '#ffbc32', building: { x: 124, width: 32, height: 55, kind: 'refuge' } },
+    { id: 5, name: 'Cavern Outpost', x: 80, y: 615, width: 130, color: '#14ffd2', building: { x: -62, width: 38, height: 53, kind: 'outpost' } }
   ]
 }, {
   "number": 9,
@@ -553,7 +553,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 162,
       "y": 243,
       "width": 116,
-      "color": "#ffd789",
+      "color": "#ffd43b",
       "island": {
         "x": -112,
         "width": 254
@@ -571,7 +571,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 1117,
       "y": 485,
       "width": 102,
-      "color": "#e9b780",
+      "color": "#ffab29",
       "island": {
         "x": -74,
         "width": 204
@@ -589,7 +589,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 1061,
       "y": 201,
       "width": 104,
-      "color": "#8de4cf",
+      "color": "#14ffd2",
       "island": {
         "x": -36,
         "width": 217
@@ -607,7 +607,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 238,
       "y": 651,
       "width": 104,
-      "color": "#ffd789",
+      "color": "#ffd43b",
       "island": {
         "x": -24,
         "width": 272
@@ -625,7 +625,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 865,
       "y": 655,
       "width": 104,
-      "color": "#e9b780",
+      "color": "#ffab29",
       "island": {
         "x": -50,
         "width": 214
@@ -656,12 +656,12 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     { id: 'east', x: 1060, y: 370, width: 180, height: 390, kind: 'tower-east' }
   ],
   pads: [
-    { id: 0, name: 'Zeta Burger', x: 395, y: 310, width: 120, color: '#ffcb79', building: { x: 126, width: 24, height: 42, kind: 'restaurant' } },
-    { id: 1, name: 'Market Balcony', x: 220, y: 590, width: 110, color: '#f58dbb', island: { x: -8, width: 118 }, building: { x: -24, width: 20, height: 38, kind: 'market' } },
-    { id: 2, name: 'Civic Crown', x: 745, y: 210, width: 124, color: '#6fe4e9', building: { x: 128, width: 22, height: 45, kind: 'civic' } },
-    { id: 3, name: 'Midtown Terrace', x: 620, y: 470, width: 110, color: '#ffcb79', island: { x: 0, width: 118 }, building: { x: 112, width: 20, height: 38, kind: 'terrace' } },
-    { id: 4, name: 'Neon Heights', x: 1080, y: 370, width: 124, color: '#f58dbb', building: { x: -16, width: 14, height: 40, kind: 'heights' } },
-    { id: 5, name: 'Eastside Balcony', x: 950, y: 600, width: 110, color: '#6fe4e9', island: { x: 0, width: 118 }, building: { x: 112, width: 20, height: 38, kind: 'eastside' } }
+    { id: 0, name: 'Zeta Burger', x: 395, y: 310, width: 120, color: '#ffd43b', building: { x: 126, width: 24, height: 42, kind: 'restaurant' } },
+    { id: 1, name: 'Market Balcony', x: 220, y: 590, width: 110, color: '#ff48b0', island: { x: -8, width: 118 }, building: { x: -24, width: 20, height: 38, kind: 'market' } },
+    { id: 2, name: 'Civic Crown', x: 745, y: 210, width: 124, color: '#22e5ff', building: { x: 128, width: 22, height: 45, kind: 'civic' } },
+    { id: 3, name: 'Midtown Terrace', x: 620, y: 470, width: 110, color: '#ffd43b', island: { x: 0, width: 118 }, building: { x: 112, width: 20, height: 38, kind: 'terrace' } },
+    { id: 4, name: 'Neon Heights', x: 1080, y: 370, width: 124, color: '#ff48b0', building: { x: -16, width: 14, height: 40, kind: 'heights' } },
+    { id: 5, name: 'Eastside Balcony', x: 950, y: 600, width: 110, color: '#22e5ff', island: { x: 0, width: 118 }, building: { x: 112, width: 20, height: 38, kind: 'eastside' } }
   ]
 }, {
   "number": 7,
@@ -843,7 +843,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 149,
       "y": 560,
       "width": 116,
-      "color": "#ffd18c",
+      "color": "#ffd43b",
       "island": {
         "x": -112,
         "width": 254
@@ -861,7 +861,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 105,
       "y": 196,
       "width": 102,
-      "color": "#ff9ca5",
+      "color": "#ff6475",
       "island": {
         "x": -74,
         "width": 204
@@ -879,7 +879,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 665,
       "y": 317,
       "width": 104,
-      "color": "#72e6dc",
+      "color": "#14ffd2",
       "island": {
         "x": -36,
         "width": 217
@@ -897,7 +897,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 989,
       "y": 613,
       "width": 104,
-      "color": "#ffd18c",
+      "color": "#ffd43b",
       "island": {
         "x": -24,
         "width": 272
@@ -938,7 +938,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 142,
       "y": 310,
       "width": 116,
-      "color": "#ffd789",
+      "color": "#ffd43b",
       "island": {
         "x": -112,
         "width": 254
@@ -956,7 +956,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 1100,
       "y": 420,
       "width": 102,
-      "color": "#b1b5ff",
+      "color": "#9390ff",
       "island": {
         "x": -74,
         "width": 204
@@ -974,7 +974,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 131,
       "y": 625,
       "width": 104,
-      "color": "#ffd789",
+      "color": "#ffd43b",
       "island": {
         "x": -24,
         "width": 272
@@ -992,7 +992,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 865,
       "y": 655,
       "width": 104,
-      "color": "#b1b5ff",
+      "color": "#9390ff",
       "island": {
         "x": -50,
         "width": 214
@@ -1010,7 +1010,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 1080,
       "y": 157,
       "width": 104,
-      "color": "#80e9ff",
+      "color": "#22e5ff",
       "island": {
         "x": -95,
         "width": 233
@@ -1045,7 +1045,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 1005,
       "y": 595,
       "width": 116,
-      "color": "#ffd789",
+      "color": "#ffd43b",
       "motion": {
         "x": 18,
         "y": 12,
@@ -1068,7 +1068,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 134,
       "y": 484,
       "width": 102,
-      "color": "#b1b5ff",
+      "color": "#9390ff",
       "motion": {
         "x": 16,
         "y": 12,
@@ -1091,7 +1091,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 727,
       "y": 284,
       "width": 104,
-      "color": "#80e9ff",
+      "color": "#22e5ff",
       "motion": {
         "x": 18,
         "y": 10,
@@ -1114,7 +1114,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 224,
       "y": 204,
       "width": 102,
-      "color": "#b1b5ff",
+      "color": "#9390ff",
       "island": {
         "x": -74,
         "width": 204
@@ -1154,7 +1154,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 663,
       "y": 635,
       "width": 116,
-      "color": "#ff9b47",
+      "color": "#ff8c20",
       "island": {
         "x": -112,
         "width": 254
@@ -1172,7 +1172,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 136,
       "y": 234,
       "width": 102,
-      "color": "#ff9b47",
+      "color": "#ff8c20",
       "island": {
         "x": -74,
         "width": 204
@@ -1190,7 +1190,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 101,
       "y": 596,
       "width": 104,
-      "color": "#b4ed72",
+      "color": "#a3ff12",
       "island": {
         "x": -36,
         "width": 217
@@ -1208,7 +1208,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 934,
       "y": 259,
       "width": 104,
-      "color": "#d7a0ff",
+      "color": "#c16aff",
       "island": {
         "x": -24,
         "width": 272
@@ -1226,7 +1226,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 1069,
       "y": 594,
       "width": 104,
-      "color": "#ff9b47",
+      "color": "#ff8c20",
       "island": {
         "x": -50,
         "width": 214
@@ -1260,7 +1260,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 211,
       "y": 611,
       "width": 116,
-      "color": "#ff65d8",
+      "color": "#ff48cf",
       "island": {
         "x": -112,
         "width": 254
@@ -1278,7 +1278,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 542,
       "y": 323,
       "width": 102,
-      "color": "#ff65d8",
+      "color": "#ff48cf",
       "island": {
         "x": -74,
         "width": 204
@@ -1296,7 +1296,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 974,
       "y": 225,
       "width": 104,
-      "color": "#53f4ff",
+      "color": "#22e5ff",
       "island": {
         "x": -36,
         "width": 217
@@ -1314,7 +1314,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 1004,
       "y": 598,
       "width": 104,
-      "color": "#ffb86b",
+      "color": "#ffab29",
       "island": {
         "x": -24,
         "width": 272
@@ -1348,7 +1348,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 408,
       "y": 590,
       "width": 116,
-      "color": "#b6c8d8",
+      "color": "#84b8e6",
       "island": {
         "x": -112,
         "width": 254
@@ -1366,7 +1366,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 116,
       "y": 340,
       "width": 102,
-      "color": "#b6c8d8",
+      "color": "#84b8e6",
       "island": {
         "x": -74,
         "width": 204
@@ -1384,7 +1384,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 697,
       "y": 400,
       "width": 104,
-      "color": "#b6c8d8",
+      "color": "#84b8e6",
       "island": {
         "x": -36,
         "width": 217
@@ -1402,7 +1402,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 1004,
       "y": 594,
       "width": 104,
-      "color": "#b6c8d8",
+      "color": "#84b8e6",
       "island": {
         "x": -24,
         "width": 272
@@ -1436,7 +1436,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 190,
       "y": 403,
       "width": 116,
-      "color": "#bdf77d",
+      "color": "#a3ff12",
       "island": {
         "x": -112,
         "width": 254
@@ -1454,7 +1454,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 627,
       "y": 575,
       "width": 102,
-      "color": "#da9fec",
+      "color": "#dc5bff",
       "island": {
         "x": -74,
         "width": 204
@@ -1472,7 +1472,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "x": 989,
       "y": 413,
       "width": 104,
-      "color": "#98daed",
+      "color": "#22e5ff",
       "island": {
         "x": -36,
         "width": 217

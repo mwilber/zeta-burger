@@ -280,7 +280,7 @@ export class Renderer {
     const serviceColor = template?.getAttribute('data-service-color') ?? '';
     for (let i = 0; i < (crash ? 65 : 24); i++) {
       const angle = Math.random() * Math.PI * 2, speed = 25 + Math.random() * (crash ? 155 : 65);
-      this.particles.push({ x: event.x, y: event.y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, age: 0, life: .5 + Math.random() * (CRASH_DURATION - .5), color: rock ? ['#c6baa2', '#877c6c', '#554e48'][i % 3] : crash ? colors[i % colors.length] : serviceColor, size: 2 + Math.random() * (rock ? 7 : 3) });
+      this.particles.push({ x: event.x, y: event.y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, age: 0, life: .5 + Math.random() * (CRASH_DURATION - .5), color: rock ? ['#daba7c', '#b08f5e', '#765940'][i % 3] : crash ? colors[i % colors.length] : serviceColor, size: 2 + Math.random() * (rock ? 7 : 3) });
     }
   }
   update(dt: number) {
