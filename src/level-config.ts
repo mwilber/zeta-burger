@@ -49,6 +49,8 @@ export interface LevelConfig {
   number: number;
   id: string;
   name: string;
+  // Level difficulty: 1 = Side Gig, 2 = Full Time, 3 = Lifer.
+  skillLevel: 1 | 2 | 3;
   theme: string;
   // Optional SVG basenames (without extension), keyed by logical asset name.
   // Lets editor-created levels reuse artwork from any existing level.
@@ -86,12 +88,14 @@ export interface LevelConfig {
 // than the restaurant are delivery destinations automatically.
 // During development, levels are a LIFO stack: prepend each new level here.
 // Add matching assets named <original-name>-<number>.svg.
-// Array order is play order. Rearrange level entries without changing their
-// numbers, IDs, or asset filenames. The first entry is the starting level.
+// Array order controls the development selector and Tester progression.
+// Standard games randomly select six levels, ordered by skillLevel.
+// Keep numbers, IDs, and asset filenames stable.
 export const LEVEL_CONFIG: LevelConfig[] = [{
   "number": 13,
   "id": "avalanche",
   "name": "Avalanche",
+  "skillLevel": 3,
   "theme": "A delivery route between two mountains. Land to halt new boulders on your side; watch for rocks already rolling.",
   "gravity": 100,
   "start": {
@@ -255,6 +259,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
   "number": 12,
   "id": "blizzard",
   "name": "Blizzard",
+  "skillLevel": 3,
   "theme": "Alpine deliveries in whiteout winds. Dodge the giant snowflakes and brake before landing.",
   "gravity": 100,
   "storm": {
@@ -374,6 +379,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
   "number": 11,
   "id": "srormfront",
   "name": "Srormfront",
+  "skillLevel": 2,
   "theme": "Deliver through the squall. Fight the gusts and clear the ground charge before lightning strikes.",
   "gravity": 100,
   "storm": {
@@ -503,6 +509,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
   number: 10,
   id: 'grotto',
   name: 'Grotto',
+  skillLevel: 2,
   theme: 'From blue skies to the heart of a mountain. Follow the passages around the great central boulders.',
   gravity: 100,
   start: { x: 175, y: 90 },
@@ -522,6 +529,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
   "number": 9,
   "id": "freeman",
   "name": "Freeman",
+  "skillLevel": 2,
   "theme": "Inside Freeman Dyson’s sphere. Circle the star, brake against its gentle pull, and dock for safety.",
   "gravity": 0,
   "star": {
@@ -634,6 +642,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
   number: 8,
   id: 'megalopolis',
   name: 'Megalopolis',
+  skillLevel: 1,
   theme: 'City canyons. Clear the towers, then descend onto rooftops and balconies.',
   gravity: 100,
   start: { x: 640, y: 80 },
@@ -658,6 +667,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
   "number": 7,
   "id": "abyss",
   "name": "Abyss",
+  "skillLevel": 2,
   "theme": "Thread the kelp openings. Ride the reversing current. Dock to shelter from the fish.",
   "gravity": 35,
   "current": {
@@ -904,6 +914,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
   "number": 6,
   "id": "event-horizon",
   "name": "Event Horizon",
+  "skillLevel": 3,
   "theme": "Stay on the outer rim. The black hole pulls harder as you approach. Land for safety.",
   "gravity": 0,
   "blackHole": {
@@ -1016,6 +1027,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
   "number": 5,
   "id": "zero-g",
   "name": "Zero G",
+  "skillLevel": 1,
   "theme": "No gravity. Hold Down on a pad for 250 ms to engage the landing clamp.",
   "gravity": 0,
   "thrustScale": 0.3,
@@ -1125,6 +1137,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
   "number": 4,
   "id": "trick-or-treat",
   "name": "Trick Or Treat",
+  "skillLevel": 2,
   "theme": "Burgers, boos, and midnight deliveries. Land to escape the ghosts.",
   "gravity": 100,
   "start": {
@@ -1230,6 +1243,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
   "number": 3,
   "id": "obsession",
   "name": "Obsession",
+  "skillLevel": 3,
   "theme": "Neon skies. Something is following you. Land for safety.",
   "gravity": 100,
   "start": {
@@ -1317,6 +1331,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
   "number": 2,
   "id": "meteor-shower",
   "name": "Meteor Shower",
+  "skillLevel": 2,
   "theme": "Cool skies. Watch for falling rocks.",
   "gravity": 100,
   "start": {
@@ -1404,6 +1419,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
   "number": 1,
   "id": "luna",
   "name": "Luna",
+  "skillLevel": 1,
   "theme": "Low gravity. High stakes.",
   "gravity": 100,
   "start": {

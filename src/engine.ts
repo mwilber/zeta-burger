@@ -52,6 +52,7 @@ export class Game {
   bank = 0;
   delivered = 0;
   orders: Order[] = [];
+  deliverySequence: number[] = [];
   skill: Skill = 'normal';
   level: Level;
   // Live geometry belongs to this shift; level definitions stay at their origin.
@@ -116,11 +117,21 @@ export class Game {
     this.lightning = []; this.lightningSpawnTime = LIGHTNING.spawnDelay; this.nextLightningId = 0;
     this.fuel = FUEL.capacity; this.tilt = 0; this.landingBounceTime = 0; this.lowFuelWarned = false; this.endReason = null;
     const setting = SKILLS[skill];
+    // Exhaust each shuffled round of delivery pads before starting another.
+    this.deliverySequence = [];
+    while (level.destinations.length && this.deliverySequence.length < setting.orders) {
+      const round = [...level.destinations];
+      for (let i = round.length - 1; i > 0; i--) {
+        const j = Math.floor(this.random() * (i + 1));
+        [round[i], round[j]] = [round[j], round[i]];
+      }
+      this.deliverySequence.push(...round.slice(0, setting.orders - this.deliverySequence.length));
+    }
     // The first order always arrives five seconds into the shift.
     let availableAt = 5;
-    for (let id = 1; id <= (level.destinations.length ? setting.orders : 0); id++) {
+    for (const [index, target] of this.deliverySequence.entries()) {
+      const id = index + 1;
       if (id > 1) availableAt += setting.arrivalMin + this.random() * (setting.arrivalMax - setting.arrivalMin);
-      const target = level.destinations[Math.min(level.destinations.length - 1, Math.floor(this.random() * level.destinations.length))];
       const initialTip = Math.round((5 + this.random() * 5) * 100) / 100;
       this.orders.push({ id, target, initialTip, elapsed: 0, availableAt, status: 'scheduled' });
     }
