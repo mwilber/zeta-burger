@@ -1,13 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Sound } from '../dist/src/audio.js';
-import { Game, LANDING_BOUNCE, PHYSICS, ZERO_G } from '../dist/src/engine.js';
+import { Game, START_DELAY, LANDING_BOUNCE, PHYSICS, ZERO_G } from '../dist/src/engine.js';
 import { LEVELS } from '../dist/src/levels.js';
 import SamJs from '../dist/src/vendor/sam-js.js';
 import { DISPATCH_VOICE, THANKS_VOICES } from '../dist/src/speech.js';
 import { SPEECH_CONFIG } from '../dist/src/level-config.js';
 import { sidFrequency } from '../dist/src/sid.js';
-import { START_JINGLE, WIN_JINGLE, LOSE_JINGLE } from '../dist/src/music.js';
+import { START_JINGLE, WARP_MUSIC, WIN_JINGLE, LOSE_JINGLE, midiFrequency } from '../dist/src/music.js';
 const luna = LEVELS.find(level => level.id === 'luna');
 const idle = { up: false, down: false, left: false, right: false };
 
@@ -52,11 +52,11 @@ function audio() {
 
 function playing(level = luna) {
   const game = new Game(() => .5, level); game.start();
-  game.step(3, idle);
+  game.step(START_DELAY, idle);
   return game;
 }
 
-test('start jingle is audible by default and completes during the three-second start delay', () => {
+test('level arrival jingle is audible by default and keeps its short arrangement', () => {
   const { sound, context, nodes } = audio(); sound.startJingle();
   assert.equal(sound.enabled, true); assert.equal(context.resumeCalls, 1);
   assert.ok(nodes.length > 20, 'compact arrangement retains the layered accompaniment');
@@ -83,10 +83,50 @@ test('pausing cancels scheduled notes and resuming plays only the remaining melo
   assert.ok(resumed.every(node => node.stops[0] < context.currentTime + 1.6));
 });
 
-test('resuming after the shorter intro finishes leaves the rest of the countdown silent', () => {
+test('resuming after the level arrival jingle finishes does not replay it', () => {
   const { sound, nodes } = audio();
   sound.startJingle(1.6);
-  assert.equal(nodes.length, 0, 'finished music is not restarted during the countdown');
+  assert.equal(nodes.length, 0, 'finished arrival music is not restarted during gameplay');
+});
+
+test('warp animation has its own full-length music, engine sweeps, and passing-star noise', () => {
+  const { sound, context, nodes } = audio(); sound.startWarpIntro();
+  const melody = nodes.slice(0, WARP_MUSIC.channels[0].notes.length);
+  assert.deepEqual(melody.map(node => node.pitch), WARP_MUSIC.channels[0].notes.map(note => sidFrequency(midiFrequency(note.midi))));
+  assert.ok(nodes.some(node => node.kind === 'noise' && node.stops[0] - node.starts[0] === START_DELAY), 'engine bed spans the entire animation');
+  const sweeps = nodes.filter(node => node.kind !== 'noise' && node.frequency.changes.length > 5);
+  assert.ok(sweeps.some(node => node.pitch === sidFrequency(110) && node.starts[0] === context.currentTime), 'engine builds at entry');
+  assert.ok(sweeps.some(node => node.pitch === sidFrequency(1320) && node.starts[0] === context.currentTime + 4.4), 'exit sweep matches the ship departure');
+  assert.ok(nodes.filter(node => node.kind === 'noise' && Math.abs(node.buffer.duration - .58) < .0001).length >= 6);
+  assert.ok(nodes.every(node => node.stops[0] <= context.currentTime + START_DELAY + .002));
+});
+
+test('pause and resume continue the remaining warp music and effects without replaying entry', () => {
+  const { sound, context, nodes } = audio(); sound.startWarpIntro();
+  const original = [...nodes], elapsed = 3.93;
+  const pending = original.filter(node => node.stops[0] - (node.kind === 'noise' ? 0 : .002) > context.currentTime + elapsed);
+  sound.stopAll(); assert.ok(original.every(node => node.stops.length === 2));
+  sound.startWarpIntro(elapsed);
+  const resumed = nodes.slice(original.length);
+  assert.equal(resumed.length, pending.length);
+  assert.ok(resumed.every(node => node.starts[0] >= context.currentTime && node.stops[0] <= context.currentTime + START_DELAY - elapsed + .002));
+  assert.ok(resumed.some(node => node.kind === 'noise' && node.offsets[0] === elapsed), 'engine bed resumes inside its original buffer');
+  assert.ok(!resumed.some(node => node.pitch === sidFrequency(110)), 'entry sweep has already finished');
+});
+
+test('mute, restart, and the level arrival cancel every warp sound; completed intros stay silent', () => {
+  const { sound, nodes } = audio(); sound.startWarpIntro();
+  const first = [...nodes]; sound.startWarpIntro();
+  assert.ok(first.every(node => node.stops.length === 2));
+  const replay = nodes.slice(first.length); sound.toggle();
+  assert.ok(replay.every(node => node.stops.length === 2));
+  const count = nodes.length; sound.startWarpIntro(2); assert.equal(nodes.length, count);
+  sound.enabled = true; sound.startWarpIntro(5); assert.equal(nodes.length, count);
+  sound.startWarpIntro(4.5); const warp = nodes.slice(count), beforeArrival = nodes.length;
+  sound.startJingle(0, true);
+  assert.ok(warp.every(node => node.stops.length === 2));
+  assert.equal(nodes[beforeArrival].pitch, sidFrequency(midiFrequency(START_JINGLE.channels[0].notes[0].midi)));
+  assert.ok(nodes[beforeArrival].starts[0] === sound.context.currentTime);
 });
 
 test('resuming during percussion continues from inside its original noise buffer', () => {
@@ -336,7 +376,7 @@ test('final Thanks finishes before victory music and survives automatic level ad
   const music = win.nodes.slice(count);
   assert.equal(Math.min(...music.map(node => node.starts[0])), end, 'victory music follows speech');
   assert.ok(music.every(node => node.starts[0] >= end), 'bass, arpeggios, and drums also wait for speech');
-  win.sound.stopAll(true); win.sound.startJingle(0, true);
+  win.sound.stopAll(true); win.sound.startWarpIntro(0, true);
   assert.equal(thanks.stops.length, 1, 'next-level startup preserves the final delivery speech');
   win.sound.stopAll();
   assert.equal(thanks.stops.length, 2, 'pause still cancels speech during the new countdown');

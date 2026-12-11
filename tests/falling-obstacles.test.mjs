@@ -155,7 +155,7 @@ test('simultaneous falling obstacle hits cost a single life and cannot hit the a
 test('countdown, pause, final explosion, and game over freeze obstacles; replay and level change clear them', () => {
   const game = new Game(() => .5, shower); game.start(); fly(game, 2);
   assert.deepEqual(game.fallingObstacles, []);
-  game.step(1, idle); assert.equal(game.phase, 'playing'); assert.deepEqual(game.fallingObstacles, []);
+  game.step(START_DELAY - 2, idle); assert.equal(game.phase, 'playing'); assert.deepEqual(game.fallingObstacles, []);
   game.fallingObstacles = [createFallingObstacle()]; game.fallingObstacleSpawnTime = .5;
   game.pause(); const snapshot = JSON.stringify(game.fallingObstacles); fly(game, 1);
   assert.equal(JSON.stringify(game.fallingObstacles), snapshot); assert.equal(game.fallingObstacleSpawnTime, .5);

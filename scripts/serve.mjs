@@ -2,6 +2,7 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { stopProjectServers } from './server-processes.mjs';
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 const mime = {
@@ -65,6 +66,7 @@ export function createStaticServer(base = dist) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   await readFile(path.join(dist, 'index.html'));
+  await stopProjectServers();
   const port = Number(process.env.PORT || 5173);
   const server = createStaticServer();
   server.listen(port, '0.0.0.0', () => console.log(`Zeta Burger listening on port ${port}`));

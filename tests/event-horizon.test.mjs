@@ -112,7 +112,7 @@ test('landed immunity needs no fuel and ends when gear retracts or the ship take
 
 test('the pull freezes during countdown, pause, and game over; replacement ships stay safely clamped', () => {
   const game = new Game(() => .5, level); game.start(); const spawn = { ...game.ship };
-  fly(game, 2); assert.deepEqual(game.ship, spawn); fly(game, 1);
+  fly(game, 2); assert.deepEqual(game.ship, spawn); fly(game, START_DELAY - 2);
   game.pause(); fly(game, 2); assert.deepEqual(game.ship, spawn); game.pause();
   game.ship.x = 640; game.ship.y = 380; game.step(dt, idle); fly(game, CRASH_DURATION);
   assert.equal(game.ship.landed, level.restaurant); assert.equal(game.clinging, true);

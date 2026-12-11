@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { swipeThrust, TouchControls } from '../dist/src/touch-controls.js';
-import { Game, PHYSICS, FUEL, ZERO_G } from '../dist/src/engine.js';
+import { Game, START_DELAY, PHYSICS, FUEL, ZERO_G } from '../dist/src/engine.js';
 import { LEVELS } from '../dist/src/levels.js';
 
 const neutral = { left: 0, right: 0, up: 0, down: 0 };
@@ -123,7 +123,7 @@ test('countdown and crash screens swallow touches without flight actions; deskto
 
 function airborne(id = 'luna') {
   const level = LEVELS.find(level => level.id === id), game = new Game(() => .5, level);
-  game.start(); game.step(3, neutral);
+  game.start(); game.step(START_DELAY, neutral);
   game.ship = { x: 410, y: 360, vx: 0, vy: 0, gear: false, landed: null };
   return game;
 }

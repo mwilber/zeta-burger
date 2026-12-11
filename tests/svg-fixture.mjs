@@ -2,7 +2,7 @@ import { Renderer } from '../dist/src/renderer.js';
 import { readFileSync } from 'node:fs';
 // Small SVG node stand-in for the existing flight/effect regression tests.
 // Browser visual QA covers actual SVG parsing, loading, and layout.
-function node() {
+export function node() {
   const attributes = new Map(), descendants = new Map();
   return {
     style: {}, children: [], textContent: '',
@@ -12,7 +12,8 @@ function node() {
       if (!descendants.has(selector)) descendants.set(selector, node());
       return descendants.get(selector);
     },
-    append(...children) { children.forEach(child => { child.parentElement = this; this.children.push(child); }); }
+    append(...children) { children.forEach(child => { child.parentElement = this; this.children.push(child); }); },
+    replaceChildren(...children) { this.children = []; this.append(...children); }
   };
 }
 export function svgRendererFixture() {

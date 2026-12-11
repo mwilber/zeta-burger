@@ -109,7 +109,7 @@ test('snowfall respects population limits, countdown, pause, final crash, and re
   fly(game, 2); assert.equal(JSON.stringify({ time: game.time, obstacles: game.fallingObstacles }), paused);
   game.start('casual', level, { designMode: false });
   fly(game, 2); assert.equal(game.time, 0); assert.deepEqual(game.fallingObstacles, []);
-  fly(game, 2.1); assert.ok(game.fallingObstacles.length);
+  fly(game, START_DELAY - 2 + 1.1); assert.ok(game.fallingObstacles.length);
   game.lives = 1; game.crash('test');
   const final = JSON.stringify(game.fallingObstacles); fly(game, CRASH_DURATION + 1);
   assert.equal(game.phase, 'gameover'); assert.equal(JSON.stringify(game.fallingObstacles), final);

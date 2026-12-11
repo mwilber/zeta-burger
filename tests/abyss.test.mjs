@@ -142,7 +142,7 @@ test('fish pursue in open water, swim through scenery, wander around docked ship
 test('currents and fish freeze on countdown, pause, and final crash, then reset on restart and level change', () => {
   const game = new Game(() => .5, abyss); game.start();
   const snapshot = () => JSON.stringify({ ship: game.ship, pads: game.pads, fish: game.seekers, time: game.time });
-  const start = snapshot(); fly(game, 2); assert.equal(snapshot(), start); fly(game, 1);
+  const start = snapshot(); fly(game, 2); assert.equal(snapshot(), start); fly(game, START_DELAY - 2);
   dock(game); fly(game, .5); game.pause();
   const paused = snapshot(); fly(game, 2); assert.equal(snapshot(), paused);
   game.pause(); game.lives = 1; game.crash('test'); const final = snapshot();
