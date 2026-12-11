@@ -54,7 +54,7 @@ test('warp art animates the shared player saucer and stars under the selected le
   const content = root.querySelector('[data-warp-content]'), title = root.querySelector('[data-warp-title]');
   const saucer = root.querySelector('[data-warp-ship]'), stars = root.querySelector('[data-warp-stars]');
   assert.equal(ship.parentElement, saucer);
-  assert.equal(stars.children.length, 100);
+  assert.equal(stars.children.length, 420);
   for (const level of LEVELS) {
     intro.setLevel(level);
     assert.equal(title.textContent, level.name.toUpperCase());

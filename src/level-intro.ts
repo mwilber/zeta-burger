@@ -11,7 +11,7 @@ export class LevelIntro {
   private content: SVGGElement;
   private ship: SVGGElement;
   private progress: SVGPathElement;
-  private streaks: { node: SVGPathElement; angle: number; phase: number; speed: number }[];
+  private streaks: { node: SVGPathElement; x: number; y: number; phase: number; speed: number }[];
 
   constructor(readonly root: SVGGElement, saucer: SVGGElement, level: Level) {
     this.content = root.querySelector<SVGGElement>('[data-warp-content]')!;
@@ -22,11 +22,15 @@ export class LevelIntro {
     root.setAttribute('role', 'img');
     this.setLevel(level);
     const stars = root.querySelector('[data-warp-stars]')!;
-    this.streaks = Array.from({ length: 100 }, (_, i) => {
+    let seed = 4827;
+    const random = () => { seed = seed * 16807 % 2147483647; return seed / 2147483647; };
+    const colors = ['#dbeaff', '#dbeaff', '#dbeaff', '#b5d78b', '#8ab8f3', '#f2d9ac', '#a9e8dd'];
+    this.streaks = Array.from({ length: 420 }, () => {
       const node = document.createElementNS(SVG, 'path');
-      set(node, { stroke: i % 5 === 0 ? '#bdf77d' : i % 3 === 0 ? '#7cbbff' : '#dbeaff', 'stroke-width': i % 4 === 0 ? 2 : 1 });
+      set(node, { stroke: colors[Math.floor(random() * colors.length)] });
       stars.append(node);
-      return { node, angle: i * 2.399963, phase: (i * .618034) % 1, speed: .38 + (i % 7) * .045 };
+      // Independent positions and depths avoid the rotating arms of a spiral distribution.
+      return { node, x: (random() - .5) * 2560, y: (random() - .5) * 1520, phase: random(), speed: 1.8 + random() * .6 };
     });
   }
 
@@ -45,13 +49,16 @@ export class LevelIntro {
     set(this.content, { opacity: Math.max(0, fade) });
     set(this.progress, { 'stroke-dashoffset': 1 - elapsed / START_DELAY });
     for (const streak of this.streaks) {
-      const depth = reducedMotion ? streak.phase : (streak.phase + elapsed * streak.speed) % 1;
-      const radius = 35 + depth * depth * 920;
-      const tail = Math.max(25, radius - (reducedMotion ? 2 : 8 + depth * depth * 145));
-      const x = Math.cos(streak.angle), y = Math.sin(streak.angle) * .72;
+      // Move toward the camera in depth. Perspective makes each star accelerate
+      // straight past the viewer; the tail is its position a moment earlier.
+      const travel = streak.phase * 5 - (reducedMotion ? 0 : elapsed * streak.speed);
+      const depth = .15 + ((travel % 5) + 5) % 5;
+      const x = streak.x / depth, y = streak.y / depth;
+      const tailScale = reducedMotion ? Math.max(0, 1 - 2 / Math.max(1, Math.hypot(x, y))) : depth / (depth + streak.speed * .16);
       set(streak.node, {
-        d: `M${640 + x * tail} ${420 + y * tail}L${640 + x * radius} ${420 + y * radius}`,
-        opacity: Math.min(1, depth * 3) * .75
+        d: `M${640 + x * tailScale} ${420 + y * tailScale}L${640 + x} ${420 + y}`,
+        opacity: Math.min(.85, (5.15 - depth) * .45),
+        'stroke-width': Math.min(1.8, .45 + .7 / depth)
       });
     }
     const arrival = Math.min(1, elapsed / .8), departure = Math.max(0, (elapsed - 4.4) / .6);
