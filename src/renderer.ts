@@ -7,6 +7,7 @@ import type { ArtBox } from './svg-art.js';
 import { CRASH_DURATION, FUEL, SEEKERS, verticalThrustDirection } from './engine.js';
 import type { Game, Controls, GameEvent } from './engine.js';
 import { LIGHTNING, lightningArcPulse, windVelocity, windOffset } from './storm.js';
+import { LevelIntro } from './level-intro.js';
 
 const SVG = 'http://www.w3.org/2000/svg';
 interface Particle { x: number; y: number; vx: number; vy: number; age: number; life: number; color: string; size: number; node?: SVGGElement }
@@ -32,6 +33,8 @@ export class Renderer {
   private assetCache = new Map<string, Promise<Element>>();
   private images = new Map<string, SVGImageElement[]>();
   private scene = this.group();
+  private introLayer = this.group();
+  private intro?: LevelIntro;
   private stationLayer = this.group();
   private particleLayer = this.group();
   private fallingObstacleLayer = this.group();
@@ -67,7 +70,8 @@ export class Renderer {
 
   constructor(stage: SVGSVGElement, level: Level = LEVELS[0]) {
     attr(stage, { viewBox: `0 0 ${WORLD_WIDTH} ${WORLD_HEIGHT}` });
-    stage.replaceChildren(this.scene);
+    stage.replaceChildren(this.scene, this.introLayer);
+    visible(this.introLayer, false);
     this.ready = this.setLevel(level);
   }
   private group(): SVGGElement { return document.createElementNS(SVG, 'g'); }
@@ -107,6 +111,7 @@ export class Renderer {
     if (this.level === level && this.loaded) return Promise.resolve(true);
     if (this.loaded && this.level && this.artworkKey(this.level) === this.artworkKey(level)) {
       this.level = level;
+      this.intro?.setLevel(level);
       this.buildStations(level.pads);
       for (const structure of level.structures) {
         const node = this.scene.querySelector<SVGGElement>(`[data-structure="${structure.id}"]`);
@@ -141,6 +146,8 @@ export class Renderer {
       }));
       if (version !== this.loadVersion) return false;
       this.templates = templates;
+      this.intro = new LevelIntro(this.asset('warp-intro', [0, 0, WORLD_WIDTH, WORLD_HEIGHT]), this.asset('saucer', [-24, -17, 48, 25]), level);
+      this.introLayer.replaceChildren(this.intro.root);
       this.scene.replaceChildren(); this.stationLayer.replaceChildren(); this.particleLayer.replaceChildren();
       this.fallingObstacleLayer.replaceChildren(); this.fallingObstacleNodes.clear();
       this.boulderLayer.replaceChildren(); this.boulderNodes.clear();
@@ -215,6 +222,7 @@ export class Renderer {
     } catch (error) {
       if (version !== this.loadVersion) return false;
       console.error(error);
+      visible(this.introLayer, false); visible(this.scene, true);
       this.scene.replaceChildren();
       const message = document.createElementNS(SVG, 'text');
       attr(message, { x: WORLD_WIDTH / 2, y: WORLD_HEIGHT / 2, fill: 'white', 'text-anchor': 'middle' });
@@ -411,6 +419,12 @@ export class Renderer {
   }
   draw(game: Game, controls: Controls, dt: number, time: number) {
     if (this.level !== game.level || !this.loaded) return;
+    visible(this.introLayer, game.introActive);
+    visible(this.scene, !game.introActive);
+    if (game.introActive) {
+      this.intro?.draw(game.countdownTime, this.reducedMotion);
+      return;
+    }
     if (this.pads !== game.level.pads) this.buildStations(game.level.pads);
     for (const star of this.stars) {
       attr(star.node, { opacity: .3 + (this.reducedMotion ? .25 : (Math.sin(time * .55 + star.phase) + 1) * .25) });

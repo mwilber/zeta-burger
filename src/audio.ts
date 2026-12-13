@@ -1,19 +1,19 @@
-import { LANDING_BOUNCE, verticalThrustDirection } from './engine.js';
+import { LANDING_BOUNCE, START_DELAY, verticalThrustDirection } from './engine.js';
 import type { Game, GameEvent, Controls } from './engine.js';
 import { SPEECH_CONFIG } from './level-config.js';
 import { DISPATCH_VOICE, THANKS_VOICES, SPEECH_SAMPLE_RATE, synthesizeSpeech } from './speech.js';
 import type { SamVoice } from './vendor/sam-js.js';
 import { sidEnvelope, sidFrequency, sidNoise, sidPitch, sidWaveform } from './sid.js';
 import type { SidPatch, SidWaveform } from './sid.js';
-import { START_JINGLE, WIN_JINGLE, LOSE_JINGLE, midiFrequency } from './music.js';
+import { START_JINGLE, WARP_MUSIC, WIN_JINGLE, LOSE_JINGLE, midiFrequency } from './music.js';
 import type { JingleScore } from './music.js';
-type SoundGroup = 'jingle' | 'effects' | 'landing' | 'speech';
+type SoundGroup = 'jingle' | 'warp' | 'effects' | 'landing' | 'speech';
 type ThrustChannel = 'vertical' | 'side';
 interface ThrustVoice { carrier: OscillatorNode; wobble: OscillatorNode; gain: GainNode }
 export class Sound {
   context: AudioContext | null = null;
   enabled = true;
-  private sources: Record<SoundGroup, Set<AudioScheduledSourceNode>> = { jingle: new Set(), effects: new Set(), landing: new Set(), speech: new Set() };
+  private sources: Record<SoundGroup, Set<AudioScheduledSourceNode>> = { jingle: new Set(), warp: new Set(), effects: new Set(), landing: new Set(), speech: new Set() };
   private speechBuffers = new Map<string, AudioBuffer>();
   private noiseBuffers = new Map<string, AudioBuffer>();
   private effectsBus: DynamicsCompressorNode | null = null;
@@ -29,10 +29,29 @@ export class Sound {
   startJingle(elapsed = 0, keepSpeech = false) {
     this.stopAll(keepSpeech);
     if (!this.enabled) return;
-    // Called from Start/Resume gestures so the browser can unlock audio.
+    // The warp intro unlocks audio on Start; level arrival and Resume reuse it.
     this.context ??= new AudioContext();
     void this.context.resume().catch(() => {});
     this.playScore(START_JINGLE, elapsed);
+  }
+  startWarpIntro(elapsed = 0, keepSpeech = false) {
+    this.stopAll(keepSpeech);
+    if (!this.enabled || elapsed >= START_DELAY) return;
+    this.context ??= new AudioContext();
+    void this.context.resume().catch(() => {});
+    this.playScore(WARP_MUSIC, elapsed, 0, 'warp');
+    // The engine bed and passing-star rushes use the same countdown timeline as the music.
+    this.noiseBurst(START_DELAY, 2800, 7500, .026, 450, 1600, 'warp', 0, elapsed);
+    for (const start of [.75, 1.5, 2.25, 3, 3.75, 4.4]) {
+      const duration = .58, offset = Math.max(0, elapsed - start);
+      this.noiseBurst(duration, 18000, 1800, .045, 4800, 450, 'warp', Math.max(0, start - elapsed), offset);
+    }
+    for (const [start, duration, from, to] of [[0, 1.2, 110, 880], [4.4, .58, 1320, 110]]) {
+      const offset = Math.max(0, elapsed - start), remaining = duration - offset;
+      if (remaining <= 0) continue;
+      const frequency = from * (to / from) ** (offset / duration);
+      this.tone(frequency, remaining, 'triangle', Math.max(0, start - elapsed), .045, 'warp', { cutoff: 1800, sustain: .4, endFrequency: to });
+    }
   }
   stopJingle() {
     this.stopGroup('jingle');
@@ -42,7 +61,7 @@ export class Sound {
     this.sources[group].clear();
   }
   stopAll(keepSpeech = false) {
-    this.stopJingle(); this.stopGroup('effects'); this.stopGroup('landing');
+    this.stopJingle(); this.stopGroup('warp'); this.stopGroup('effects'); this.stopGroup('landing');
     if (!keepSpeech) { this.stopGroup('speech'); this.speechUntil = 0; }
     this.stopThrust('vertical', true); this.stopThrust('side', true); this.landingCueActive = false;
   }
@@ -88,14 +107,14 @@ export class Sound {
     const delay = won && this.context ? Math.max(0, this.speechUntil - this.context.currentTime) : 0;
     this.playScore(won ? WIN_JINGLE : LOSE_JINGLE, 0, delay);
   }
-  private playScore(score: JingleScore, elapsed = 0, delay = 0) {
+  private playScore(score: JingleScore, elapsed = 0, delay = 0, group: SoundGroup = 'jingle') {
     for (const channel of score.channels) {
       if (channel.instrument !== 'drums') {
         for (const note of channel.notes) {
           const start = note.beat * score.beatSeconds, duration = note.length * score.beatSeconds;
           const remaining = duration - Math.max(0, elapsed - start);
           if (remaining <= 0) continue;
-          this.tone(midiFrequency(note.midi), remaining, channel.waveform, delay + Math.max(0, start - elapsed), channel.volume, 'jingle', channel.patch);
+          this.tone(midiFrequency(note.midi), remaining, channel.waveform, delay + Math.max(0, start - elapsed), channel.volume, group, channel.patch);
         }
       } else {
         for (const hit of channel.hits) {
@@ -105,11 +124,11 @@ export class Sound {
           const wait = delay + Math.max(0, start - elapsed);
           if (hit.kind === 'kick') {
             const frequency = 140 * (46 / 140) ** (offset / duration);
-            this.tone(frequency, remaining, 'triangle', wait, .09 * channel.volume, 'jingle', { cutoff: 1000, sustain: .15, endFrequency: 46 });
+            this.tone(frequency, remaining, 'triangle', wait, .09 * channel.volume, group, { cutoff: 1000, sustain: .15, endFrequency: 46 });
           } else if (hit.kind === 'snare') {
-            this.noiseBurst(duration, 12000, 4200, .075 * channel.volume, 4200, 1300, 'jingle', wait, offset);
+            this.noiseBurst(duration, 12000, 4200, .075 * channel.volume, 4200, 1300, group, wait, offset);
           } else {
-            this.noiseBurst(duration, 22000, 16000, .025 * channel.volume, 7800, 4000, 'jingle', wait, offset);
+            this.noiseBurst(duration, 22000, 16000, .025 * channel.volume, 7800, 4000, group, wait, offset);
           }
         }
       }
