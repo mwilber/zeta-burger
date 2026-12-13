@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Game, PHYSICS, FUEL, LANDING_BOUNCE } from '../dist/src/engine.js';
+import { Game, PHYSICS, FUEL, LANDING_BOUNCE, START_DELAY } from '../dist/src/engine.js';
 import { svgRendererFixture } from './svg-fixture.mjs';
 import { WORLD_WIDTH } from '../dist/src/world.js';
 import { LEVELS, SKILLS } from '../dist/src/levels.js';
@@ -11,7 +11,7 @@ const createGame = (random = Math.random, level = luna) => new Game(random, leve
 const dt = 1 / 120;
 const idle = { left: false, right: false, up: false, down: false };
 const fly = (game, seconds, controls = idle) => { for (let i = 0; i < Math.round(seconds / dt); i++) game.step(dt, controls); };
-function startPlaying(game, ...args) { game.start(...args); fly(game, 3); }
+function startPlaying(game, ...args) { game.start(...args); fly(game, START_DELAY); }
 function airborne() { const game = createGame(() => .5); startPlaying(game); game.ship = { x: 410, y: 360, vx: 0, vy: 0, gear: false, landed: null }; return game; }
 function approach(game, id, gear = true, vx = 0, vy = 20) {
   const pad = PADS.find(p => p.id === id);
@@ -23,11 +23,11 @@ function setOrder(game, details, status = 'onboard') {
   game.orders[0] = { id: 1, availableAt: 0, status, ...details };
 }
 
-test('starting a shift holds all gameplay for exactly three seconds before accepting controls', () => {
+test('starting a shift holds all gameplay for exactly five seconds before accepting controls', () => {
   const game = createGame(() => .5); game.start();
-  assert.equal(game.phase, 'countdown'); assert.equal(game.countdownTime, 3);
+  assert.equal(game.phase, 'countdown'); assert.equal(game.countdownTime, 5);
   const snapshot = JSON.stringify({ ship: game.ship, orders: game.orders, time: game.time, fuel: game.fuel, lives: game.lives });
-  for (let i = 0; i < 359; i++) {
+  for (let i = 0; i < 599; i++) {
     game.toggleGear(); game.crash('ignored during countdown');
     game.step(dt, { left: false, right: true, up: true, down: false });
     assert.equal(game.phase, 'countdown');
@@ -39,18 +39,18 @@ test('starting a shift holds all gameplay for exactly three seconds before accep
   game.step(dt, { ...idle, up: true });
   assert.ok(game.ship.vy < 0); assert.ok(game.fuel < FUEL.capacity); assert.equal(game.time, dt);
 });
-test('pause resumes the remaining countdown and replay starts a fresh three-second delay', () => {
+test('pause resumes the remaining countdown and replay starts a fresh five-second delay', () => {
   const game = createGame(); game.start(); fly(game, 1);
   const remaining = game.countdownTime;
   game.pause(); fly(game, 10);
   assert.equal(game.phase, 'paused'); assert.equal(game.countdownTime, remaining); assert.equal(game.time, 0);
-  game.pause(); assert.equal(game.phase, 'countdown'); fly(game, 2);
+  game.pause(); assert.equal(game.phase, 'countdown'); fly(game, 4);
   assert.equal(game.phase, 'playing'); assert.equal(game.time, 0);
   approach(game, 1); game.step(dt, idle); fly(game, 4.9 - dt);
   assert.equal(game.orders[0].status, 'scheduled');
   fly(game, .2); assert.equal(game.orders[0].status, 'waiting', 'first order arrives five gameplay seconds after the countdown');
   game.finish('lives'); game.start('casual');
-  assert.equal(game.phase, 'countdown'); assert.equal(game.countdownTime, 3);
+  assert.equal(game.phase, 'countdown'); assert.equal(game.countdownTime, 5);
   assert.equal(game.time, 0); assert.equal(game.totalOrders, 4); assert.equal(game.endReason, null);
 });
 

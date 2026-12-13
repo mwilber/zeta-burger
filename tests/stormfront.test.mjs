@@ -183,7 +183,7 @@ test('escaping a warning, a near miss, and crossing before activation or after e
 test('weather freezes for countdown, pause, final crash, and game over; resets on level changes', () => {
   const game = new Game(() => .5, level); game.start();
   const snapshot = () => JSON.stringify({ time: game.time, ship: game.ship, lightning: game.lightning, timer: game.lightningSpawnTime });
-  const initial = snapshot(); fly(game, 2); assert.equal(snapshot(), initial); fly(game, 1);
+  const initial = snapshot(); fly(game, 2); assert.equal(snapshot(), initial); fly(game, START_DELAY - 2);
   dock(game); fly(game, LIGHTNING.spawnDelay + .3); assert.equal(game.lightning.length, 1);
   game.pause(); const paused = snapshot(); fly(game, 2); assert.equal(snapshot(), paused);
   game.pause(); game.lives = 1; game.crash('test'); const final = snapshot();
