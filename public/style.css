@@ -61,6 +61,8 @@ button:focus-visible,a:focus-visible,select:focus-visible,#game:focus-visible {
 .design-button { padding:8px 10px; font:10px monospace; white-space:nowrap; }
 .design-button[aria-pressed=true] { color:#070e1a; background:var(--accent); border-color:var(--accent); }
 main { padding-top:12px; }
+.joystick-status { margin:0 0 12px; color:#b7b9ba; font:11px/1.6 monospace; overflow-wrap:anywhere; }
+.touch-playing .joystick-status { display:none; }
 #gameplay[hidden],.start-screen[hidden],.result-screen[hidden] { display:none; }
 .level-heading { margin:0 24px 12px; font:9px monospace; letter-spacing:.8px; color:#82abd3; }
 .eyebrow { font:600 10px monospace; letter-spacing:2.2px; color:var(--accent); margin:0 0 9px; }

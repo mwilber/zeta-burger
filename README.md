@@ -84,6 +84,7 @@ production or development servers running from this checkout before starting the
 - **G or Space:** extend/retract landing gear. The first upward thrust after landing automatically retracts it. Extended gear disables sideways thrust. All existing momentum continues; use opposite thrust to brake before extending gear.
 - **P or Escape:** pause/resume. Switching tabs or losing focus automatically pauses the game.
 - **Enter:** start a shift or replay after game over.
+- **USB joystick / gamepad:** connect and press a button with the page focused. The main stick provides proportional thrust with a 15% dead zone. On a generic joystick, button **1** toggles gear, hold **2** to buy fuel at the restaurant, and **3** starts a shift or pauses/resumes (returns to Start after game over). On a standard gamepad, use the left stick or D-pad, **A / Cross** for gear, **B / Circle** for fuel, and **Start / Options** for start/pause. Button numbers on generic devices follow the browser's order and can vary by model. Center the stick and release fuel after starting, pausing, or reconnecting to re-enable thrust. Disconnecting the active controller pauses the shift. Keyboard and touch remain available. Requires a browser with the Gamepad API on HTTPS or localhost; no USB pairing dialog is needed.
 - **Touch:** hold the on-screen arrows; tap GEAR. Multiple simultaneous touches are supported. Landscape offers a larger flight field with controls beside it.
 - **♫:** enable or mute synthesized arcade sound. Sound begins enabled and is unlocked by Start or the sound button.
 - **?:** open the flight manual; the active shift pauses while it is open.
@@ -124,7 +125,8 @@ Landings require both feet to be completely inside the pad, a downward speed at 
 | `src/levels.ts` | Config validation, generated levels, asset filenames, and skill settings |
 | `src/world.ts` | Geometry generated from pad configuration and convex polygon collision |
 | `src/renderer.ts` | SVG scene assembly, animation, and optional asset overrides |
-| `src/main.ts` | Fixed-step render loop, keyboard/multitouch input, HUD, pause, help, and local best bank |
+| `src/main.ts` | Fixed-step render loop, keyboard/multitouch/joystick input, HUD, pause, help, and local best bank |
+| `src/gamepad-controls.ts` | Browser Gamepad API polling, analog dead zone, button edges, and controller lifecycle |
 | `src/audio.ts` | Optional sound made with the browser's Web Audio API |
 | `public/index.html`, `public/style.css` | Responsive game shell and accessible controls |
 | `public/assets/*.svg` | Default scenery, saucer, buildings, islands, pads, and effect templates |
