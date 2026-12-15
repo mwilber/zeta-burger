@@ -1,11 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -90 118 160">
-<title>Talus Refuge landing pad</title>
-
-<rect width="108" height="10" rx="1" fill="#701f18"/><path d="M1 1H107" stroke="#fff070" stroke-width="3"/>
-<path d="M6 6H102" stroke="#cdd382" stroke-dasharray="5 8"/>
-<path d="M0 -2V-6M108 -2V-6" stroke="#e2af74" stroke-width="2"/><circle cy="-7" r="2" fill="#fff070"/><circle cx="108" cy="-7" r="2" fill="#fff070"/>
-<path d="M0 -3L-5 -51H113L108 -3Z" fill="#fff070" opacity=".07"/><path data-beacon="" d="M47 -70L54 -62 61 -70" fill="none" stroke="#fff070" stroke-width="2"/>
-<rect x="42" y="17" width="24" height="23" rx="2" fill="#631c15" stroke="#fff070" stroke-opacity=".6"/>
-<text x="54" y="34" fill="#fff070" font-family="monospace" font-size="16" text-anchor="middle" font-weight="bold">2</text>
-<text x="54" y="57" fill="#e8e8a2" font-family="monospace" font-size="7" text-anchor="middle">TALUS REFUGE</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -90 118 160" overflow="visible">
+  <title>Talus Refuge landing pad — active</title>
+  <defs>
+    <linearGradient id="approach" x2="0" y2="1">
+      <stop stop-color="#ffeb54" stop-opacity="0"/>
+      <stop offset="1" stop-color="#ffeb54" stop-opacity=".21"/>
+    </linearGradient>
+  </defs>
+  <path d="M0 0V-70H108V0Z" fill="url(#approach)"/>
+  <path d="M2 -14V-57M106 -14V-57" stroke="#ffeb54" stroke-width="2" stroke-dasharray="6 6"/>
+  <g data-beacon="" transform="translate(54 -74)" stroke="#100c32" stroke-width="2" stroke-linejoin="round">
+    <path d="M-13 -8L0 -2 13 -8V-1L0 6 -13 -1Z" fill="#ff8043"/>
+    <path d="M-13 1L0 7 13 1V8L0 16 -13 8Z" fill="#ffeb54"/>
+  </g>
+  <rect width="108" height="10" rx="2" fill="#100c32"/>
+  <path d="M0 1.5H108" stroke="#ffeb54" stroke-width="3"/>
+  <path d="M5 6.5H103" stroke="#ff9942" stroke-width="3" stroke-dasharray="8 5"/>
+  <path d="M0 6V-7M108 6V-7" stroke="#100c32" stroke-width="5"/>
+  <g fill="#ffeb54" stroke="#100c32" stroke-width="1.5">
+    <circle cy="-7" r="3.5"/><circle cx="108" cy="-7" r="3.5"/>
+  </g>
+  <g transform="translate(54 0)" font-family="monospace" font-weight="bold" text-anchor="middle">
+    <path d="M-17 12H17V33L10 40H-10L-17 33Z" fill="#ffeb54" stroke="#100c32" stroke-width="2"/>
+    <text y="33" font-size="22" fill="#100c32">2</text>
+    <text y="54" font-size="10" fill="#fffaff" paint-order="stroke" stroke="#100c32" stroke-width="3" stroke-linejoin="round">TALUS REFUGE</text>
+  </g>
 </svg>

@@ -2,6 +2,7 @@
 // Station artboards use the configured collision dimensions; peaks and trees
 // in the background are distant scenery, leaving the flight lanes open.
 import { writeFile, readFile } from 'node:fs/promises';
+import { landingPad } from './landing-pad.mjs';
 import { LEVELS } from '../dist/src/levels.js';
 
 const level = LEVELS.find(level => level.id === 'blizzard');
@@ -49,18 +50,7 @@ for (const pad of level.pads) {
 <path d="M${width * .35} 28L${width * .47} 36 ${width * .43} 48M${width * .72} 16L${width * .66} 32" fill="none" stroke="#80c7e4" opacity=".35"/>`));
 
   for (const active of [false, true]) {
-    const w = pad.width, accent = active ? '#fff070' : pad.color;
-    await save(`pad-${pad.id}${active ? '-active' : ''}`, svg(`-5 -90 ${w + 10} 160`, `${pad.name} landing pad${active ? ' — delivery beacon' : ''}`, `
-<rect y="0" width="${w}" height="10" rx="2" fill="#175e94"/>
-<rect y="0" width="${w}" height="3" rx="1" fill="${accent}"/>
-<path d="M5 6H${w - 5}" stroke="#7abadc"/>
-<path d="M8 9H${w - 8}" stroke="#e6f4f9" stroke-width="2" stroke-dasharray="4 16"/>
-<path d="M-2 0V-6M${w + 2} 0V-6" stroke="#3985b9" stroke-width="3"/>
-<g fill="${accent}"><circle cx="-2" cy="-7" r="2"/><circle cx="${w + 2}" cy="-7" r="2"/></g>
-${active ? `<path d="M0 -2L-11 -55H${w + 11}L${w} -2Z" fill="#fff070" opacity=".08"/><path data-beacon="" d="M${w / 2 - 6} -78L${w / 2} -70 ${w / 2 + 6} -78" fill="none" stroke="#fff070" stroke-width="2"/>` : ''}
-<rect x="${w / 2 - 12}" y="18" width="24" height="23" rx="3" fill="#084a7e" stroke="${accent}" stroke-opacity=".75"/>
-<text x="${w / 2}" y="35" text-anchor="middle" font-family="monospace" font-size="15" font-weight="bold" fill="${accent}">${pad.id}</text>
-<text x="${w / 2}" y="62" text-anchor="middle" font-family="monospace" font-size="8" fill="#e2f0f6">${pad.name.toUpperCase()}</text>`));
+    await save(`pad-${pad.id}${active ? '-active' : ''}`, landingPad(pad, active));
   }
 
   const { width: w, height: h, kind } = pad.building;

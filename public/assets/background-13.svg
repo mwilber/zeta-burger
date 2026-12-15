@@ -2,18 +2,21 @@
 <title>Avalanche — the mountain valley</title>
 
 <defs>
- <linearGradient id="valley-sky" x2="0" y2="1"><stop stop-color="#134a9d"/><stop offset=".6" stop-color="#7c99ca"/><stop offset="1" stop-color="#c8d4e8"/></linearGradient>
+ <linearGradient id="valley-sky" x2="0" y2="1"><stop stop-color="#281264"/><stop offset=".6" stop-color="#f38bad"/><stop offset="1" stop-color="#ffcd77"/></linearGradient>
  <linearGradient id="valley-haze" x2="0" y2="1"><stop stop-color="#a3b7d9" stop-opacity="0"/><stop offset="1" stop-color="#d9e1ef" stop-opacity=".55"/></linearGradient>
 </defs>
 <g data-sky=""><rect width="1280" height="760" fill="url(#valley-sky)"/></g>
-<circle cx="695" cy="139" r="39" fill="#fcd87f" opacity=".75"/>
+<circle cx="695" cy="139" r="82" fill="#ff7b92" opacity=".13"/>
+<circle cx="695" cy="139" r="66" fill="#ffb766" opacity=".18"/>
+<path d="M640 139A55 55 0 0 1 750 139Z" fill="#fff69a"/>
+<path d="M640 146H750M642 157H748M648 168H742M658 179H732M675 190H715" stroke="#ffbb66" stroke-width="7"/>
 <g fill="#b6c6e1" opacity=".12"><path d="M240 104Q350 65 440 95T660 77Q750 85 820 110L790 121H250Z"/><path d="M720 218Q820 175 960 207T1220 188L1280 224V238H730Z"/></g>
-<path d="M0 420L190 219 309 386 481 167 650 384 811 221 970 389 1118 170 1280 367V748H0Z" fill="#6184bf"/>
-<path d="M309 386L481 167 650 384 545 307 516 324 480 245 441 298 420 279Z M970 389L1118 170 1280 367 1191 300 1160 319 1117 244 1074 301Z" fill="#f2f5fa"/>
-<path d="M481 167L516 324 650 384 545 307Z M1118 170L1160 319 1280 367 1191 300Z" fill="#88a2ce"/>
-<path d="M0 589L171 419 331 563 508 371 689 583 862 402 1015 577 1178 391 1280 510V748H0Z" fill="#466bac"/>
-<path d="M331 563L508 371 689 583 553 492 516 513 488 452 454 490Z M689 583L862 402 1015 577 925 510 886 531 858 474 822 503Z" fill="#88a2ce" opacity=".65"/>
-<path d="M362 748Q465 617 587 651Q678 610 788 661L948 748Z" fill="#577bba"/>
+<path d="M0 420L190 219 309 386 481 167 650 384 811 221 970 389 1118 170 1280 367V748H0Z" fill="#8052ac"/>
+<path d="M309 386L481 167 650 384 545 307 516 324 480 245 441 298 420 279Z M970 389L1118 170 1280 367 1191 300 1160 319 1117 244 1074 301Z" fill="#ffe8d5"/>
+<path d="M481 167L516 324 650 384 545 307Z M1118 170L1160 319 1280 367 1191 300Z" fill="#c685ca"/>
+<path d="M0 589L171 419 331 563 508 371 689 583 862 402 1015 577 1178 391 1280 510V748H0Z" fill="#49388d"/>
+<path d="M331 563L508 371 689 583 553 492 516 513 488 452 454 490Z M689 583L862 402 1015 577 925 510 886 531 858 474 822 503Z" fill="#c685ca" opacity=".65"/>
+<path d="M362 748Q465 617 587 651Q678 610 788 661L948 748Z" fill="#513b89"/>
 <g transform="translate(360 712) scale(0.55)"><path d="M-2 -4H2V4H-2Z" fill="#2a6c69"/><path d="M0 -38L-12 -18H-7L-19 0H19L7 -18H12Z" fill="#33947a"/><path d="M0 -38L-9 -22H2L-6 -7H10" fill="#86d0b0" opacity=".45"/></g>
 <g transform="translate(387 719.9049946275305) scale(0.68)"><path d="M-2 -4H2V4H-2Z" fill="#2a6c69"/><path d="M0 -38L-12 -18H-7L-19 0H19L7 -18H12Z" fill="#33947a"/><path d="M0 -38L-9 -22H2L-6 -7H10" fill="#86d0b0" opacity=".45"/></g>
 <g transform="translate(414 725.0485472035411) scale(0.81)"><path d="M-2 -4H2V4H-2Z" fill="#2a6c69"/><path d="M0 -38L-12 -18H-7L-19 0H19L7 -18H12Z" fill="#33947a"/><path d="M0 -38L-9 -22H2L-6 -7H10" fill="#86d0b0" opacity=".45"/></g>

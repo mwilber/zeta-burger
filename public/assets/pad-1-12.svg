@@ -1,14 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -90 112 160">
-<title>Pinecrest Chalet landing pad</title>
-
-<rect y="0" width="102" height="10" rx="2" fill="#175e94"/>
-<rect y="0" width="102" height="3" rx="1" fill="#22e5ff"/>
-<path d="M5 6H97" stroke="#7abadc"/>
-<path d="M8 9H94" stroke="#e6f4f9" stroke-width="2" stroke-dasharray="4 16"/>
-<path d="M-2 0V-6M104 0V-6" stroke="#3985b9" stroke-width="3"/>
-<g fill="#22e5ff"><circle cx="-2" cy="-7" r="2"/><circle cx="104" cy="-7" r="2"/></g>
-
-<rect x="39" y="18" width="24" height="23" rx="3" fill="#084a7e" stroke="#22e5ff" stroke-opacity=".75"/>
-<text x="51" y="35" text-anchor="middle" font-family="monospace" font-size="15" font-weight="bold" fill="#22e5ff">1</text>
-<text x="51" y="62" text-anchor="middle" font-family="monospace" font-size="8" fill="#e2f0f6">PINECREST CHALET</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -90 112 160" overflow="visible">
+  <title>Pinecrest Chalet landing pad</title>
+  <rect width="102" height="10" rx="2" fill="#100c32"/>
+  <path d="M0 1.5H102" stroke="#59faff" stroke-width="3"/>
+  <path d="M5 6.5H97" stroke="#7466ce" stroke-width="3" stroke-dasharray="8 5"/>
+  <path d="M0 6V-7M102 6V-7" stroke="#100c32" stroke-width="5"/>
+  <g fill="#59faff" stroke="#100c32" stroke-width="1.5">
+    <circle cy="-7" r="3.5"/><circle cx="102" cy="-7" r="3.5"/>
+  </g>
+  <g transform="translate(51 0)" font-family="monospace" font-weight="bold" text-anchor="middle">
+    <path d="M-17 12H17V33L10 40H-10L-17 33Z" fill="#100c32" stroke="#59faff" stroke-width="2"/>
+    <text y="33" font-size="22" fill="#59faff">1</text>
+    <text y="54" font-size="10" fill="#fffaff" paint-order="stroke" stroke="#100c32" stroke-width="3" stroke-linejoin="round">PINECREST CHALET</text>
+  </g>
 </svg>

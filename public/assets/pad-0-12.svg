@@ -1,14 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -90 126 160">
-<title>Zeta Burger landing pad</title>
-
-<rect y="0" width="116" height="10" rx="2" fill="#175e94"/>
-<rect y="0" width="116" height="3" rx="1" fill="#ffd43b"/>
-<path d="M5 6H111" stroke="#7abadc"/>
-<path d="M8 9H108" stroke="#e6f4f9" stroke-width="2" stroke-dasharray="4 16"/>
-<path d="M-2 0V-6M118 0V-6" stroke="#3985b9" stroke-width="3"/>
-<g fill="#ffd43b"><circle cx="-2" cy="-7" r="2"/><circle cx="118" cy="-7" r="2"/></g>
-
-<rect x="46" y="18" width="24" height="23" rx="3" fill="#084a7e" stroke="#ffd43b" stroke-opacity=".75"/>
-<text x="58" y="35" text-anchor="middle" font-family="monospace" font-size="15" font-weight="bold" fill="#ffd43b">0</text>
-<text x="58" y="62" text-anchor="middle" font-family="monospace" font-size="8" fill="#e2f0f6">ZETA BURGER</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -90 126 160" overflow="visible">
+  <title>Zeta Burger landing pad</title>
+  <rect width="116" height="10" rx="2" fill="#100c32"/>
+  <path d="M0 1.5H116" stroke="#ff7791" stroke-width="3"/>
+  <path d="M5 6.5H111" stroke="#7466ce" stroke-width="3" stroke-dasharray="8 5"/>
+  <path d="M0 6V-7M116 6V-7" stroke="#100c32" stroke-width="5"/>
+  <g fill="#ff7791" stroke="#100c32" stroke-width="1.5">
+    <circle cy="-7" r="3.5"/><circle cx="116" cy="-7" r="3.5"/>
+  </g>
+  <g transform="translate(58 0)" font-family="monospace" font-weight="bold" text-anchor="middle">
+    <path d="M-17 12H17V33L10 40H-10L-17 33Z" fill="#100c32" stroke="#ff7791" stroke-width="2"/>
+    <text y="33" font-size="22" fill="#ff7791">0</text>
+    <text y="54" font-size="10" fill="#fffaff" paint-order="stroke" stroke="#100c32" stroke-width="3" stroke-linejoin="round">ZETA BURGER</text>
+  </g>
 </svg>

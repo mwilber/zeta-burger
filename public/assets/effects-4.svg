@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-80 -90 160 180" overflow="visible">
   <defs>
     <radialGradient id="thrust-glow" gradientUnits="userSpaceOnUse" fx="0" fy="20" cx="0" cy="20" r="43" fr="1">
-      <stop offset="0" stop-color="#22e5ff40"/><stop offset="1" stop-color="#22e5ff00"/>
+      <stop offset="0" stop-color="#26ffff80"/><stop offset="1" stop-color="#22e5ff00"/>
     </radialGradient>
   </defs>
   <style>
     .zeta-tip[data-negative="true"] { fill: #ff496c; }
   </style>
   <!-- Templates are cloned by the renderer; geometry and colors stay in this file. -->
-  <g id="star-small"><rect width=".9" height=".9" fill="#ffd43b"/></g>
+  <g id="star-small"><circle r="1.05" fill="#d5eaff"/></g>
   <g id="star-large">
-    <rect width="1.8" height="1.8" fill="#ffd43b"/>
-    <path d="M-3 .8H4 M.8 -3V4" fill="none" stroke="#ffd43b" stroke-width=".5"/>
+    <path d="M0 -7L1.2 -1.4 5 0 1.2 1.4 0 7 -1.2 1.4 -5 0 -1.2 -1.4Z" fill="#73eaff"/>
+    <circle r="1.4" fill="#fff"/>
   </g>
   <g id="gear" fill="none" stroke-linecap="round" stroke-linejoin="round">
     <path d="M-12 7L-14.5 12 -16 20 M12 7L14.5 12 16 20" stroke="#100c24" stroke-width="3.3"/>
@@ -24,6 +24,8 @@
   <g id="ship-shadow"><ellipse cy="24" rx="27" ry="3" fill="#11041f55"/></g>
   <g id="vertical-thrust">
     <ellipse cy="22" rx="38" ry="28" fill="url(#thrust-glow)"/>
+    <path d="M-8 9H8L5 25 3 21 0 34 -3 21 -5 25Z" fill="#50ffef" opacity=".65"/>
+    <path d="M-5 9H5L0 24Z" fill="#fff"/>
     <ellipse data-wave="0" fill="none" stroke="#22e5ff"/>
     <ellipse data-wave="1" fill="none" stroke="#ffd43b"/>
     <ellipse data-wave="2" fill="none" stroke="#22e5ff"/>
@@ -33,24 +35,31 @@
     <ellipse data-wave="0"/><ellipse data-wave="1"/><ellipse data-wave="2"/>
   </g>
   <g id="carried-order" font-family="monospace" text-anchor="middle">
-    <rect x="16" y="-18" width="9" height="10" rx="1" fill="#fca35a"/>
-    <rect x="18" y="-21" width="5" height="3" rx="1" fill="#fca35a"/>
-    <path d="M18 -13H23" stroke="#480a83"/>
-    <text class="zeta-tip" data-tip="" x="21" y="-30" fill="#fcae6e" font-size="12" font-weight="bold"/>
-    <text data-destination="" y="-46" fill="#fcae6e" font-size="9"/>
+    <g transform="translate(22 -14) scale(.78)">
+      <path d="M-4 -5V-8Q0 -14 4 -8V-5" fill="none" stroke="#fff5bd" stroke-width="2"/>
+      <path d="M-8 -6H8L10 8H-10Z" fill="#ff405e" stroke="#150e36" stroke-width="2"/>
+      <path d="M-6 -4H6M-7 5H7" stroke="#ffbf45" stroke-width="2"/>
+      <path d="M-3 -2H3L-3 3H3" fill="none" stroke="#fff" stroke-width="1.8"/>
+    </g>
+    <text class="zeta-tip" data-tip="" x="21" y="-30" fill="#fcae6e" font-size="12" font-weight="bold" paint-order="stroke" stroke="#100c32" stroke-width="3" stroke-linejoin="round"/>
+    <text data-destination="" y="-46" fill="#fcae6e" font-size="12" paint-order="stroke" stroke="#100c32" stroke-width="3" stroke-linejoin="round"/>
   </g>
   <g id="waiting-order" font-family="monospace" text-anchor="middle">
-    <rect x="-7" y="-12" width="14" height="14" rx="2" fill="#fca35a"/>
-    <path d="M0 -12V2" stroke="#5d0dab" stroke-width="2"/>
-    <text class="zeta-tip" data-tip="" y="-22" fill="#fca35a" font-size="12" font-weight="bold"/>
-    <text data-count="" y="15" fill="#fcae6e" font-size="9"/>
+    <g transform="translate(0 -5)">
+      <path d="M-4 -5V-8Q0 -14 4 -8V-5" fill="none" stroke="#fff5bd" stroke-width="2"/>
+      <path d="M-8 -6H8L10 8H-10Z" fill="#ff405e" stroke="#150e36" stroke-width="2"/>
+      <path d="M-6 -4H6M-7 5H7" stroke="#ffbf45" stroke-width="2"/>
+      <path d="M-3 -2H3L-3 3H3" fill="none" stroke="#fff" stroke-width="1.8"/>
+    </g>
+    <text class="zeta-tip" data-tip="" y="-22" fill="#fca35a" font-size="12" font-weight="bold" paint-order="stroke" stroke="#100c32" stroke-width="3" stroke-linejoin="round"/>
+    <text data-count="" y="15" fill="#fcae6e" font-size="12" paint-order="stroke" stroke="#100c32" stroke-width="3" stroke-linejoin="round"/>
   </g>
   <g id="service" font-family="monospace" text-anchor="middle">
     <g data-dwell="">
       <rect x="-18" y="-56" width="36" height="3" rx="1" fill="#210940"/>
       <rect data-progress="" x="-18" y="-56" height="3" rx="1" fill="#fca35a"/>
     </g>
-    <text data-refuel="" y="-66" fill="#ffd43b" font-size="10" font-weight="bold"/>
+    <text data-refuel="" y="-66" fill="#ffd43b" font-size="12" font-weight="bold" paint-order="stroke" stroke="#100c32" stroke-width="3" stroke-linejoin="round"/>
   </g>
   <g id="particle" data-crash-colors="#ffd43b,#ff496c,#b16cff" data-service-color="#fca35a">
     <rect width="1" height="1" rx=".25"/>
