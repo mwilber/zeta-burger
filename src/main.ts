@@ -6,6 +6,7 @@ import { Renderer } from './renderer.js';
 import { Sound } from './audio.js';
 import { LevelEditor } from './level-editor.js';
 import { TouchControls } from './touch-controls.js';
+import { GamepadControls } from './gamepad-controls.js';
 const get = <T extends Element = HTMLElement>(id: string) => document.querySelector<T>(`#${id}`)!;
 const stage = get<SVGSVGElement>('game');
 const game = new Game();
@@ -14,6 +15,7 @@ const sound = new Sound();
 const overlay = get<HTMLDivElement>('overlay');
 const dialog = get<HTMLDialogElement>('help-dialog');
 const keys = new Set<string>();
+const joystick = new GamepadControls();
 const mobileTouch = window.matchMedia('(pointer: coarse)');
 const app = document.querySelector<HTMLElement>('.app')!;
 const touchSurface = get('touch-controls');
@@ -65,14 +67,14 @@ function toast(message: string, order = false) {
   clearTimeout(toastTimer);
   toastTimer = window.setTimeout(() => element.classList.remove('visible'), order ? 6400 : 4800);
 }
-function resetInputs() { keys.clear(); touch.reset(); }
-function controls(): Controls {
+function resetInputs() { keys.clear(); touch.reset(); joystick.reset(); }
+function controls(stick: Controls): Controls {
   const swipe = touch.controls();
-  return { left: keys.has('ArrowLeft') || keys.has('KeyA') ? 1 : swipe.left,
-    right: keys.has('ArrowRight') || keys.has('KeyD') ? 1 : swipe.right,
-    up: keys.has('ArrowUp') || keys.has('KeyW') ? 1 : swipe.up,
-    down: keys.has('ArrowDown') || keys.has('KeyS') ? 1 : swipe.down,
-    refuel: keys.has('KeyF') || swipe.refuel === true };
+  return { left: keys.has('ArrowLeft') || keys.has('KeyA') ? 1 : Math.max(Number(swipe.left), Number(stick.left)),
+    right: keys.has('ArrowRight') || keys.has('KeyD') ? 1 : Math.max(Number(swipe.right), Number(stick.right)),
+    up: keys.has('ArrowUp') || keys.has('KeyW') ? 1 : Math.max(Number(swipe.up), Number(stick.up)),
+    down: keys.has('ArrowDown') || keys.has('KeyS') ? 1 : Math.max(Number(swipe.down), Number(stick.down)),
+    refuel: keys.has('KeyF') || swipe.refuel === true || stick.refuel === true };
 }
 let designBeforeEditor = false;
 const editor = new LevelEditor(stage, {
@@ -334,7 +336,20 @@ let last = performance.now(), accumulator = 0, visualTime = 0;
 const fixedStep = 1 / 120;
 function frame(now: number) {
   const elapsed = Math.min(.05, Math.max(0, (now - last) / 1000)); last = now;
-  const input = controls();
+  const joystickEnabled = document.hasFocus() && !document.hidden && !dialog.open
+    && !get<HTMLDialogElement>('editor-export-dialog').open && !editor.active && !starting;
+  const stick = joystick.poll(joystickEnabled);
+  text(get('joystick-status'), stick.name ? `Joystick connected: ${stick.name}` : 'USB joystick: connect, then press a button to enable.');
+  let joystickAction = false;
+  if (stick.disconnected && (game.phase === 'playing' || game.phase === 'idle' || game.phase === 'countdown' || game.phase === 'crashed')) {
+    pause(); joystickAction = true;
+  } else if (stick.menu) {
+    if (game.phase === 'ready') void start();
+    else if (game.phase === 'gameover') { if (advanceFailed) void start(true); else showStartScreen(); }
+    else pause();
+    joystickAction = true;
+  } else if (stick.gear) toggleGear();
+  const input = controls(joystickAction ? { left: 0, right: 0, up: 0, down: 0 } : stick.controls);
   const frozen = game.editing || game.phase === 'paused' || game.phase === 'gameover';
   if (!frozen) visualTime += elapsed;
   accumulator += frozen ? 0 : elapsed;

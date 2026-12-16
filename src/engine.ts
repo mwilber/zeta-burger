@@ -29,7 +29,7 @@ export function seekerBody(seeker: Seeker): Point[] {
 export function fallingObstacleBody(obstacle: FallingObstacle): Point[] {
   return Array.from({ length: 8 }, (_, i) => ({ x: obstacle.x + Math.cos(i * Math.PI / 4) * obstacle.radius, y: obstacle.y + Math.sin(i * Math.PI / 4) * obstacle.radius }));
 }
-// Keyboard inputs remain binary; touch inputs supply a fraction of full thrust.
+// Keyboard inputs remain binary; touch and joystick inputs can supply partial thrust.
 export interface Controls { left: boolean | number; right: boolean | number; up: boolean | number; down: boolean | number; refuel?: boolean }
 export function verticalThrustDirection(controls: Controls): number { return Number(controls.up) - Number(controls.down); }
 export interface Ship { x: number; y: number; vx: number; vy: number; gear: boolean; landed: number | null }
