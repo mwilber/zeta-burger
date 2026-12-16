@@ -4,6 +4,7 @@
 // Amber rock and violet minerals keep the cave distinct from the ocean levels.
 import { writeFile, readFile } from 'node:fs/promises';
 import { BOULDER_OUTLINES } from '../dist/src/grotto.js';
+import { landingPad } from './landing-pad.mjs';
 import { LEVELS } from '../dist/src/levels.js';
 
 const level = LEVELS.find(level => level.id === 'grotto');
@@ -87,20 +88,9 @@ await save('background', svg('0 0 1280 760', 'Grotto — daylight at the mountai
 `));
 
 for (const pad of level.pads) {
-  const { id, width: w, name, color } = pad;
+  const { name, color } = pad;
   for (const active of [false, true]) {
-    await save(`pad-${id}${active ? '-active' : ''}`, svg(`-5 -90 ${w + 10} 160`, `${name} landing pad${active ? ' — active' : ''}`, `
-  ${active ? `<path d="M0 -3L-3 -68H${w + 3}L${w} -3Z" fill="${color}" opacity=".05"/>
-  <path d="M2 -10V-48M${w - 2} -10V-48" stroke="${color}" stroke-dasharray="3 8" opacity=".38"/>
-  <text data-beacon="" x="${w / 2}" y="-70" fill="${color}" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">${id === level.restaurant ? 'PICKUP' : `PAD ${id}`}</text>` : ''}
-  <rect y="0" width="${w}" height="10" rx="1" fill="#0f1427"/>
-  <path d="M1 1H${w - 1}" stroke="${color}" stroke-width="3"/>
-  <path d="M6 6H${w - 6}" stroke="${color}" opacity=".55" stroke-width="2" stroke-dasharray="4 7"/>
-  <path d="M0 0V-5M${w} 0V-5" stroke="#ac7ade" stroke-width="2"/>
-  <circle cy="-6" r="2" fill="${color}"/><circle cx="${w}" cy="-6" r="2" fill="${color}"/>
-  <rect x="${w / 2 - 12}" y="16" width="24" height="23" rx="2" fill="#0e1326" stroke="${color}" stroke-opacity=".5"/>
-  <text x="${w / 2}" y="33" fill="${color}" font-family="monospace" font-size="16" font-weight="bold" text-anchor="middle">${id}</text>
-  <text x="${w / 2}" y="48" fill="#ecd697" font-family="monospace" font-size="7" text-anchor="middle">${name.toUpperCase()}</text>`));
+    await save(`pad-${pad.id}${active ? '-active' : ''}`, landingPad(pad, active));
   }
   const b = pad.building, h = b.height + 10, bw = b.width;
   const sign = { restaurant: 'ZETA', lodge: 'LODGE', echo: 'ECHO', gas: 'FUEL', lab: 'LAB', refuge: 'REST', outpost: 'POST' }[b.kind];

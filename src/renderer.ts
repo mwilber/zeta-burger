@@ -12,7 +12,7 @@ import { LevelIntro } from './level-intro.js';
 const SVG = 'http://www.w3.org/2000/svg';
 interface Particle { x: number; y: number; vx: number; vy: number; age: number; life: number; color: string; size: number; node?: SVGGElement }
 interface ArtManifest { background?: string; buildings?: Record<string, string> }
-interface StationArt { pad: Pad; root: SVGGElement; island: SVGGElement; vines: SVGPathElement[]; idle: SVGGElement; active: SVGGElement; beacon: SVGTextElement }
+interface StationArt { pad: Pad; root: SVGGElement; island: SVGGElement; vines: SVGPathElement[]; idle: SVGGElement; active: SVGGElement; beacon: SVGElement }
 const attr = (node: Element, values: Record<string, string | number>) => {
   for (const [key, value] of Object.entries(values)) node.setAttribute(key, String(value));
 };
@@ -276,7 +276,7 @@ export class Renderer {
       }
       this.stationLayer.append(root);
       this.applyOverride(pad.building.kind);
-      return { pad, root, island, vines: Array.from(island.querySelectorAll<SVGPathElement>('[data-vine]')), idle, active, beacon: find<SVGTextElement>(active, '[data-beacon]') };
+      return { pad, root, island, vines: Array.from(island.querySelectorAll<SVGPathElement>('[data-vine]')), idle, active, beacon: find<SVGElement>(active, '[data-beacon]') };
     });
   }
   burst(event: GameEvent) {
@@ -442,7 +442,13 @@ export class Renderer {
       move(station.root, offset.x, offset.y);
       const active = station.pad.id === (game.order?.target ?? game.level.restaurant) || (game.fuel <= 25 && station.pad.id === game.level.restaurant);
       visible(station.idle, !active); visible(station.active, active);
-      animateTranslation(station.beacon, 0, this.reducedMotion ? 0 : Math.sin(time * 3) * 3);
+      if (active) {
+        // Clear the approach marker when the ship or its order label crosses it.
+        const dx = game.ship.x - (station.pad.x + offset.x + station.pad.width / 2);
+        const dy = game.ship.y - (station.pad.y + offset.y);
+        visible(station.beacon, Math.abs(dx) > 50 || dy < -115 || dy > 12);
+        animateTranslation(station.beacon, 0, this.reducedMotion ? 0 : Math.sin(time * 4) * 5);
+      }
       for (const vine of station.vines) {
         const { x, y1, y2, vine: index } = vine.dataset;
         const start = artPoint(vine, Number(x), Number(y1));
@@ -453,7 +459,8 @@ export class Renderer {
     const waiting = game.waitingOrders[0]; visible(this.waiting, !!waiting);
     if (waiting) {
       const restaurant = game.pads.find(pad => pad.id === game.level.restaurant)!;
-      move(this.waiting, restaurant.building.x + restaurant.building.width / 2, restaurant.building.y - 28);
+      const bob = this.reducedMotion ? 0 : Math.sin(time * 3) * 3;
+      move(this.waiting, restaurant.building.x + restaurant.building.width / 2, restaurant.building.y - 28 + bob);
       this.tip(this.waiting, game.tipFor(waiting)); setText(find(this.waiting, '[data-count]'), `${game.waitingOrders.length} READY`);
     }
     this.saucer(game, controls, time);

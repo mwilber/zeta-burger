@@ -1,14 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -90 114 160">
-<title>Glacier Refuge landing pad — delivery beacon</title>
-
-<rect y="0" width="104" height="10" rx="2" fill="#175e94"/>
-<rect y="0" width="104" height="3" rx="1" fill="#fff070"/>
-<path d="M5 6H99" stroke="#7abadc"/>
-<path d="M8 9H96" stroke="#e6f4f9" stroke-width="2" stroke-dasharray="4 16"/>
-<path d="M-2 0V-6M106 0V-6" stroke="#3985b9" stroke-width="3"/>
-<g fill="#fff070"><circle cx="-2" cy="-7" r="2"/><circle cx="106" cy="-7" r="2"/></g>
-<path d="M0 -2L-11 -55H115L104 -2Z" fill="#fff070" opacity=".08"/><path data-beacon="" d="M46 -78L52 -70 58 -78" fill="none" stroke="#fff070" stroke-width="2"/>
-<rect x="40" y="18" width="24" height="23" rx="3" fill="#084a7e" stroke="#fff070" stroke-opacity=".75"/>
-<text x="52" y="35" text-anchor="middle" font-family="monospace" font-size="15" font-weight="bold" fill="#fff070">4</text>
-<text x="52" y="62" text-anchor="middle" font-family="monospace" font-size="8" fill="#e2f0f6">GLACIER REFUGE</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -90 114 160" overflow="visible">
+  <title>Glacier Refuge landing pad — active</title>
+  <defs>
+    <linearGradient id="approach" x2="0" y2="1">
+      <stop stop-color="#ffeb54" stop-opacity="0"/>
+      <stop offset="1" stop-color="#ffeb54" stop-opacity=".21"/>
+    </linearGradient>
+  </defs>
+  <path d="M0 0V-70H104V0Z" fill="url(#approach)"/>
+  <path d="M2 -14V-57M102 -14V-57" stroke="#ffeb54" stroke-width="2" stroke-dasharray="6 6"/>
+  <g data-beacon="" transform="translate(52 -74)" stroke="#100c32" stroke-width="2" stroke-linejoin="round">
+    <path d="M-13 -8L0 -2 13 -8V-1L0 6 -13 -1Z" fill="#ff8043"/>
+    <path d="M-13 1L0 7 13 1V8L0 16 -13 8Z" fill="#ffeb54"/>
+  </g>
+  <rect width="104" height="10" rx="2" fill="#100c32"/>
+  <path d="M0 1.5H104" stroke="#ffeb54" stroke-width="3"/>
+  <path d="M5 6.5H99" stroke="#ff9942" stroke-width="3" stroke-dasharray="8 5"/>
+  <path d="M0 6V-7M104 6V-7" stroke="#100c32" stroke-width="5"/>
+  <g fill="#ffeb54" stroke="#100c32" stroke-width="1.5">
+    <circle cy="-7" r="3.5"/><circle cx="104" cy="-7" r="3.5"/>
+  </g>
+  <g transform="translate(52 0)" font-family="monospace" font-weight="bold" text-anchor="middle">
+    <path d="M-17 12H17V33L10 40H-10L-17 33Z" fill="#ffeb54" stroke="#100c32" stroke-width="2"/>
+    <text y="33" font-size="22" fill="#100c32">4</text>
+    <text y="54" font-size="10" fill="#fffaff" paint-order="stroke" stroke="#100c32" stroke-width="3" stroke-linejoin="round">GLACIER REFUGE</text>
+  </g>
 </svg>
