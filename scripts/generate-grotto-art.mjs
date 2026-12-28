@@ -90,7 +90,7 @@ await save('background', svg('0 0 1280 760', 'Grotto — daylight at the mountai
 for (const pad of level.pads) {
   const { name, color } = pad;
   for (const active of [false, true]) {
-    await save(`pad-${pad.id}${active ? '-active' : ''}`, landingPad(pad, active));
+    await save(`pad-${pad.id}${active ? '-active' : ''}`, landingPad(pad, active, level.number));
   }
   const b = pad.building, h = b.height + 10, bw = b.width;
   const sign = { restaurant: 'ZETA', lodge: 'LODGE', echo: 'ECHO', gas: 'FUEL', lab: 'LAB', refuge: 'REST', outpost: 'POST' }[b.kind];

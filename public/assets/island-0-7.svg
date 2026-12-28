@@ -1,12 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 254 83" overflow="visible">
-  <title>Abyss reef station 0</title>
-  <defs><linearGradient id="reef" x2="0" y2="1"><stop stop-color="#5a1f85"/><stop offset="1" stop-color="#1e0a2c"/></linearGradient></defs>
-  <polygon points="0,0 254,0 236,33 157.48,73 76.2,54 15,29" fill="url(#reef)" stroke="#c82677" stroke-width="1"/>
-  <path d="M2 2H252M18 27L76.2 51L157.48 70L234 32" fill="none" stroke="#e472ab" stroke-opacity=".5" stroke-width="2"/>
-  <path d="M45.72 6L71.12 28L63.5 37M177.8 5L157.48 24L177.8 43" fill="none" stroke="#40165e" stroke-width="3"/>
-  <g fill="#e472ab" opacity=".75"><circle cx="88.9" cy="15" r="2"/><circle cx="101.6" cy="19" r="1.4"/><circle cx="203.2" cy="14" r="2"/></g>
-  <g fill="none" stroke="#e05c9e" stroke-width="2" stroke-linecap="round">
-    <path d="M35.56 3V15M35.56 10L25.4 6M218.44 2V12M218.44 7L228.6 4"/>
-  </g>
-  <text x="127" y="38" fill="#e471ab" font-family="monospace" font-size="6" letter-spacing="1" text-anchor="middle">ABYSS / 00</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 165 83">
+  <title>Zeta Burger foundation</title>
+  <path d="M0 0H165L147 33 102.3 73 49.5 54 15 29Z" fill="#240e50" stroke="#f773aa"/>
+  <path d="M0 0H165L147 33L102.3 73L90.75 27L49.5 54L15 29Z" fill="#7d257f"/>
+  <g fill="none" stroke="#f773aa" stroke-linejoin="round"><path d="M28 4V33M17 12Q17 22 28 22M39 8Q39 17 28 17M136 4V36m-11-20q0 11 11 11m10-19q0 9-10 9" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="28" cy="6" r="4" fill="#55ffe3"/><circle cx="136" cy="5" r="4" fill="#55ffe3"/></g>
+  <path d="M2 2H163" stroke="#f773aa" stroke-width="4"/>
 </svg>

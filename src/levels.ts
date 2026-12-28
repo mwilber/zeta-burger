@@ -75,7 +75,8 @@ export function createLevel(config: LevelConfig, options: { editing?: boolean } 
     ids.add(pad.id);
     if (![pad.x, pad.y, pad.width, pad.building.x, pad.building.width, pad.building.height].every(Number.isFinite)
       || pad.width < 38 || pad.building.width <= 0 || pad.building.height <= 0
-      || (pad.island && (![pad.island.x, pad.island.width].every(Number.isFinite) || pad.island.width <= 18))) fail(`invalid geometry for pad ${pad.id}`);
+      || (pad.island && (![pad.island.x, pad.island.width].every(Number.isFinite) || pad.island.width <= 18
+        || !Number.isFinite(pad.island.depth ?? 73) || (pad.island.depth ?? 73) <= 0))) fail(`invalid geometry for pad ${pad.id}`);
     if (!/^[a-z][a-z0-9-]*$/.test(pad.building.kind)) fail(`invalid building asset name for pad ${pad.id}`);
     if (pad.motion && (![pad.motion.x, pad.motion.y, pad.motion.period].every(Number.isFinite)
       || pad.motion.x < 0 || pad.motion.y < 0 || pad.motion.period <= 0)) fail(`invalid motion for pad ${pad.id}`);

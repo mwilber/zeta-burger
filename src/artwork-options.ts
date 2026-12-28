@@ -1,3 +1,4 @@
+import { islandArtHeight } from './world.js';
 import { LEVEL_CONFIG } from './level-config.js';
 import { PLATFORM_ASSETS, BARRIER_ASSETS } from './editor-config.js';
 import { levelAssetPath } from './levels.js';
@@ -9,7 +10,7 @@ export const BACKGROUND_ARTWORK: ArtworkOption[] = LEVEL_CONFIG.map(level => ({
 }));
 export const PLATFORM_ARTWORK: ArtworkOption[] = PLATFORM_ASSETS.map(({ key, label, level, pad }) => {
   const layers: ArtworkLayer[] = [];
-  if (pad.island) layers.push({ src: levelAssetPath(`island-${pad.id}`, level), x: pad.island.x, y: 10, width: pad.island.width, height: 83 });
+  if (pad.island) layers.push({ src: levelAssetPath(`island-${pad.id}`, level), x: pad.island.x, y: 10, width: pad.island.width, height: islandArtHeight(pad.island.depth) });
   layers.push({ src: levelAssetPath(level.assets?.[`building-${pad.id}`] ? `building-${pad.id}` : pad.building.kind, level),
     x: pad.building.x, y: -pad.building.height, width: pad.building.width, height: pad.building.height + 10 });
   layers.push({ src: levelAssetPath(`pad-${pad.id}`, level), x: -5, y: -90, width: pad.width + 10, height: 160 });

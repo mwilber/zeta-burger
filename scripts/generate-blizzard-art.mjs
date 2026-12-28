@@ -50,7 +50,7 @@ for (const pad of level.pads) {
 <path d="M${width * .35} 28L${width * .47} 36 ${width * .43} 48M${width * .72} 16L${width * .66} 32" fill="none" stroke="#80c7e4" opacity=".35"/>`));
 
   for (const active of [false, true]) {
-    await save(`pad-${pad.id}${active ? '-active' : ''}`, landingPad(pad, active));
+    await save(`pad-${pad.id}${active ? '-active' : ''}`, landingPad(pad, active, level.number));
   }
 
   const { width: w, height: h, kind } = pad.building;

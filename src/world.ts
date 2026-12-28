@@ -4,10 +4,21 @@ export const WORLD_WIDTH = 1280;
 export const WORLD_HEIGHT = 760;
 export interface Point { x: number; y: number }
 export interface Pad { id: number; name: string; x: number; y: number; width: number; color: string; motion?: PadConfig['motion']; island: Point[]; building: { x: number; y: number; width: number; height: number; kind: string } }
+// Island artboards include ten units of transparent space below the 73-unit base.
+export const islandArtHeight = (depth = 73) => depth * 83 / 73;
 export function createPad(config: PadConfig): Pad {
   const { id, name, x, y, width, color, island, building } = config;
   const ix = x + (island?.x ?? 0), iw = island?.width ?? 0;
-  return { id, name, x, y, width, color, motion: config.motion, island: island ? [{ x: ix, y: y + 10 }, { x: ix + iw, y: y + 10 }, { x: ix + iw - 18, y: y + 43 }, { x: ix + iw * .62, y: y + 83 }, { x: ix + iw * .3, y: y + 64 }, { x: ix + 15, y: y + 39 }] : [], building: { x: x + building.x, y: y - building.height, width: building.width, height: building.height + 10, kind: building.kind } };
+  const depth = island?.depth ?? 73, top = y + 10;
+  const outline = island ? [
+    { x: ix, y: top }, { x: ix + iw, y: top },
+    { x: ix + iw - 18, y: top + 33 * depth / 73 },
+    { x: ix + iw * .62, y: top + depth },
+    { x: ix + iw * .3, y: top + 54 * depth / 73 },
+    { x: ix + 15, y: top + 29 * depth / 73 }
+  ] : [];
+  return { id, name, x, y, width, color, motion: config.motion, island: outline,
+    building: { x: x + building.x, y: y - building.height, width: building.width, height: building.height + 10, kind: building.kind } };
 }
 type Current = LevelConfig['current'];
 /** Integrate the same reversing flow for stations, fish, and water particles. */

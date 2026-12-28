@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -90 114 160" overflow="visible">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -90 88 160" overflow="visible">
   <title>Crystal Gardens landing pad</title>
-  <rect width="104" height="10" rx="2" fill="#100c32"/>
-  <path d="M0 1.5H104" stroke="#59faff" stroke-width="3"/>
-  <path d="M5 6.5H99" stroke="#7466ce" stroke-width="3" stroke-dasharray="8 5"/>
-  <path d="M0 6V-7M104 6V-7" stroke="#100c32" stroke-width="5"/>
-  <g fill="#59faff" stroke="#100c32" stroke-width="1.5">
-    <circle cy="-7" r="3.5"/><circle cx="104" cy="-7" r="3.5"/>
+  <rect width="78" height="10" rx="2" fill="#100c32"/>
+  <path d="M0 1.5H78" stroke="#ffac43" stroke-width="3"/>
+  <path d="M5 6.5H73" stroke="#ba66ff" stroke-width="3" stroke-dasharray="7 2 2 2"/>
+  <path d="M0 6V-7M78 6V-7" stroke="#100c32" stroke-width="5"/>
+  <g fill="#ffac43" stroke="#100c32" stroke-width="1.5">
+    <path transform="translate(0 -7)" d="M0-6Q8 2 0 4Q-7 2 0-6Z"/><path transform="translate(78 -7)" d="M0-6Q8 2 0 4Q-7 2 0-6Z"/>
   </g>
-  <g transform="translate(52 0)" font-family="monospace" font-weight="bold" text-anchor="middle">
-    <path d="M-17 12H17V33L10 40H-10L-17 33Z" fill="#100c32" stroke="#59faff" stroke-width="2"/>
-    <text y="33" font-size="22" fill="#59faff">4</text>
-    <text y="54" font-size="10" fill="#fffaff" paint-order="stroke" stroke="#100c32" stroke-width="3" stroke-linejoin="round">CRYSTAL GARDENS</text>
+  <g transform="translate(39 0)" font-family="monospace" font-weight="bold" text-anchor="middle">
+    <path d="M-17 11H17V30L12 38L7 35L0 42L-7 35L-12 38L-17 30Z" fill="#100c32" stroke="#ffac43" stroke-width="2"/>
+    <text y="33" font-size="22" fill="#ffac43">4</text>
+    <text y="52" font-size="10" fill="#fffaff" paint-order="stroke" stroke="#100c32" stroke-width="3" stroke-linejoin="round">CRYSTAL GARDENS</text>
   </g>
 </svg>

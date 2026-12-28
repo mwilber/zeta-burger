@@ -1,10 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 43 83" overflow="visible">
-  <title>Spore habitat</title>
-  <path d="M11 30H32L30 57 37 82H6L13 57Z" fill="#ffcf9e" stroke="#1a123d" stroke-width="2"/>
-  <path d="M24 37H31L29 59 35 81H27Z" fill="#d6779c"/>
-  <path d="M15 83V67A7 7 0 0 1 29 67V83" fill="#241452"/>
-  <circle cx="22" cy="49" r="7" fill="#3ffbfa" stroke="#321452" stroke-width="3"/>
-  <path d="M1 29Q3 2 22 2Q40 2 42 29Q42 38 22 38Q1 38 1 29Z" fill="#fc429d" stroke="#201142" stroke-width="2"/>
-  <path d="M2 29Q21 34 41 29Q38 37 22 37T2 29" fill="#852876"/>
-  <g fill="#fff8c7"><ellipse cx="11" cy="16" rx="4" ry="5"/><ellipse cx="23" cy="8" rx="5" ry="3"/><circle cx="31" cy="21" r="5"/><circle cx="17" cy="25" r="2.5"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 60">
+  <title>Spore Heights</title>
+  <g stroke="#160f35" stroke-width="2" stroke-linejoin="round">
+    <g fill="#472176" stroke="#b580ff"><path d="M2 23H38L31 37L38 58H2L9 37Z"/><path d="M10 25L20 39L30 25"/></g>
+    <g fill="#472176" stroke="#b580ff"><path d="M2 26L6 8L20 1L34 8L38 26Z"/><path d="M6 9L20 24L34 9M20 2V22"/></g>
+    <g fill="#ff76d6" stroke-width="1.4"><circle cx="20" cy="13" r="6"/><circle cx="9" cy="19" r="3"/><circle cx="31" cy="19" r="3"/></g>
+    <rect x="5" y="30" width="30" height="11" rx="4" fill="#160f35"/>
+    <path d="M7 35H33" stroke="#ff76d6" stroke-width="5" stroke-dasharray="8 3"/>
+    <path d="M14 59V46H26V59M1 58H39" fill="#472176" stroke-width="3"/>
+    <path d="M7 48H11M29 48H33" stroke="#ff76d6" stroke-width="4"/>
+  </g>
 </svg>

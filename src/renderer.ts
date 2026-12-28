@@ -1,4 +1,4 @@
-import { WORLD_WIDTH, WORLD_HEIGHT, padOffset, currentOffset, currentVelocity } from './world.js';
+import { WORLD_WIDTH, WORLD_HEIGHT, islandArtHeight, padOffset, currentOffset, currentVelocity } from './world.js';
 import type { Pad } from './world.js';
 import { LEVELS, levelAssetNames, levelAssetPath, padBuildingAssetName } from './levels.js';
 import type { Level } from './levels.js';
@@ -261,7 +261,7 @@ export class Renderer {
     this.stationLayer.replaceChildren();
     this.stations = pads.map(pad => {
       const root = this.group(), base = pad.island[0];
-      const island = base ? this.asset(`island-${pad.id}`, [0, 0, pad.island[1].x - base.x, 83]) : this.group();
+      const island = base ? this.asset(`island-${pad.id}`, [0, 0, pad.island[1].x - base.x, islandArtHeight(pad.island[3].y - base.y)]) : this.group();
       if (base) move(island, base.x, base.y);
       const building = this.image(pad.building.kind, this.asset(padBuildingAssetName(pad, this.level!), [0, 0, pad.building.width, pad.building.height]), 0, 0, pad.building.width, pad.building.height);
       move(building, pad.building.x, pad.building.y);

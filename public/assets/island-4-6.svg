@@ -1,11 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 214 83" overflow="visible">
-  <defs><linearGradient id="hull" x2="0" y2="1"><stop stop-color="#1b6aa0"/><stop offset="1" stop-color="#011831"/></linearGradient></defs>
-  <polygon points="0,0 214,0 196,33 132.68,73 64.2,54 15,29" fill="url(#hull)" stroke="#65a9d1" stroke-width="1"/>
-  <path d="M3 3H211M17 26L64.2 51L132.68 69L193 31" fill="none" stroke="#9390ff" stroke-opacity=".65" stroke-width="2"/>
-  <path d="M64.2 3V50M132.68 3V68M171.20000000000002 3L163.20000000000002 42" fill="none" stroke="#378fc3" stroke-width="2"/>
-  <rect x="85.60000000000001" y="12" width="38.519999999999996" height="14" rx="3" fill="#011126" stroke="#3d99c8"/>
-  <path d="M89.88 19H119.84000000000002" stroke="#9390ff" stroke-width="3" stroke-dasharray="4 3"/>
-  <circle cx="38.519999999999996" cy="14" r="3" fill="#9390ff"/>
-  <circle cx="184.04" cy="14" r="3" fill="#9390ff"/>
-  <text x="96.3" y="42" fill="#75bfe8" font-family="monospace" font-size="7" text-anchor="middle">ZG / 04</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 83">
+  <title>Crystal Gardens foundation</title>
+  <path d="M0 0H96L78 33 59.52 73 28.8 54 15 29Z" fill="#160f35" stroke="#b580ff"/>
+  <path d="M0 0H96L78 33L59.52 73L52.8 27L28.8 54L15 29Z" fill="#472176"/>
+  <g fill="none" stroke="#b580ff" stroke-linejoin="round"><ellipse cx="72" cy="19" rx="12" ry="16" fill="#160f35" stroke-width="4"/>
+      <path d="M58 27l29-16M29.76 47L59.52 65L75 29" stroke="#ff76d6" stroke-width="3"/></g>
+  <path d="M2 2H94" stroke="#b580ff" stroke-width="4"/>
 </svg>

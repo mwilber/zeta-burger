@@ -1,17 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 43 83">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 65">
 <title>Blizzard Pinecrest Chalet — alpine chalet</title>
 
-<rect x="31.39" y="9.959999999999999" width="5.16" height="20.75" fill="#5291b0"/>
-<rect x="30.099999999999998" y="9.13" width="7.739999999999999" height="3" rx="1" fill="#f4fbfd"/>
-<path d="M2 26.560000000000002H41V83H2Z" fill="#b15a30"/>
-<path d="M2 46.480000000000004H41M2 59.76H41M2 73.04H41" stroke="#663b3b" stroke-width="2"/>
-<path d="M1 35.69L21.5 4 42 35.69Z" fill="#2a6fa3" stroke="#114b7c" stroke-width="2" stroke-linejoin="round"/>
-<path d="M1 33.69L21.5 2 42 33.69 38 37.69 21.5 10 5 37.69Z" fill="#eff9fc"/>
-<path d="M18.06 17.43H24.939999999999998V26.560000000000002H18.06Z" fill="#fccf79"/>
-<rect x="9.89" y="42.33" width="6.45" height="13.280000000000001" rx="1" fill="#fccb74"/><path d="M13.115 42.33V55.61000000000001" stroke="#ae6331" stroke-width="1"/><rect x="27.95" y="42.33" width="6.45" height="13.280000000000001" rx="1" fill="#fccb74"/><path d="M31.175 42.33V55.61000000000001" stroke="#ae6331" stroke-width="1"/>
-<rect x="18.49" y="62.25" width="8.17" height="20.75" fill="#1e547e"/>
-<circle cx="24.939999999999998" cy="73.87" r="1" fill="#fccf79"/>
-<path d="M1 81H42" stroke="#e7f5f8" stroke-width="4"/>
+<rect x="24.09" y="7.8" width="3.96" height="16.25" fill="#5291b0"/>
+<rect x="23.099999999999998" y="7.15" width="5.9399999999999995" height="3" rx="1" fill="#f4fbfd"/>
+<path d="M2 20.8H31V65H2Z" fill="#b15a30"/>
+<path d="M2 36.400000000000006H31M2 46.8H31M2 57.2H31" stroke="#663b3b" stroke-width="2"/>
+<path d="M1 27.95L16.5 4 32 27.95Z" fill="#2a6fa3" stroke="#114b7c" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1 25.95L16.5 2 32 25.95 28 29.95 16.5 10 5 29.95Z" fill="#eff9fc"/>
+<path d="M13.86 13.65H19.139999999999997V20.8H13.86Z" fill="#fccf79"/>
+<rect x="7.590000000000001" y="33.15" width="4.95" height="10.4" rx="1" fill="#fccb74"/><path d="M10.065000000000001 33.15V43.550000000000004" stroke="#ae6331" stroke-width="1"/><rect x="21.45" y="33.15" width="4.95" height="10.4" rx="1" fill="#fccb74"/><path d="M23.925 33.15V43.550000000000004" stroke="#ae6331" stroke-width="1"/>
+<rect x="14.19" y="48.75" width="6.2700000000000005" height="16.25" fill="#1e547e"/>
+<circle cx="19.139999999999997" cy="57.85" r="1" fill="#fccf79"/>
+<path d="M1 63H32" stroke="#e7f5f8" stroke-width="4"/>
 
 
 </svg>

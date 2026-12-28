@@ -64,9 +64,9 @@ for (const pad of level.pads) {
 <path d="M0 0H${width}L${width - 4} 6H4Z" fill="#e5c6ff"/>
 <path d="M15 29L${width * .3} 54 ${width * .45} 24 30 8Z" fill="#8561ba"/>
 <path d="M${width * .62} 73L${width - 18} 33 ${width * .7} 20Z" fill="#171334"/>
-<path d="M38 13L57 23 49 36M91 13L86 30" fill="none" stroke="#d9bf7d" opacity=".5"/>`));
+<path d="M22 13L36 23 32 36M${width - 22} 13l-5 17" fill="none" stroke="#d9bf7d" opacity=".5"/>`));
  for (const active of [false, true]) {
-   await save(`pad-${pad.id}${active ? '-active' : ''}`, landingPad(pad, active));
+   await save(`pad-${pad.id}${active ? '-active' : ''}`, landingPad(pad, active, level.number));
  }
  const { width: w, height: h, kind } = pad.building;
  const sign = { restaurant: 'ZETA', lodge: 'LODGE', refuge: 'REST', observatory: 'OBS', chalet: 'CHALET', gas: 'FUEL' }[kind];

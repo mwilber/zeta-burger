@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -90 114 160" overflow="visible">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -90 70 160" overflow="visible">
   <title>Summit Observatory landing pad</title>
-  <rect width="104" height="10" rx="2" fill="#100c32"/>
-  <path d="M0 1.5H104" stroke="#59faff" stroke-width="3"/>
-  <path d="M5 6.5H99" stroke="#7466ce" stroke-width="3" stroke-dasharray="8 5"/>
-  <path d="M0 6V-7M104 6V-7" stroke="#100c32" stroke-width="5"/>
-  <g fill="#59faff" stroke="#100c32" stroke-width="1.5">
-    <circle cy="-7" r="3.5"/><circle cx="104" cy="-7" r="3.5"/>
+  <rect width="60" height="10" rx="2" fill="#100c32"/>
+  <path d="M0 1.5H60" stroke="#f4ffff" stroke-width="3"/>
+  <path d="M5 6.5H55" stroke="#46bbff" stroke-width="3" stroke-dasharray="5 3"/>
+  <path d="M0 6V-7M60 6V-7" stroke="#100c32" stroke-width="5"/>
+  <g fill="#f4ffff" stroke="#100c32" stroke-width="1.5">
+    <path transform="translate(0 -7)" d="M-4 2L0-5L4 2Z"/><path transform="translate(60 -7)" d="M-4 2L0-5L4 2Z"/>
   </g>
-  <g transform="translate(52 0)" font-family="monospace" font-weight="bold" text-anchor="middle">
-    <path d="M-17 12H17V33L10 40H-10L-17 33Z" fill="#100c32" stroke="#59faff" stroke-width="2"/>
-    <text y="33" font-size="22" fill="#59faff">2</text>
-    <text y="54" font-size="10" fill="#fffaff" paint-order="stroke" stroke="#100c32" stroke-width="3" stroke-linejoin="round">SUMMIT OBSERVATORY</text>
+  <g transform="translate(30 0)" font-family="monospace" font-weight="bold" text-anchor="middle">
+    <path d="M-18 12H18L14 34L0 41L-14 34Z" fill="#100c32" stroke="#f4ffff" stroke-width="2"/>
+    <text y="33" font-size="22" fill="#f4ffff">2</text>
+    <text y="52" font-size="10" fill="#fffaff" paint-order="stroke" stroke="#100c32" stroke-width="3" stroke-linejoin="round">SUMMIT OBSERVATORY</text>
   </g>
 </svg>

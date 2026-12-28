@@ -1,9 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 74" overflow="visible">
-<path d="M5 46 H21 Q23 46 23 48 V72 Q23 74 21 74 H5 Q3 74 3 72 V48 Q3 46 5 46 Z" fill="#825426"/>
-<path d="M0 22 L10 2 L16 23 L10 51 Z" fill="#ff863b"/>
-<path d="M0 22 L10 2 L16 23 L10 51 Z" fill="none" stroke="#fff2ce" stroke-width="1"/>
-<path d="M13 26 L24 11 L26 36 L17 52 Z" fill="#ff863b"/>
-<path d="M13 26 L24 11 L26 36 L17 52 Z" fill="none" stroke="#fff2ce" stroke-width="1"/>
-<path d="M10 3 L10 48" fill="none" stroke="#fff2ce" stroke-width="1"/>
-<path d="M17 57 A5 2 0 0 1 7 57 A5 2 0 0 1 17 57" fill="#ff863b"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 60">
+  <title>Solar Gardens</title>
+  <g stroke="#391e35" stroke-width="2" stroke-linejoin="round">
+    <g fill="#9c4d29" stroke="#ffac38"><path d="M2 22H38L33 58H7Z"/><path d="M7 24L13 58M33 24L27 58M20 24V55" stroke-width="3"/></g>
+    <g fill="#9c4d29" stroke="#ffac38"><path d="M1 28V8L11 14L20 1L29 14L39 8V28Z"/><path d="M2 10L12 26L20 4L28 26L38 10"/></g>
+    <g fill="#fff49a" stroke-width="1.4"><path d="M10 17L20 5L30 17L20 28Z"/><path d="M20 6V27"/></g>
+    <rect x="5" y="30" width="30" height="11" rx="4" fill="#391e35"/>
+    <path d="M7 35H33" stroke="#fff49a" stroke-width="5" stroke-dasharray="8 3"/>
+    <path d="M14 59V46H26V59M1 58H39" fill="#9c4d29" stroke-width="3"/>
+    <path d="M7 48H11M29 48H33" stroke="#fff49a" stroke-width="4"/>
+  </g>
 </svg>

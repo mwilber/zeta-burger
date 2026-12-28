@@ -19,7 +19,7 @@ export interface PadConfig {
   motion?: { x: number; y: number; period: number };
   // Island and building positions are offsets from the pad's (x, y).
   // Omit for a rooftop pad built directly onto a level structure.
-  island?: { x: number; width: number };
+  island?: { x: number; width: number; depth?: number };
   building: { x: number; width: number; height: number; kind: string };
 }
 export interface StructureConfig {
@@ -169,11 +169,11 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "name": "Zeta Burger",
       "x": 317,
       "y": 443,
-      "width": 116,
+      "width": 64,
       "color": "#ffd43b",
       "island": {
         "x": -28,
-        "width": 154
+        "width": 102
       },
       "building": {
         "x": -46,
@@ -187,11 +187,11 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "name": "West Ridge Lodge",
       "x": 204,
       "y": 247,
-      "width": 108,
+      "width": 54,
       "color": "#ffb83b",
       "island": {
         "x": -28,
-        "width": 146
+        "width": 92
       },
       "building": {
         "x": -46,
@@ -205,11 +205,11 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "name": "Talus Refuge",
       "x": 413,
       "y": 640,
-      "width": 108,
+      "width": 50,
       "color": "#ffd43b",
       "island": {
         "x": -28,
-        "width": 146
+        "width": 88
       },
       "building": {
         "x": -46,
@@ -221,16 +221,16 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 3,
       "name": "Summit Observatory",
-      "x": 946,
+      "x": 1004,
       "y": 282,
-      "width": 116,
+      "width": 58,
       "color": "#ffb83b",
       "island": {
         "x": -10,
-        "width": 154
+        "width": 96
       },
       "building": {
-        "x": 124,
+        "x": 66,
         "width": 38,
         "height": 62,
         "kind": "observatory"
@@ -239,16 +239,16 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 4,
       "name": "East Ridge Chalet",
-      "x": 823,
+      "x": 879,
       "y": 511,
-      "width": 108,
+      "width": 52,
       "color": "#ffd43b",
       "island": {
         "x": -10,
-        "width": 146
+        "width": 90
       },
       "building": {
-        "x": 116,
+        "x": 60,
         "width": 38,
         "height": 58,
         "kind": "chalet"
@@ -287,90 +287,95 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 0,
       "name": "Zeta Burger",
-      "x": 486,
+      "x": 511,
       "y": 562,
-      "width": 116,
+      "width": 66,
       "color": "#ffd43b",
       "island": {
-        "x": -112,
-        "width": 254
+        "x": -74,
+        "width": 148,
+        "depth": 60
       },
       "building": {
-        "x": -90,
-        "width": 76,
-        "height": 95,
+        "x": -68,
+        "width": 58,
+        "height": 72,
         "kind": "restaurant"
       }
     },
     {
       "id": 1,
       "name": "Pinecrest Chalet",
-      "x": 125,
+      "x": 148,
       "y": 286,
-      "width": 102,
+      "width": 56,
       "color": "#22e5ff",
       "island": {
-        "x": -74,
-        "width": 204
+        "x": -49,
+        "width": 113,
+        "depth": 60
       },
       "building": {
-        "x": -56,
-        "width": 43,
-        "height": 73,
+        "x": -43,
+        "width": 33,
+        "height": 55,
         "kind": "chalet"
       }
     },
     {
       "id": 2,
       "name": "Summit Observatory",
-      "x": 1077,
+      "x": 1099,
       "y": 602,
-      "width": 104,
+      "width": 60,
       "color": "#22e5ff",
       "island": {
-        "x": -36,
-        "width": 217
+        "x": -8,
+        "width": 117,
+        "depth": 60
       },
       "building": {
-        "x": 120,
-        "width": 44,
-        "height": 65,
+        "x": 70,
+        "width": 33,
+        "height": 49,
         "kind": "observatory"
       }
     },
     {
       "id": 4,
       "name": "Glacier Refuge",
-      "x": 942,
+      "x": 968,
       "y": 291,
-      "width": 104,
+      "width": 52,
       "color": "#22e5ff",
       "island": {
-        "x": -50,
-        "width": 214
+        "x": -8,
+        "width": 98,
+        "depth": 60
       },
       "building": {
-        "x": 121,
-        "width": 26,
-        "height": 64,
+        "x": 62,
+        "width": 22,
+        "height": 49,
         "kind": "refuge"
       }
     },
     {
       "id": 5,
       "name": "North Ridge Hut",
-      "x": 109,
+      "x": 132,
       "y": 498,
-      "width": 104,
+      "width": 58,
       "color": "#ffd43b",
       "island": {
-        "x": -95,
-        "width": 233
+        "x": -56,
+        "width": 122,
+        "depth": 60
       },
       "building": {
-        "x": -73,
-        "width": 53,
-        "height": 67,
+        "x": -50,
+        "width": 40,
+        "height": 51,
         "kind": "outpost"
       }
     }
@@ -399,108 +404,114 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 0,
       "name": "Zeta Burger",
-      "x": 163,
+      "x": 175,
       "y": 364,
-      "width": 116,
+      "width": 92,
       "color": "#ffd43b",
       "island": {
-        "x": -112,
-        "width": 254
+        "x": -69,
+        "width": 169,
+        "depth": 54
       },
       "building": {
-        "x": -90,
-        "width": 76,
-        "height": 95,
+        "x": -63,
+        "width": 53,
+        "height": 67,
         "kind": "restaurant"
       }
     },
     {
       "id": 1,
       "name": "Rainwatch",
-      "x": 143,
+      "x": 154,
       "y": 618,
-      "width": 102,
+      "width": 80,
       "color": "#ffb53f",
       "island": {
-        "x": -74,
-        "width": 204
+        "x": -46,
+        "width": 134,
+        "depth": 54
       },
       "building": {
-        "x": -56,
-        "width": 43,
-        "height": 73,
+        "x": -40,
+        "width": 30,
+        "height": 51,
         "kind": "mushroom"
       }
     },
     {
       "id": 2,
       "name": "Weather Observatory",
-      "x": 1039,
+      "x": 1049,
       "y": 288,
-      "width": 104,
+      "width": 84,
       "color": "#ffb53f",
       "island": {
-        "x": -36,
-        "width": 217
+        "x": -8,
+        "width": 139,
+        "depth": 54
       },
       "building": {
-        "x": 120,
-        "width": 44,
-        "height": 65,
+        "x": 94,
+        "width": 31,
+        "height": 46,
         "kind": "observatory"
       }
     },
     {
       "id": 3,
       "name": "Thunderhead Lodge",
-      "x": 995,
+      "x": 1010,
       "y": 618,
-      "width": 104,
+      "width": 74,
       "color": "#ffd43b",
       "island": {
-        "x": -24,
-        "width": 272
+        "x": -8,
+        "width": 144,
+        "depth": 54
       },
       "building": {
-        "x": 127,
-        "width": 65,
-        "height": 83,
+        "x": 84,
+        "width": 46,
+        "height": 58,
         "kind": "motel"
       }
     },
     {
       "id": 4,
       "name": "Petrichor Gardens",
-      "x": 416,
+      "x": 429,
       "y": 619,
-      "width": 104,
+      "width": 78,
       "color": "#ffb53f",
       "island": {
-        "x": -50,
-        "width": 214
+        "x": -8,
+        "width": 124,
+        "depth": 54
       },
       "building": {
-        "x": 121,
-        "width": 26,
-        "height": 64,
+        "x": 88,
+        "width": 22,
+        "height": 45,
         "kind": "crystal"
       }
     },
     {
       "id": 5,
       "name": "Gale Outpost",
-      "x": 758,
+      "x": 769,
       "y": 619,
-      "width": 104,
+      "width": 82,
       "color": "#ffd43b",
       "island": {
-        "x": -95,
-        "width": 233
+        "x": -53,
+        "width": 143,
+        "depth": 54
       },
       "building": {
-        "x": -73,
-        "width": 53,
-        "height": 67,
+        "x": -47,
+        "width": 37,
+        "height": 47,
         "kind": "outpost"
       }
     }
@@ -518,12 +529,12 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
   seekerCount: 0,
   structures: GROTTO_BOULDERS,
   pads: [
-    { id: 0, name: 'Zeta Burger', x: 100, y: 210, width: 116, color: '#ffbc32', building: { x: -78, width: 62, height: 72, kind: 'restaurant' } },
-    { id: 1, name: 'Trailhead Lodge', x: 595, y: 180, width: 110, color: '#ffbc32', building: { x: 124, width: 40, height: 57, kind: 'lodge' } },
-    { id: 2, name: 'Echo Station', x: 1100, y: 355, width: 110, color: '#bf8aff', building: { x: 122, width: 35, height: 56, kind: 'echo' } },
-    { id: 3, name: 'Deepstone Lab', x: 700, y: 710, width: 110, color: '#b16cff', building: { x: -53, width: 38, height: 53, kind: 'lab' } },
-    { id: 4, name: 'Crystal Refuge', x: 1110, y: 665, width: 110, color: '#ffbc32', building: { x: 124, width: 32, height: 55, kind: 'refuge' } },
-    { id: 5, name: 'Cavern Outpost', x: 80, y: 615, width: 130, color: '#bf8aff', building: { x: -62, width: 38, height: 53, kind: 'outpost' } }
+    { id: 0, name: 'Zeta Burger', x: 112, y: 210, width: 92, color: '#ffbc32', building: { x: -90, width: 62, height: 72, kind: 'restaurant' } },
+    { id: 1, name: 'Trailhead Lodge', x: 611, y: 180, width: 78, color: '#ffbc32', building: { x: 108, width: 40, height: 57, kind: 'lodge' } },
+    { id: 2, name: 'Echo Station', x: 1117, y: 355, width: 76, color: '#bf8aff', building: { x: 105, width: 35, height: 56, kind: 'echo' } },
+    { id: 3, name: 'Deepstone Lab', x: 720, y: 710, width: 70, color: '#b16cff', building: { x: -73, width: 38, height: 53, kind: 'lab' } },
+    { id: 4, name: 'Crystal Refuge', x: 1129, y: 665, width: 72, color: '#ffbc32', building: { x: 105, width: 32, height: 55, kind: 'refuge' } },
+    { id: 5, name: 'Cavern Outpost', x: 103, y: 615, width: 84, color: '#bf8aff', building: { x: -85, width: 38, height: 53, kind: 'outpost' } }
   ]
 }, {
   "number": 9,
@@ -550,90 +561,95 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 0,
       "name": "Zeta Burger",
-      "x": 162,
+      "x": 178,
       "y": 243,
-      "width": 116,
+      "width": 84,
       "color": "#ffd43b",
       "island": {
-        "x": -112,
-        "width": 254
+        "x": -53,
+        "width": 145,
+        "depth": 36
       },
       "building": {
-        "x": -90,
-        "width": 76,
-        "height": 95,
+        "x": -47,
+        "width": 37,
+        "height": 47,
         "kind": "restaurant"
       }
     },
     {
       "id": 1,
       "name": "Sunward Habitat",
-      "x": 1117,
+      "x": 1132,
       "y": 485,
-      "width": 102,
+      "width": 72,
       "color": "#ffab29",
       "island": {
-        "x": -74,
-        "width": 204
+        "x": -38,
+        "width": 118,
+        "depth": 36
       },
       "building": {
-        "x": -56,
-        "width": 43,
-        "height": 73,
+        "x": -32,
+        "width": 22,
+        "height": 36,
         "kind": "mushroom"
       }
     },
     {
       "id": 2,
       "name": "Dyson Observatory",
-      "x": 1061,
+      "x": 1075,
       "y": 201,
-      "width": 104,
+      "width": 76,
       "color": "#ff863b",
       "island": {
-        "x": -36,
-        "width": 217
+        "x": -8,
+        "width": 122,
+        "depth": 36
       },
       "building": {
-        "x": 120,
-        "width": 44,
-        "height": 65,
+        "x": 86,
+        "width": 22,
+        "height": 32,
         "kind": "observatory"
       }
     },
     {
       "id": 3,
       "name": "Daybreak Lodge",
-      "x": 238,
+      "x": 255,
       "y": 651,
-      "width": 104,
+      "width": 70,
       "color": "#ffd43b",
       "island": {
-        "x": -24,
-        "width": 272
+        "x": -8,
+        "width": 126,
+        "depth": 36
       },
       "building": {
-        "x": 127,
-        "width": 65,
-        "height": 83,
+        "x": 80,
+        "width": 32,
+        "height": 41,
         "kind": "motel"
       }
     },
     {
       "id": 4,
       "name": "Solar Gardens",
-      "x": 865,
+      "x": 880,
       "y": 655,
-      "width": 104,
+      "width": 74,
       "color": "#ffab29",
       "island": {
-        "x": -50,
-        "width": 214
+        "x": -8,
+        "width": 120,
+        "depth": 36
       },
       "building": {
-        "x": 121,
-        "width": 26,
-        "height": 64,
+        "x": 84,
+        "width": 22,
+        "height": 31,
         "kind": "crystal"
       }
     }
@@ -840,72 +856,76 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 0,
       "name": "Zeta Burger",
-      "x": 149,
+      "x": 163,
       "y": 560,
-      "width": 116,
+      "width": 88,
       "color": "#ffd43b",
       "island": {
-        "x": -112,
-        "width": 254
+        "x": -69,
+        "width": 165,
+        "depth": 54
       },
       "building": {
-        "x": -90,
-        "width": 76,
-        "height": 95,
+        "x": -63,
+        "width": 53,
+        "height": 67,
         "kind": "restaurant"
       }
     },
     {
       "id": 1,
       "name": "Coral Cove",
-      "x": 105,
+      "x": 118,
       "y": 196,
-      "width": 102,
+      "width": 76,
       "color": "#ff6475",
       "island": {
-        "x": -74,
-        "width": 204
+        "x": -46,
+        "width": 130,
+        "depth": 54
       },
       "building": {
-        "x": -56,
-        "width": 43,
-        "height": 73,
+        "x": -40,
+        "width": 30,
+        "height": 51,
         "kind": "mushroom"
       }
     },
     {
       "id": 2,
       "name": "Bathysphere Lab",
-      "x": 665,
+      "x": 676,
       "y": 317,
-      "width": 104,
+      "width": 82,
       "color": "#e29831",
       "island": {
-        "x": -36,
-        "width": 217
+        "x": -8,
+        "width": 155,
+        "depth": 54
       },
       "building": {
-        "x": 120,
-        "width": 44,
-        "height": 65,
+        "x": 92,
+        "width": 31,
+        "height": 46,
         "kind": "observatory"
       }
     },
     {
       "id": 3,
       "name": "Nautilus Lodge",
-      "x": 989,
+      "x": 1004,
       "y": 613,
-      "width": 104,
+      "width": 74,
       "color": "#ffd43b",
       "island": {
-        "x": -24,
-        "width": 272
+        "x": -8,
+        "width": 144,
+        "depth": 54
       },
       "building": {
-        "x": 127,
-        "width": 65,
-        "height": 83,
+        "x": 84,
+        "width": 46,
+        "height": 58,
         "kind": "motel"
       }
     }
@@ -935,90 +955,95 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 0,
       "name": "Zeta Burger",
-      "x": 142,
+      "x": 169,
       "y": 310,
-      "width": 116,
+      "width": 62,
       "color": "#ffd43b",
       "island": {
-        "x": -112,
-        "width": 254
+        "x": -53,
+        "width": 123,
+        "depth": 36
       },
       "building": {
-        "x": -90,
-        "width": 76,
-        "height": 95,
+        "x": -47,
+        "width": 37,
+        "height": 47,
         "kind": "restaurant"
       }
     },
     {
       "id": 1,
       "name": "Spore Heights",
-      "x": 1100,
+      "x": 1125,
       "y": 420,
-      "width": 102,
+      "width": 52,
       "color": "#9390ff",
       "island": {
-        "x": -74,
-        "width": 204
+        "x": -38,
+        "width": 98,
+        "depth": 36
       },
       "building": {
-        "x": -56,
-        "width": 43,
-        "height": 73,
+        "x": -32,
+        "width": 22,
+        "height": 36,
         "kind": "mushroom"
       }
     },
     {
       "id": 3,
       "name": "Moon Motel",
-      "x": 131,
+      "x": 159,
       "y": 625,
-      "width": 104,
+      "width": 48,
       "color": "#ffd43b",
       "island": {
-        "x": -24,
-        "width": 272
+        "x": -8,
+        "width": 104,
+        "depth": 36
       },
       "building": {
-        "x": 127,
-        "width": 65,
-        "height": 83,
+        "x": 58,
+        "width": 32,
+        "height": 41,
         "kind": "motel"
       }
     },
     {
       "id": 4,
       "name": "Crystal Gardens",
-      "x": 865,
+      "x": 892,
       "y": 655,
-      "width": 104,
+      "width": 50,
       "color": "#9390ff",
       "island": {
-        "x": -50,
-        "width": 214
+        "x": -8,
+        "width": 96,
+        "depth": 36
       },
       "building": {
-        "x": 121,
-        "width": 26,
-        "height": 64,
+        "x": 60,
+        "width": 22,
+        "height": 31,
         "kind": "crystal"
       }
     },
     {
       "id": 5,
       "name": "Cosmic Outpost",
-      "x": 1080,
+      "x": 1104,
       "y": 157,
-      "width": 104,
+      "width": 56,
       "color": "#22e5ff",
       "island": {
-        "x": -95,
-        "width": 233
+        "x": -42,
+        "width": 106,
+        "depth": 36
       },
       "building": {
-        "x": -73,
-        "width": 53,
-        "height": 67,
+        "x": -36,
+        "width": 26,
+        "height": 33,
         "kind": "outpost"
       }
     }
@@ -1042,9 +1067,9 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 0,
       "name": "Zeta Burger",
-      "x": 1005,
+      "x": 1001,
       "y": 595,
-      "width": 116,
+      "width": 124,
       "color": "#ffd43b",
       "motion": {
         "x": 18,
@@ -1052,22 +1077,23 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
         "period": 20
       },
       "island": {
-        "x": -112,
-        "width": 254
+        "x": -75,
+        "width": 207,
+        "depth": 36.5
       },
       "building": {
-        "x": -90,
-        "width": 76,
-        "height": 95,
+        "x": -69,
+        "width": 59,
+        "height": 74,
         "kind": "restaurant"
       }
     },
     {
       "id": 1,
       "name": "Spore Heights",
-      "x": 134,
+      "x": 130,
       "y": 484,
-      "width": 102,
+      "width": 110,
       "color": "#9390ff",
       "motion": {
         "x": 16,
@@ -1075,22 +1101,23 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
         "period": 16
       },
       "island": {
-        "x": -74,
-        "width": 204
+        "x": -50,
+        "width": 168,
+        "depth": 36.5
       },
       "building": {
-        "x": -56,
-        "width": 43,
-        "height": 73,
+        "x": -44,
+        "width": 34,
+        "height": 57,
         "kind": "mushroom"
       }
     },
     {
       "id": 2,
       "name": "Orbit Observatory",
-      "x": 727,
+      "x": 721,
       "y": 284,
-      "width": 104,
+      "width": 116,
       "color": "#22e5ff",
       "motion": {
         "x": 18,
@@ -1098,39 +1125,38 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
         "period": 22
       },
       "island": {
-        "x": -36,
-        "width": 217
+        "x": -8,
+        "width": 174,
+        "depth": 36.5
       },
       "building": {
-        "x": 120,
-        "width": 44,
-        "height": 65,
+        "x": 126,
+        "width": 34,
+        "height": 51,
         "kind": "observatory"
       }
     },
     {
       "id": 3,
       "name": "Spore Heights",
-      "x": 224,
+      "x": 220,
       "y": 204,
-      "width": 102,
+      "width": 110,
       "color": "#9390ff",
       "island": {
-        "x": -74,
-        "width": 204
+        "x": -50,
+        "width": 168,
+        "depth": 36.5
       },
       "building": {
-        "x": -56,
-        "width": 43,
-        "height": 73,
+        "x": -44,
+        "width": 34,
+        "height": 57,
         "kind": "mushroom"
       }
     }
   ],
   "assets": {
-    "pad-3": "pad-1-5",
-    "pad-3-active": "pad-1-active-5",
-    "island-3": "island-1-5",
     "building-3": "mushroom-5"
   }
 }, {
@@ -1151,90 +1177,95 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 0,
       "name": "Zeta Burger",
-      "x": 663,
+      "x": 676,
       "y": 635,
-      "width": 116,
+      "width": 90,
       "color": "#ff8c20",
       "island": {
-        "x": -112,
-        "width": 254
+        "x": -69,
+        "width": 167,
+        "depth": 54
       },
       "building": {
-        "x": -90,
-        "width": 76,
-        "height": 95,
+        "x": -63,
+        "width": 53,
+        "height": 67,
         "kind": "restaurant"
       }
     },
     {
       "id": 1,
       "name": "Spore Heights",
-      "x": 136,
+      "x": 149,
       "y": 234,
-      "width": 102,
+      "width": 76,
       "color": "#ff8c20",
       "island": {
-        "x": -74,
-        "width": 204
+        "x": -46,
+        "width": 130,
+        "depth": 54
       },
       "building": {
-        "x": -56,
-        "width": 43,
-        "height": 73,
+        "x": -40,
+        "width": 30,
+        "height": 51,
         "kind": "mushroom"
       }
     },
     {
       "id": 2,
       "name": "Orbit Observatory",
-      "x": 101,
+      "x": 112,
       "y": 596,
-      "width": 104,
+      "width": 82,
       "color": "#a3ff12",
       "island": {
-        "x": -36,
-        "width": 217
+        "x": -8,
+        "width": 137,
+        "depth": 54
       },
       "building": {
-        "x": 120,
-        "width": 44,
-        "height": 65,
+        "x": 92,
+        "width": 31,
+        "height": 46,
         "kind": "observatory"
       }
     },
     {
       "id": 3,
       "name": "Moon Motel",
-      "x": 934,
+      "x": 950,
       "y": 259,
-      "width": 104,
+      "width": 72,
       "color": "#c16aff",
       "island": {
-        "x": -24,
-        "width": 272
+        "x": -8,
+        "width": 142,
+        "depth": 54
       },
       "building": {
-        "x": 127,
-        "width": 65,
-        "height": 83,
+        "x": 82,
+        "width": 46,
+        "height": 58,
         "kind": "motel"
       }
     },
     {
       "id": 4,
       "name": "Crystal Gardens",
-      "x": 1069,
+      "x": 1082,
       "y": 594,
-      "width": 104,
+      "width": 78,
       "color": "#ff8c20",
       "island": {
-        "x": -50,
-        "width": 214
+        "x": -8,
+        "width": 124,
+        "depth": 54
       },
       "building": {
-        "x": 121,
-        "width": 26,
-        "height": 64,
+        "x": 88,
+        "width": 22,
+        "height": 45,
         "kind": "crystal"
       }
     }
@@ -1257,72 +1288,76 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 0,
       "name": "Zeta Burger",
-      "x": 211,
+      "x": 237,
       "y": 611,
-      "width": 116,
+      "width": 64,
       "color": "#ff48cf",
       "island": {
-        "x": -112,
-        "width": 254
+        "x": -69,
+        "width": 141,
+        "depth": 54
       },
       "building": {
-        "x": -90,
-        "width": 76,
-        "height": 95,
+        "x": -63,
+        "width": 53,
+        "height": 67,
         "kind": "restaurant"
       }
     },
     {
       "id": 1,
       "name": "Spore Heights",
-      "x": 542,
+      "x": 567,
       "y": 323,
-      "width": 102,
+      "width": 52,
       "color": "#ff48cf",
       "island": {
-        "x": -74,
-        "width": 204
+        "x": -46,
+        "width": 106,
+        "depth": 54
       },
       "building": {
-        "x": -56,
-        "width": 43,
-        "height": 73,
+        "x": -40,
+        "width": 30,
+        "height": 51,
         "kind": "mushroom"
       }
     },
     {
       "id": 2,
       "name": "Orbit Observatory",
-      "x": 974,
+      "x": 998,
       "y": 225,
-      "width": 104,
+      "width": 56,
       "color": "#22e5ff",
       "island": {
-        "x": -36,
-        "width": 217
+        "x": -8,
+        "width": 111,
+        "depth": 54
       },
       "building": {
-        "x": 120,
-        "width": 44,
-        "height": 65,
+        "x": 66,
+        "width": 31,
+        "height": 46,
         "kind": "observatory"
       }
     },
     {
       "id": 3,
       "name": "Moon Motel",
-      "x": 1004,
+      "x": 1032,
       "y": 598,
-      "width": 104,
+      "width": 48,
       "color": "#ffab29",
       "island": {
-        "x": -24,
-        "width": 272
+        "x": -8,
+        "width": 118,
+        "depth": 54
       },
       "building": {
-        "x": 127,
-        "width": 65,
-        "height": 83,
+        "x": 58,
+        "width": 46,
+        "height": 58,
         "kind": "motel"
       }
     }
@@ -1345,72 +1380,76 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 0,
       "name": "Zeta Burger",
-      "x": 408,
+      "x": 421,
       "y": 590,
-      "width": 116,
+      "width": 90,
       "color": "#84b8e6",
       "island": {
-        "x": -112,
-        "width": 254
+        "x": -69,
+        "width": 167,
+        "depth": 54
       },
       "building": {
-        "x": -90,
-        "width": 76,
-        "height": 95,
+        "x": -63,
+        "width": 53,
+        "height": 67,
         "kind": "restaurant"
       }
     },
     {
       "id": 1,
       "name": "Spore Heights",
-      "x": 116,
+      "x": 128,
       "y": 340,
-      "width": 102,
+      "width": 78,
       "color": "#84b8e6",
       "island": {
-        "x": -74,
-        "width": 204
+        "x": -46,
+        "width": 132,
+        "depth": 54
       },
       "building": {
-        "x": -56,
-        "width": 43,
-        "height": 73,
+        "x": -40,
+        "width": 30,
+        "height": 51,
         "kind": "mushroom"
       }
     },
     {
       "id": 2,
       "name": "Orbit Observatory",
-      "x": 697,
+      "x": 708,
       "y": 400,
-      "width": 104,
+      "width": 82,
       "color": "#84b8e6",
       "island": {
-        "x": -36,
-        "width": 217
+        "x": -8,
+        "width": 137,
+        "depth": 54
       },
       "building": {
-        "x": 120,
-        "width": 44,
-        "height": 65,
+        "x": 92,
+        "width": 31,
+        "height": 46,
         "kind": "observatory"
       }
     },
     {
       "id": 3,
       "name": "Moon Motel",
-      "x": 1004,
+      "x": 1020,
       "y": 594,
-      "width": 104,
+      "width": 72,
       "color": "#84b8e6",
       "island": {
-        "x": -24,
-        "width": 272
+        "x": -8,
+        "width": 142,
+        "depth": 54
       },
       "building": {
-        "x": 127,
-        "width": 65,
-        "height": 83,
+        "x": 82,
+        "width": 46,
+        "height": 58,
         "kind": "motel"
       }
     }

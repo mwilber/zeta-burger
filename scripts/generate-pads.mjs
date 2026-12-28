@@ -9,7 +9,7 @@ for (const level of LEVELS) {
       const key = `pad-${pad.id}${suffix}`;
       if (level.assets?.[key]) continue;
       const file = new URL(`../public/assets/${key}-${level.number}.svg`, import.meta.url);
-      await writeFile(file, landingPad(pad, !!suffix));
+      await writeFile(file, landingPad(pad, !!suffix, level.number));
     }
   }
 }
