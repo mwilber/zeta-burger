@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 98 83">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 106 83">
   <title>Spore Heights foundation</title>
-  <path d="M0 0H98L80 33 60.76 73 29.4 54 15 29Z" fill="#160f35" stroke="#b580ff"/>
-  <path d="M0 0H98L80 33L60.76 73L53.9 27L29.4 54L15 29Z" fill="#472176"/>
+  <path d="M0 0H106L88 33 65.72 73 31.8 54 15 29Z" fill="#160f35" stroke="#b580ff"/>
+  <path d="M0 0H106L88 33L65.72 73L58.3 27L31.8 54L15 29Z" fill="#472176"/>
   <g fill="none" stroke="#b580ff" stroke-linejoin="round"><ellipse cx="24" cy="19" rx="12" ry="16" fill="#160f35" stroke-width="4"/>
-      <path d="M10 27l29-16M30.38 47L60.76 65L77 29" stroke="#ff76d6" stroke-width="3"/></g>
-  <path d="M2 2H96" stroke="#b580ff" stroke-width="4"/>
+      <path d="M10 27l29-16M32.86 47L65.72 65L85 29" stroke="#ff76d6" stroke-width="3"/></g>
+  <path d="M2 2H104" stroke="#b580ff" stroke-width="4"/>
 </svg>

@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 106 83">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 116 83">
   <title>Cosmic Outpost foundation</title>
-  <path d="M0 0H106L88 33 65.72 73 31.8 54 15 29Z" fill="#160f35" stroke="#b580ff"/>
-  <path d="M0 0H106L88 33L65.72 73L58.3 27L31.8 54L15 29Z" fill="#472176"/>
+  <path d="M0 0H116L98 33 71.92 73 34.8 54 15 29Z" fill="#160f35" stroke="#b580ff"/>
+  <path d="M0 0H116L98 33L71.92 73L63.8 27L34.8 54L15 29Z" fill="#472176"/>
   <g fill="none" stroke="#b580ff" stroke-linejoin="round"><ellipse cx="24" cy="19" rx="12" ry="16" fill="#160f35" stroke-width="4"/>
-      <path d="M10 27l29-16M32.86 47L65.72 65L85 29" stroke="#ff76d6" stroke-width="3"/></g>
-  <path d="M2 2H104" stroke="#b580ff" stroke-width="4"/>
+      <path d="M10 27l29-16M35.96 47L71.92 65L95 29" stroke="#ff76d6" stroke-width="3"/></g>
+  <path d="M2 2H114" stroke="#b580ff" stroke-width="4"/>
 </svg>

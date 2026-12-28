@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 83">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 83">
   <title>Moon Motel foundation</title>
-  <path d="M0 0H104L86 33 64.48 73 31.2 54 15 29Z" fill="#160f35" stroke="#b580ff"/>
-  <path d="M0 0H104L86 33L64.48 73L57.2 27L31.2 54L15 29Z" fill="#472176"/>
-  <g fill="none" stroke="#b580ff" stroke-linejoin="round"><ellipse cx="80" cy="19" rx="12" ry="16" fill="#160f35" stroke-width="4"/>
-      <path d="M66 27l29-16M32.24 47L64.48 65L83 29" stroke="#ff76d6" stroke-width="3"/></g>
-  <path d="M2 2H102" stroke="#b580ff" stroke-width="4"/>
+  <path d="M0 0H112L94 33 69.44 73 33.6 54 15 29Z" fill="#160f35" stroke="#b580ff"/>
+  <path d="M0 0H112L94 33L69.44 73L61.6 27L33.6 54L15 29Z" fill="#472176"/>
+  <g fill="none" stroke="#b580ff" stroke-linejoin="round"><ellipse cx="88" cy="19" rx="12" ry="16" fill="#160f35" stroke-width="4"/>
+      <path d="M74 27l29-16M34.72 47L69.44 65L91 29" stroke="#ff76d6" stroke-width="3"/></g>
+  <path d="M2 2H110" stroke="#b580ff" stroke-width="4"/>
 </svg>

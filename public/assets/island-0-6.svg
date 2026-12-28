@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 123 83">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 133 83">
   <title>Zeta Burger foundation</title>
-  <path d="M0 0H123L105 33 76.26 73 36.9 54 15 29Z" fill="#160f35" stroke="#b580ff"/>
-  <path d="M0 0H123L105 33L76.26 73L67.65 27L36.9 54L15 29Z" fill="#472176"/>
+  <path d="M0 0H133L115 33 82.46 73 39.9 54 15 29Z" fill="#160f35" stroke="#b580ff"/>
+  <path d="M0 0H133L115 33L82.46 73L73.15 27L39.9 54L15 29Z" fill="#472176"/>
   <g fill="none" stroke="#b580ff" stroke-linejoin="round"><ellipse cx="24" cy="19" rx="12" ry="16" fill="#160f35" stroke-width="4"/>
-      <path d="M10 27l29-16M38.13 47L76.26 65L102 29" stroke="#ff76d6" stroke-width="3"/></g>
-  <path d="M2 2H121" stroke="#b580ff" stroke-width="4"/>
+      <path d="M10 27l29-16M41.23 47L82.46 65L112 29" stroke="#ff76d6" stroke-width="3"/></g>
+  <path d="M2 2H131" stroke="#b580ff" stroke-width="4"/>
 </svg>

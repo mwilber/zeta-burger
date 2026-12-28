@@ -169,11 +169,11 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "name": "Zeta Burger",
       "x": 317,
       "y": 443,
-      "width": 64,
+      "width": 73.6,
       "color": "#ffd43b",
       "island": {
         "x": -28,
-        "width": 102
+        "width": 112
       },
       "building": {
         "x": -46,
@@ -187,11 +187,11 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "name": "West Ridge Lodge",
       "x": 204,
       "y": 247,
-      "width": 54,
+      "width": 62.1,
       "color": "#ffb83b",
       "island": {
         "x": -28,
-        "width": 92
+        "width": 101
       },
       "building": {
         "x": -46,
@@ -205,11 +205,11 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "name": "Talus Refuge",
       "x": 413,
       "y": 640,
-      "width": 50,
+      "width": 57.5,
       "color": "#ffd43b",
       "island": {
         "x": -28,
-        "width": 88
+        "width": 96
       },
       "building": {
         "x": -46,
@@ -221,16 +221,16 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 3,
       "name": "Summit Observatory",
-      "x": 1004,
+      "x": 995.3,
       "y": 282,
-      "width": 58,
+      "width": 66.7,
       "color": "#ffb83b",
       "island": {
-        "x": -10,
-        "width": 96
+        "x": -10.3,
+        "width": 105
       },
       "building": {
-        "x": 66,
+        "x": 74.7,
         "width": 38,
         "height": 62,
         "kind": "observatory"
@@ -239,16 +239,16 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 4,
       "name": "East Ridge Chalet",
-      "x": 879,
+      "x": 871.2,
       "y": 511,
-      "width": 52,
+      "width": 59.8,
       "color": "#ffd43b",
       "island": {
-        "x": -10,
-        "width": 90
+        "x": -10.2,
+        "width": 98
       },
       "building": {
-        "x": 60,
+        "x": 67.8,
         "width": 38,
         "height": 58,
         "kind": "chalet"
@@ -287,13 +287,13 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 0,
       "name": "Zeta Burger",
-      "x": 511,
+      "x": 506.05,
       "y": 562,
-      "width": 66,
+      "width": 75.9,
       "color": "#ffd43b",
       "island": {
-        "x": -74,
-        "width": 148,
+        "x": -74.05,
+        "width": 158,
         "depth": 60
       },
       "building": {
@@ -306,13 +306,13 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 1,
       "name": "Pinecrest Chalet",
-      "x": 148,
+      "x": 143.8,
       "y": 286,
-      "width": 56,
+      "width": 64.4,
       "color": "#22e5ff",
       "island": {
-        "x": -49,
-        "width": 113,
+        "x": -49.8,
+        "width": 123,
         "depth": 60
       },
       "building": {
@@ -325,17 +325,17 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 2,
       "name": "Summit Observatory",
-      "x": 1099,
+      "x": 1094.5,
       "y": 602,
-      "width": 60,
+      "width": 69,
       "color": "#22e5ff",
       "island": {
-        "x": -8,
-        "width": 117,
+        "x": -8.5,
+        "width": 127,
         "depth": 60
       },
       "building": {
-        "x": 70,
+        "x": 79,
         "width": 33,
         "height": 49,
         "kind": "observatory"
@@ -344,17 +344,17 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 4,
       "name": "Glacier Refuge",
-      "x": 968,
+      "x": 964.1,
       "y": 291,
-      "width": 52,
+      "width": 59.8,
       "color": "#22e5ff",
       "island": {
-        "x": -8,
-        "width": 98,
+        "x": -8.1,
+        "width": 106,
         "depth": 60
       },
       "building": {
-        "x": 62,
+        "x": 69.8,
         "width": 22,
         "height": 49,
         "kind": "refuge"
@@ -363,13 +363,13 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 5,
       "name": "North Ridge Hut",
-      "x": 132,
+      "x": 127.65,
       "y": 498,
-      "width": 58,
+      "width": 66.7,
       "color": "#ffd43b",
       "island": {
-        "x": -56,
-        "width": 122,
+        "x": -56.65,
+        "width": 132,
         "depth": 60
       },
       "building": {
@@ -955,13 +955,13 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 0,
       "name": "Zeta Burger",
-      "x": 169,
+      "x": 164.35,
       "y": 310,
-      "width": 62,
+      "width": 71.3,
       "color": "#ffd43b",
       "island": {
-        "x": -53,
-        "width": 123,
+        "x": -53.35,
+        "width": 133,
         "depth": 36
       },
       "building": {
@@ -974,13 +974,13 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 1,
       "name": "Spore Heights",
-      "x": 1125,
+      "x": 1121.1,
       "y": 420,
-      "width": 52,
+      "width": 59.8,
       "color": "#9390ff",
       "island": {
-        "x": -38,
-        "width": 98,
+        "x": -38.1,
+        "width": 106,
         "depth": 36
       },
       "building": {
@@ -993,17 +993,17 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 3,
       "name": "Moon Motel",
-      "x": 159,
+      "x": 155.4,
       "y": 625,
-      "width": 48,
+      "width": 55.2,
       "color": "#ffd43b",
       "island": {
-        "x": -8,
-        "width": 104,
+        "x": -8.4,
+        "width": 112,
         "depth": 36
       },
       "building": {
-        "x": 58,
+        "x": 65.2,
         "width": 32,
         "height": 41,
         "kind": "motel"
@@ -1012,17 +1012,17 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 4,
       "name": "Crystal Gardens",
-      "x": 892,
+      "x": 888.25,
       "y": 655,
-      "width": 50,
+      "width": 57.5,
       "color": "#9390ff",
       "island": {
-        "x": -8,
-        "width": 96,
+        "x": -8.25,
+        "width": 104,
         "depth": 36
       },
       "building": {
-        "x": 60,
+        "x": 67.5,
         "width": 22,
         "height": 31,
         "kind": "crystal"
@@ -1031,13 +1031,13 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 5,
       "name": "Cosmic Outpost",
-      "x": 1104,
+      "x": 1099.8,
       "y": 157,
-      "width": 56,
+      "width": 64.4,
       "color": "#22e5ff",
       "island": {
-        "x": -42,
-        "width": 106,
+        "x": -42.8,
+        "width": 116,
         "depth": 36
       },
       "building": {
@@ -1288,13 +1288,13 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 0,
       "name": "Zeta Burger",
-      "x": 237,
+      "x": 232.2,
       "y": 611,
-      "width": 64,
+      "width": 73.6,
       "color": "#ff48cf",
       "island": {
-        "x": -69,
-        "width": 141,
+        "x": -69.2,
+        "width": 151,
         "depth": 54
       },
       "building": {
@@ -1307,13 +1307,13 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 1,
       "name": "Spore Heights",
-      "x": 567,
+      "x": 563.1,
       "y": 323,
-      "width": 52,
+      "width": 59.8,
       "color": "#ff48cf",
       "island": {
-        "x": -46,
-        "width": 106,
+        "x": -46.1,
+        "width": 114,
         "depth": 54
       },
       "building": {
@@ -1326,17 +1326,17 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 2,
       "name": "Orbit Observatory",
-      "x": 998,
+      "x": 993.8,
       "y": 225,
-      "width": 56,
+      "width": 64.4,
       "color": "#22e5ff",
       "island": {
-        "x": -8,
-        "width": 111,
+        "x": -8.8,
+        "width": 121,
         "depth": 54
       },
       "building": {
-        "x": 66,
+        "x": 74.4,
         "width": 31,
         "height": 46,
         "kind": "observatory"
@@ -1345,17 +1345,17 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 3,
       "name": "Moon Motel",
-      "x": 1032,
+      "x": 1028.4,
       "y": 598,
-      "width": 48,
+      "width": 55.2,
       "color": "#ffab29",
       "island": {
-        "x": -8,
-        "width": 118,
+        "x": -8.4,
+        "width": 126,
         "depth": 54
       },
       "building": {
-        "x": 58,
+        "x": 65.2,
         "width": 46,
         "height": 58,
         "kind": "motel"

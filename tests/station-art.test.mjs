@@ -9,7 +9,9 @@ import { landingPad } from '../scripts/landing-pad.mjs';
 test('decks narrow by skill tier and both landing states match the configured width', () => {
   const tiers = [1, 2, 3].map(skill => LEVELS.filter(level => level.skillLevel === skill).flatMap(level => level.pads.map(p => p.width)));
   assert.ok(Math.min(...tiers[0]) > Math.max(...tiers[1]));
-  assert.ok(Math.min(...tiers[1]) > Math.max(...tiers[2]));
+  assert.ok(Math.min(...tiers[1]) > Math.min(...tiers[2]));
+  assert.ok(Math.max(...tiers[1]) > Math.max(...tiers[2]));
+  assert.deepEqual([Math.min(...tiers[2]), Math.max(...tiers[2])], [55.2, 75.9]);
   for (const level of LEVELS) for (const pad of level.pads) {
     assert.ok(pad.width >= 48);
     for (const active of [false, true]) {

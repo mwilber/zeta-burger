@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -90 60 160" overflow="visible">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -90 67.5 160" overflow="visible">
   <title>Talus Refuge landing pad</title>
-  <rect width="50" height="10" rx="2" fill="#100c32"/>
-  <path d="M0 1.5H50" stroke="#ffdb78" stroke-width="3"/>
-  <path d="M5 6.5H45" stroke="#ff7451" stroke-width="3" stroke-dasharray="9 3"/>
-  <path d="M0 6V-7M50 6V-7" stroke="#100c32" stroke-width="5"/>
+  <rect width="57.5" height="10" rx="2" fill="#100c32"/>
+  <path d="M0 1.5H57.5" stroke="#ffdb78" stroke-width="3"/>
+  <path d="M5 6.5H52.5" stroke="#ff7451" stroke-width="3" stroke-dasharray="9 3"/>
+  <path d="M0 6V-7M57.5 6V-7" stroke="#100c32" stroke-width="5"/>
   <g fill="#ffdb78" stroke="#100c32" stroke-width="1.5">
-    <path transform="translate(0 -7)" d="M-3 4V-5L5-2L-3 1Z"/><path transform="translate(50 -7)" d="M-3 4V-5L5-2L-3 1Z"/>
+    <path transform="translate(0 -7)" d="M-3 4V-5L5-2L-3 1Z"/><path transform="translate(57.5 -7)" d="M-3 4V-5L5-2L-3 1Z"/>
   </g>
-  <g transform="translate(25 0)" font-family="monospace" font-weight="bold" text-anchor="middle">
+  <g transform="translate(28.75 0)" font-family="monospace" font-weight="bold" text-anchor="middle">
     <path d="M-18 12H18V39L0 35L-18 39Z" fill="#100c32" stroke="#ffdb78" stroke-width="2"/>
     <text y="33" font-size="22" fill="#ffdb78">2</text>
     <text y="52" font-size="10" fill="#fffaff" paint-order="stroke" stroke="#100c32" stroke-width="3" stroke-linejoin="round">TALUS REFUGE</text>

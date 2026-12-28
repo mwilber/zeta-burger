@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 118 83">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 125.99999999999989 83">
   <title>Moon Motel foundation</title>
-  <path d="M0 0H118L100 33 73.16 73 35.4 54 15 29Z" fill="#291453" stroke="#ed73c8"/>
-  <path d="M0 0H118L100 33L73.16 73L64.9 27L35.4 54L15 29Z" fill="#753893"/>
-  <g fill="none" stroke="#ed73c8" stroke-linejoin="round"><path d="M6 4Q23.6 53 53.1 32T112 6" stroke-width="5"/>
-      <g fill="#bfff73"><circle cx="24" cy="17" r="6"/><circle cx="35" cy="30" r="3"/><circle cx="92" cy="23" r="5"/></g></g>
-  <path d="M2 2H116" stroke="#ed73c8" stroke-width="4"/>
+  <path d="M0 0H125.99999999999989L107.99999999999989 33 78.12 73 37.8 54 15 29Z" fill="#291453" stroke="#ed73c8"/>
+  <path d="M0 0H125.99999999999989L107.99999999999989 33L78.12 73L69.3 27L37.8 54L15 29Z" fill="#753893"/>
+  <g fill="none" stroke="#ed73c8" stroke-linejoin="round"><path d="M6 4Q25.2 53 56.7 32T119.99999999999989 6" stroke-width="5"/>
+      <g fill="#bfff73"><circle cx="24" cy="17" r="6"/><circle cx="35" cy="30" r="3"/><circle cx="99.99999999999989" cy="23" r="5"/></g></g>
+  <path d="M2 2H123.99999999999989" stroke="#ed73c8" stroke-width="4"/>
 </svg>

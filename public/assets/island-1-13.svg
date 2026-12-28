@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 92 83">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 101 83">
 <title>Mountain-side granite landing ledge</title>
 
-<path d="M0 0H92L74 33 57.04 73 27.599999999999998 54 15 29Z" fill="#493d89"/>
-<path d="M0 0H92L88 6H4Z" fill="#e5c6ff"/>
-<path d="M15 29L27.599999999999998 54 41.4 24 30 8Z" fill="#8561ba"/>
-<path d="M57.04 73L74 33 64.39999999999999 20Z" fill="#171334"/>
-<path d="M22 13L36 23 32 36M70 13l-5 17" fill="none" stroke="#d9bf7d" opacity=".5"/>
+<path d="M0 0H101L83 33 62.62 73 30.299999999999997 54 15 29Z" fill="#493d89"/>
+<path d="M0 0H101L97 6H4Z" fill="#e5c6ff"/>
+<path d="M15 29L30.299999999999997 54 45.45 24 30 8Z" fill="#8561ba"/>
+<path d="M62.62 73L83 33 70.69999999999999 20Z" fill="#171334"/>
+<path d="M22 13L36 23 32 36M79 13l-5 17" fill="none" stroke="#d9bf7d" opacity=".5"/>
 </svg>
