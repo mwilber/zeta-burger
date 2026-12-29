@@ -44,10 +44,9 @@ export function landingPad({ id, name, width: w }, active, number) {
     ${lamp ? `<path transform="translate(0 -7)" d="${lamp}"/><path transform="translate(${w} -7)" d="${lamp}"/>`
       : `<circle cy="-7" r="3.5"/><circle cx="${w}" cy="-7" r="3.5"/>`}
   </g>
-  <g transform="translate(${c} 0)" font-family="monospace" font-weight="bold" text-anchor="middle">
+  <g data-plate="" transform="translate(${c} 0)" font-family="monospace" font-weight="bold" text-anchor="middle">
     <path d="${plate}" fill="${active ? light : ink}" stroke="${active ? ink : light}" stroke-width="2"/>
-    <text y="33" font-size="22" fill="${active ? ink : light}">${id}</text>
-    <text y="${number === 10 ? 48 : 52}" font-size="10" fill="#fffaff" paint-order="stroke" stroke="${ink}" stroke-width="3" stroke-linejoin="round">${name.toUpperCase()}</text>
+    ${id === 0 ? `<g data-burger=""><path d="M-10 23Q-9 14 0 15Q9 14 10 23ZM-10 29H10L7 34H-7Z" fill="#ffb43b" stroke="${ink}"/><path d="M-10 26H10" stroke="#ff514d" stroke-width="4"/><path d="M-10 27H10" stroke="#acff54" stroke-width="2"/></g>` : `<text y="33" font-size="22" fill="${active ? ink : light}">${id}</text>`}
   </g>
 </svg>
 `;

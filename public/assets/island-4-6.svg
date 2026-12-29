@@ -1,8 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 83">
-  <title>Crystal Gardens foundation</title>
+  <title>Crystal Gardens — orbital station</title>
+  <defs><clipPath id="hull"><path d="M0 0H104L86 33 64.48 73 31.2 54 15 29Z"/></clipPath></defs>
   <path d="M0 0H104L86 33 64.48 73 31.2 54 15 29Z" fill="#160f35" stroke="#b580ff"/>
-  <path d="M0 0H104L86 33L64.48 73L57.2 27L31.2 54L15 29Z" fill="#472176"/>
-  <g fill="none" stroke="#b580ff" stroke-linejoin="round"><ellipse cx="80" cy="19" rx="12" ry="16" fill="#160f35" stroke-width="4"/>
-      <path d="M66 27l29-16M32.24 47L64.48 65L83 29" stroke="#ff76d6" stroke-width="3"/></g>
-  <path d="M2 2H102" stroke="#b580ff" stroke-width="4"/>
+  <g clip-path="url(#hull)" fill="none">
+    <path d="M0 0H104L64.48 73L41.6 34L16 40Z" fill="#472176"/>
+    <path d="M0 0H104" stroke="#ff76d6" stroke-width="8"/>
+    <path d="M6 4H43L37 32H19Z" fill="#312768" stroke="#c6b4ff" stroke-width="2"/>
+      <path d="M17 6L24 31M27 6L30 31M10 15H40M16 24H38" stroke="#997ce0" stroke-width="2"/>
+      <path d="M24 37H41L49 46H34Z" fill="#e0cfff"/>
+      <path d="M18 9H37" stroke="#74faff" stroke-width="5" stroke-dasharray="5 2"/>
+    <g transform="translate(104 0) scale(-1 1)">
+      <path d="M6 4H43L37 32H19Z" fill="#312768" stroke="#c6b4ff" stroke-width="2"/>
+      <path d="M17 6L24 31M27 6L30 31M10 15H40M16 24H38" stroke="#997ce0" stroke-width="2"/>
+      <path d="M24 37H41L49 46H34Z" fill="#e0cfff"/>
+      <path d="M18 9H37" stroke="#74faff" stroke-width="5" stroke-dasharray="5 2"/></g>
+    <path d="M33.28 52L64.48 66L83.2 43" stroke="#ff7ad7" stroke-width="6"/>
+  </g>
 </svg>

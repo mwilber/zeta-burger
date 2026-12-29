@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 122.99999999999999 83">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 123 83">
 <title>Snow-covered granite ledge</title>
 
 <defs><linearGradient id="frozen-rock" x2=".6" y2="1"><stop stop-color="#66a9cd"/><stop offset="1" stop-color="#1b5997"/></linearGradient></defs>
-<path d="M0 0H122.99999999999999L104.99999999999999 33 76.25999999999999 73 36.89999999999999 54 15 29Z" fill="url(#frozen-rock)" stroke="#6fc0e7" stroke-width="1"/>
-<path d="M15 29L36.89999999999999 54 52.88999999999999 26 50 8Z" fill="#2f7db7"/>
-<path d="M76.25999999999999 73L104.99999999999999 33 88.55999999999999 23Z" fill="#104887" opacity=".65"/>
-<path d="M0 0H122.99999999999999L117.99999999999999 8Q98.39999999999999 13 83.64 7Q59.03999999999999 15 35.669999999999995 8Q24 14 4 7Z" fill="#f2fafc"/>
-<path d="M20 10L23 23 27 10M82.99999999999999 10L86.99999999999999 30 90.99999999999999 10M98.99999999999999 9L101.99999999999999 20 104.99999999999999 9" fill="#a8dae9"/>
-<path d="M43.04999999999999 28L57.80999999999999 36 52.88999999999999 48M88.55999999999999 16L81.17999999999999 32" fill="none" stroke="#80c7e4" opacity=".35"/>
+<path d="M0 0H123L105 33 76.26 73 36.9 54 15 29Z" fill="url(#frozen-rock)" stroke="#6fc0e7" stroke-width="1"/>
+<path d="M15 29L36.9 54 52.89 26 50 8Z" fill="#2f7db7"/>
+<path d="M76.26 73L105 33 88.56 23Z" fill="#104887" opacity=".65"/>
+<path d="M0 0H123L118 8Q98.4 13 83.64 7Q59.04 15 35.669999999999995 8Q24 14 4 7Z" fill="#f2fafc"/>
+<path d="M20 10L23 23 27 10M83 10L87 30 91 10M99 9L102 20 105 9" fill="#a8dae9"/>
+<path d="M43.05 28L57.809999999999995 36 52.89 48M88.56 16L81.18 32" fill="none" stroke="#80c7e4" opacity=".35"/>
 </svg>

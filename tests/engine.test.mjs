@@ -226,17 +226,17 @@ test('buildings, terrain, pad undersides, and world edges are fatal', () => {
 test('pickup requires restaurant dwell; wrong destination never pays; delivery pays once', () => {
   const game = airborne(); game.orders[0].availableAt = 0; approach(game, 0); game.step(dt, idle);
   fly(game, .5); assert.equal(game.order, null); fly(game, .5);
-  assert.equal(game.order.target, 3); assert.equal(game.order.initialTip, 7.5);
-  assert.equal(game.events.find(event => event.type === 'pickup').targetPad, 3, 'pickup includes its destination for speech');
+  assert.equal(game.order.target, 1); assert.equal(game.order.initialTip, 7.5);
+  assert.equal(game.events.find(event => event.type === 'pickup').targetPad, 1, 'pickup includes its destination for speech');
   approach(game, 2); game.step(dt, idle); fly(game, 1); assert.equal(game.delivered, 0);
-  approach(game, 3); game.step(dt, idle); fly(game, 1);
+  approach(game, 1); game.step(dt, idle); fly(game, 1);
   assert.equal(game.delivered, 1); assert.equal(game.order, null); assert.ok(game.bank > 6.5 && game.bank < 7.5);
   const bank = game.bank; fly(game, 2); assert.equal(game.bank, bank); assert.equal(game.delivered, 1);
   game.orders[1].availableAt = game.time; approach(game, 0); game.step(dt, idle); fly(game, 1); assert.ok(game.order);
 });
 test('negative tips are credited as negative amounts', () => {
-  const game = airborne(); setOrder(game, { target: 3, initialTip: 5, elapsed: 120 });
-  assert.ok(game.tip < -4); approach(game, 3); game.step(dt, idle); fly(game, 1);
+  const game = airborne(); setOrder(game, { target: 1, initialTip: 5, elapsed: 120 });
+  assert.ok(game.tip < -4); approach(game, 1); game.step(dt, idle); fly(game, 1);
   assert.ok(game.bank < -4); assert.equal(game.delivered, 1);
 });
 test('pause freezes physics and the tip countdown', () => {
@@ -258,7 +258,7 @@ test('final crash finishes its animation before game over, without respawn or fu
   // A tip would expire on the next step, and another order would arrive during the explosion.
   game.orders = [
     { id: 1, target: 2, initialTip: 5, elapsed: 5 / SKILLS.normal.tipRate, availableAt: 0, status: 'onboard' },
-    { id: 2, target: 3, initialTip: 5, elapsed: 0, availableAt: .1, status: 'scheduled' }
+    { id: 2, target: 1, initialTip: 5, elapsed: 0, availableAt: .1, status: 'scheduled' }
   ];
   game.ship.x = 23; game.step(dt, idle);
   assert.equal(game.phase, 'crashed'); assert.equal(game.lives, 0); assert.equal(game.endReason, null);
@@ -317,7 +317,7 @@ test('skill fixes the total and random arrivals stay within each interval range'
 });
 test('orders overlap and waiting tips fall while another order is aboard', () => {
   const game = createGame(() => .5); startPlaying(game);
-  setOrder(game, { target: 3, initialTip: 5, elapsed: 80 });
+  setOrder(game, { target: 1, initialTip: 5, elapsed: 80 });
   game.orders[1].availableAt = .2;
   const firstTip = game.tip;
   fly(game, .5);
@@ -337,16 +337,16 @@ test('restaurant loads a newly arrived order while the pilot remains docked', ()
 });
 test('delivery can lose money while a different waiting order still has a positive tip', () => {
   const game = airborne();
-  setOrder(game, { target: 3, initialTip: 5, elapsed: 80 });
+  setOrder(game, { target: 1, initialTip: 5, elapsed: 80 });
   game.orders[1].availableAt = 0;
-  approach(game, 3); game.step(dt, idle); fly(game, 1);
+  approach(game, 1); game.step(dt, idle); fly(game, 1);
   assert.ok(game.bank < 0); assert.equal(game.delivered, 1);
   assert.ok(game.tipFor(game.orders[1]) > 0); assert.equal(game.phase, 'playing');
 });
 test('all delivered ends the level immediately and freezes every resource', () => {
   const game = airborne();
-  setOrder(game, { target: 3, initialTip: 5, elapsed: 0 }); game.orders = [game.orders[0]];
-  approach(game, 3); game.step(dt, idle); fly(game, 1);
+  setOrder(game, { target: 1, initialTip: 5, elapsed: 0 }); game.orders = [game.orders[0]];
+  approach(game, 1); game.step(dt, idle); fly(game, 1);
   assert.equal(game.phase, 'gameover'); assert.equal(game.endReason, 'delivered');
   assert.equal(game.delivered, 1); assert.ok(game.bank > 0);
   const snapshot = JSON.stringify({ orders: game.orders, ship: game.ship, fuel: game.fuel, time: game.time });
@@ -481,12 +481,12 @@ test('locked or balanced side controls return upright and tilt never changes phy
   assert.deepEqual(other.ship, flat.ship, 'tilt does not affect physics');
 });
 test('level configuration selects spawn, restaurant, destinations, and collision geometry', () => {
-  const level = { ...luna, id: 'test-level', restaurant: 4, destinations: [2], solids: [] };
+  const level = { ...luna, id: 'test-level', restaurant: 1, destinations: [2], solids: [] };
   const game = createGame(() => .5, level); startPlaying(game, 'expert');
   assert.deepEqual({ x: game.ship.x, y: game.ship.y }, level.start); assert.equal(game.ship.landed, null);
-  assert.equal(game.spawnAtStation().landed, 4); assert.equal(game.destination.id, 4);
+  assert.equal(game.spawnAtStation().landed, 1); assert.equal(game.destination.id, 1);
   assert.ok(game.orders.every(order => order.target === 2));
-  game.orders[0].availableAt = 0; approach(game, 4); game.step(dt, idle); fly(game, 1);
+  game.orders[0].availableAt = 0; approach(game, 1); game.step(dt, idle); fly(game, 1);
   assert.equal(game.order.target, 2); assert.equal(game.destination.id, 2);
 });
 

@@ -3,7 +3,7 @@
 
   <path d="M0 -3L-3 -68H113L110 -3Z" fill="#bf8aff" opacity=".05"/>
   <path d="M2 -10V-48M108 -10V-48" stroke="#bf8aff" stroke-dasharray="3 8" opacity=".38"/>
-  <text data-beacon="" x="55" y="-70" fill="#bf8aff" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">FUEL</text>
+
   <rect y="0" width="110" height="10" rx="1" fill="#0f1427"/>
   <path d="M1 1H109" stroke="#bf8aff" stroke-width="3"/>
   <path d="M6 6H104" stroke="#bf8aff" opacity=".55" stroke-width="2" stroke-dasharray="4 7"/>
@@ -11,5 +11,5 @@
   <circle cy="-6" r="2" fill="#bf8aff"/><circle cx="110" cy="-6" r="2" fill="#bf8aff"/>
   <rect x="43" y="16" width="24" height="23" rx="2" fill="#0e1326" stroke="#bf8aff" stroke-opacity=".5"/>
   <text x="55" y="33" fill="#bf8aff" font-family="monospace" font-size="16" font-weight="bold" text-anchor="middle">6</text>
-  <text x="55" y="48" fill="#ecd697" font-family="monospace" font-size="7" text-anchor="middle">CAVERN FUEL</text>
+
 </svg>

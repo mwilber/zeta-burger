@@ -29,7 +29,7 @@ test('platform thumbnails contain the complete station geometry, including offse
     const pad = createPad({ ...PLATFORM_ASSETS[index].pad, x: 0, y: 0 });
     const [x, y, width, height] = option.thumbnail.viewBox.split(' ').map(Number);
     const points = [...pad.island, { x: pad.x, y: pad.y }, { x: pad.x + pad.width, y: pad.y + 70 },
-      { x: pad.building.x, y: pad.building.y }, { x: pad.building.x + pad.building.width, y: pad.building.y + pad.building.height }];
+      ...(pad.building ? [{ x: pad.building.x, y: pad.building.y }, { x: pad.building.x + pad.building.width, y: pad.building.y + pad.building.height }] : [])];
     assert.ok(points.every(point => point.x >= x && point.x <= x + width && point.y >= y && point.y <= y + height), option.label);
   }
 });

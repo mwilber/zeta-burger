@@ -19,9 +19,8 @@
   <g fill="#ffeb54" stroke="#100c32" stroke-width="1.5">
     <circle cy="-7" r="3.5"/><circle cx="102" cy="-7" r="3.5"/>
   </g>
-  <g transform="translate(51 0)" font-family="monospace" font-weight="bold" text-anchor="middle">
+  <g data-plate="" transform="translate(51 0)" font-family="monospace" font-weight="bold" text-anchor="middle">
     <path d="M-17 12H17V33L10 40H-10L-17 33Z" fill="#ffeb54" stroke="#100c32" stroke-width="2"/>
     <text y="33" font-size="22" fill="#100c32">1</text>
-    <text y="52" font-size="10" fill="#fffaff" paint-order="stroke" stroke="#100c32" stroke-width="3" stroke-linejoin="round">SPORE HEIGHTS</text>
   </g>
 </svg>

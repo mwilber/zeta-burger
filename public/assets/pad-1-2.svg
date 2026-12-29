@@ -7,9 +7,8 @@
   <g fill="#ffbb64" stroke="#100c32" stroke-width="1.5">
     <path transform="translate(0 -7)" d="M-4 3V-3H4V3Z"/><path transform="translate(78 -7)" d="M-4 3V-3H4V3Z"/>
   </g>
-  <g transform="translate(39 0)" font-family="monospace" font-weight="bold" text-anchor="middle">
+  <g data-plate="" transform="translate(39 0)" font-family="monospace" font-weight="bold" text-anchor="middle">
     <path d="M-12 11H12L18 18V32L11 39H-11L-18 32V18Z" fill="#100c32" stroke="#ffbb64" stroke-width="2"/>
     <text y="33" font-size="22" fill="#ffbb64">1</text>
-    <text y="52" font-size="10" fill="#fffaff" paint-order="stroke" stroke="#100c32" stroke-width="3" stroke-linejoin="round">SPORE HEIGHTS</text>
   </g>
 </svg>

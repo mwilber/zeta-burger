@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { intersects } from '../dist/src/world.js';
 import assert from 'node:assert/strict';
 import { accessSync, readFileSync } from 'node:fs';
 import { Game, PHYSICS, START_DELAY, CRASH_DURATION } from '../dist/src/engine.js';
@@ -17,15 +18,20 @@ function fly(game, seconds) {
   for (let i = 0; i < Math.round(seconds / dt); i++) game.step(dt, idle);
 }
 
-test('Freeman follows Grotto and preserves Event Horizon’s peripheral layout with a gentler stellar well', () => {
+test('Freeman follows Grotto and embeds stations in the side walls with a gentler stellar well', () => {
   assert.equal(nextLevel(LEVELS.find(l => l.id === 'grotto')), level);
   assert.equal(level.number, 9); assert.equal(level.name, 'Freeman');
   assert.equal(nextLevel(level).id, 'megalopolis');
   assert.equal(level.gravity, 0); assert.equal(level.thrustScale ?? 1, 1);
-  assert.equal(level.padCount, 6); assert.equal(level.seekerCount, 0); assert.equal(level.fallingObstacleLimit, 0);
+  assert.equal(level.padCount, 5); assert.equal(level.seekerCount, 0); assert.equal(level.fallingObstacleLimit, 0);
   assert.equal(level.blackHole, undefined); assert.equal(level.gravityWell, level.star);
   assert.deepEqual(level.start, horizon.start);
-  assert.deepEqual(level.solids, horizon.solids);
+  assert.ok(level.terrain.left && level.terrain.right);
+  const walls = level.solids.filter(s => s.structureId === 'terrain');
+  for (const pad of level.pads) {
+    assert.ok(pad.x < 300 || pad.x > 950);
+    assert.ok(walls.some(wall => intersects(pad.island, wall.points)), pad.name);
+  }
   assert.ok(level.pads.every(pad => !pad.motion));
   assert.deepEqual(level.star, { ...horizon.blackHole, strength: horizon.blackHole.strength / 2, maxAcceleration: horizon.blackHole.maxAcceleration / 2 });
 });

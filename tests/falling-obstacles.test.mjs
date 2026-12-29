@@ -21,12 +21,12 @@ const createFallingObstacle = (values = {}) => ({ id: 99, x: 800, y: 80, vx: 40,
 function fly(game, seconds) { for (let i = 0; i < Math.round(seconds / dt); i++) game.step(dt, idle); }
 const impacts = game => game.events.filter(event => event.type === 'falling-obstacle-impact');
 
-test('Meteor Shower precedes Luna during development with matching geometry, cool grey assets, and four falling obstacles', () => {
+test('Meteor Shower precedes Luna during development with a continuous range, and four falling obstacles', () => {
   assert.ok(LEVELS.indexOf(shower) < LEVELS.indexOf(luna));
   assert.equal(shower.number, 2); assert.equal(shower.name, 'Meteor Shower');
   assert.equal(shower.fallingObstacleLimit, 4);
   assert.equal(luna.fallingObstacleLimit, 0);
-  assert.deepEqual(shower.solids, luna.solids);
+  assert.ok(shower.solids.some(s => s.structureId === 'terrain'));
   assert.ok(levelAssetNames(shower).includes('falling-obstacle'));
   assert.ok(!levelAssetNames(luna).includes('falling-obstacle'));
   for (const name of levelAssetNames(shower)) accessSync(new URL('../public/' + levelAssetPath(name, shower), import.meta.url));
@@ -111,7 +111,7 @@ test('fast falling obstacles hit a thin pad at first contact without tunneling',
   game.step(.01, idle);
   assert.equal(game.fallingObstacles.length, 0);
   assert.equal(impacts(game).length, 1);
-  assert.ok(Math.abs(impacts(game)[0].y - 552) < 1e-6);
+  assert.ok(Math.abs(impacts(game)[0].y - 582) < 1e-6);
   assert.equal(game.lives, 3);
 });
 

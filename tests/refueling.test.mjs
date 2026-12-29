@@ -21,8 +21,8 @@ function run(game, seconds, controls = pump) {
 
 test('every level removes its former fuel pad, graphics, and station collisions while keeping destinations', () => {
   for (const level of LEVELS) {
-    assert.equal(level.padCount, level.number === 13 ? 5 : 6);
-    assert.ok(!level.pads.some(pad => pad.id === 6 || pad.building.kind === 'gas'));
+    assert.equal(level.padCount, level.destinations.length + 1);
+    assert.ok(!level.pads.some(pad => pad.id === 6 || pad.building?.kind === 'gas'));
     assert.ok(!level.solids.some(solid => solid.padId === 6));
     assert.ok(!levelAssetNames(level).some(name => /^(gas|pad-6|island-6)/.test(name)));
     assert.deepEqual(level.destinations, level.pads.filter(pad => pad.id !== level.restaurant).map(pad => pad.id));

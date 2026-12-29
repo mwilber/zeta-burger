@@ -29,8 +29,8 @@ await save('background', svg('0 0 1280 760', 'Blizzard — alpine whiteout', `
 <path d="M0 566L128 437 233 514 430 323 608 524 749 421 899 550 1069 361 1280 568V760H0Z" fill="url(#mountain-face)"/>
 <path d="M233 514L430 323 608 524 497 449 465 466 427 391 379 433 355 416Z M899 550L1069 361 1280 568 1156 480 1105 495 1066 427 1016 469Z" fill="#f0f6f8"/>
 <path d="M430 323L465 466 608 524 497 449Z M1069 361L1105 495 1280 568 1156 480Z" fill="#75b5e0"/>
-<path d="M0 663Q179 561 350 644T682 622T1009 651T1280 611V760H0Z" fill="#6dadd6"/>
-${Array.from({ length: 38 }, (_, i) => pine(i * 36 - 20, 700 + Math.sin(i * .8) * 24, .65 + i % 4 * .13, '#3b97c3')).join('\n')}
+<path d="M0 589Q179 555 350 596T682 573T1009 599T1280 582V760H0Z" fill="#6dadd6"/>
+${Array.from({ length: 38 }, (_, i) => pine(i * 36 - 20, 605 + Math.sin(i * .8) * 14, .65 + i % 4 * .13, '#3b97c3')).join('\n')}
 <rect y="250" width="1280" height="498" fill="url(#winter-mist)"/>
 <path d="M0 748H1280V760H0Z" fill="#e0edf2"/><path d="M0 748H1280" stroke="#f6fcff" stroke-width="2"/>
 <g font-family="monospace" font-size="11" letter-spacing="2" fill="#e3f2f7">
@@ -39,8 +39,9 @@ ${Array.from({ length: 38 }, (_, i) => pine(i * 36 - 20, 700 + Math.sin(i * .8) 
 </g>`));
 
 for (const pad of level.pads) {
-  const width = pad.island[1].x - pad.island[0].x;
-  await save(`island-${pad.id}`, svg(`0 0 ${width} 83`, 'Snow-covered granite ledge', `
+  if (pad.island.length) {
+    const width = pad.island[1].x - pad.island[0].x;
+    await save(`island-${pad.id}`, svg(`0 0 ${width} 83`, 'Snow-covered granite ledge', `
 <defs><linearGradient id="frozen-rock" x2=".6" y2="1"><stop stop-color="#66a9cd"/><stop offset="1" stop-color="#1b5997"/></linearGradient></defs>
 <path d="M0 0H${width}L${width - 18} 33 ${width * .62} 73 ${width * .3} 54 15 29Z" fill="url(#frozen-rock)" stroke="#6fc0e7" stroke-width="1"/>
 <path d="M15 29L${width * .3} 54 ${width * .43} 26 50 8Z" fill="#2f7db7"/>
@@ -49,6 +50,7 @@ for (const pad of level.pads) {
 <path d="M20 10L23 23 27 10M${width - 40} 10L${width - 36} 30 ${width - 32} 10M${width - 24} 9L${width - 21} 20 ${width - 18} 9" fill="#a8dae9"/>
 <path d="M${width * .35} 28L${width * .47} 36 ${width * .43} 48M${width * .72} 16L${width * .66} 32" fill="none" stroke="#80c7e4" opacity=".35"/>`));
 
+  }
   for (const active of [false, true]) {
     await save(`pad-${pad.id}${active ? '-active' : ''}`, landingPad(pad, active, level.number));
   }

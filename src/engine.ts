@@ -1,3 +1,4 @@
+import { drifts, driftStations } from './drift.js';
 import { WORLD_WIDTH, WORLD_HEIGHT, intersects, rectangle, sweepContact, padAtTime, padVelocity, createSolids, currentVelocity, currentOffset } from './world.js';
 import type { Point, Pad, Solid } from './world.js';
 import { LEVELS, SKILLS } from './levels.js';
@@ -93,10 +94,11 @@ export class Game {
     const velocity = padVelocity(pad, this.time, this.level.current);
     return { vx: velocity.x, vy: velocity.y };
   }
-  private updateStations() {
+  private updateStations(dt: number) {
     if (!this.level.current && !this.level.pads.some(pad => pad.motion)) return;
-    this.pads = this.level.pads.map(pad => padAtTime(pad, this.time, this.level.current));
-    this.solids = createSolids(this.pads, this.level.structures);
+    const pads = this.pads.some(drifts) ? driftStations(this.pads, dt) : this.pads;
+    this.pads = pads.map((pad, index) => drifts(pad) ? pad : padAtTime(this.level.pads[index], this.time, this.level.current));
+    this.solids = createSolids(this.pads, this.level.structures, this.level.terrain);
   }
   get clinging(): boolean { return this.ship.landed !== null && (this.level.gravityWell !== undefined || this.level.gravity > 0 || this.dwell + 1e-9 >= ZERO_G.clingDelay); }
   get needsLandingThrust(): boolean { return this.ship.landed !== null && !this.clinging; }
@@ -428,7 +430,7 @@ export class Game {
     const previousTime = this.time;
     this.time += dt;
     const previousPads = this.pads;
-    this.updateStations();
+    this.updateStations(dt);
     for (const order of this.orders) {
       if (order.status === 'delivered') continue;
       if (order.status === 'scheduled' && this.time >= order.availableAt) {
@@ -452,6 +454,20 @@ export class Game {
     if (s.landed !== null) {
       const pad = this.pads.find(pad => pad.id === s.landed)!;
       const oldPad = previousPads.find(pad => pad.id === s.landed)!;
+      if (drifts(pad)) {
+        const shapes = [shipBody(s), ...gearShapes(s)];
+        const delta = { x: pad.x - oldPad.x, y: pad.y - oldPad.y };
+        for (const solid of this.solids) {
+          if (solid.padId === pad.id || solid.padId === null) continue;
+          const other = this.pads.find(p => p.id === solid.padId)!;
+          const before = previousPads.find(p => p.id === solid.padId)!;
+          const movement = { x: other.x - before.x, y: other.y - before.y };
+          const points = solid.points.map(p => ({ x: p.x - movement.x, y: p.y - movement.y }));
+          if (shapes.some(shape => sweepContact(shape, points, delta, movement) !== null)) {
+            this.crash('Station impact while docked. Watch for drifting pads.'); return;
+          }
+        }
+      }
       s.x += pad.x - oldPad.x; s.y = pad.y - PHYSICS.footY;
       const velocity = this.stationVelocity(pad);
       const wasClinging = this.clinging;
@@ -525,10 +541,11 @@ export class Game {
       if (solid.padId === null) {
         if (sweepContact(shipBody(previous), solid.points, { x: s.x - previous.x, y: s.y - previous.y }) !== null) {
           const structure = this.level.structures.find(structure => structure.id === solid.structureId);
-          this.crash(structure?.kind.startsWith('sea-plant-') ? 'Sea plant impact. Fly through the openings in the kelp.'
-            : this.level.boulders ? 'Mountain impact. Keep to the valley and land on numbered ledges.'
+          this.crash(solid.structureId === 'terrain' ? 'Terrain impact. Touch down on a landing pad.'
+            : structure?.kind.startsWith('sea-plant-') ? 'Sea plant impact. Fly through the openings in the kelp.'
+            : this.level.boulders ? 'Mountain impact. Keep to the valley and land on marked ledges.'
             : structure?.outline
-            ? 'Cavern wall impact. Follow the open passages and land on numbered pads.'
+            ? 'Cavern wall impact. Follow the open passages and land on marked pads.'
             : 'Tower impact. Clear the rooftops before crossing the city.'); return;
         }
         continue;
@@ -559,7 +576,7 @@ export class Game {
         const nearCrash = vy >= PHYSICS.safeVertical * LANDING_BOUNCE.nearCrashRatio || Math.abs(vx) >= PHYSICS.safeHorizontal * LANDING_BOUNCE.nearCrashRatio;
         this.landingBounceTime = nearCrash && this.level.gravity > 0 ? LANDING_BOUNCE.duration : 0;
         s.y = pad.y - PHYSICS.footY; s.vx = velocity.vx; s.vy = velocity.vy; s.landed = pad.id; this.dwell = 0;
-        this.emit('land', `${pad.name} · ${this.needsLandingThrust ? 'Hold Down for 250 ms to clamp' : nearCrash ? 'Close call! Almost a fatal landing' : 'Docked'} at pad ${pad.id}`, { hardLanding: nearCrash });
+        this.emit('land', `${pad.name} · ${this.needsLandingThrust ? 'Hold Down for 250 ms to clamp' : nearCrash ? 'Close call! Almost a fatal landing' : 'Docked'} at ${pad.id === this.level.restaurant ? 'the restaurant' : `pad ${pad.id}`}`, { hardLanding: nearCrash });
         return;
       }
     }
@@ -567,7 +584,7 @@ export class Game {
     for (const [index, gear] of gearShapes(s).entries()) {
       for (const solid of this.solids) {
         if (solid.kind === 'structure' && sweepContact(previousGear[index], solid.points, { x: s.x - previous.x, y: s.y - previous.y }) !== null) {
-          this.crash('Landing gear impact. Approach the top of a numbered pad.'); return;
+          this.crash('Landing gear impact. Approach the top of a landing pad.'); return;
         }
         if (intersects(gear, solid.points)) { this.crash('Landing gear impact. Approach the top of a pad with both feet.'); return; }
       }
@@ -576,7 +593,7 @@ export class Game {
   private burnFuel(cost: number) {
     this.fuel = Math.max(0, this.fuel - cost);
     if (this.fuel <= FUEL.low && !this.lowFuelWarned) {
-      this.lowFuelWarned = true; this.emit('fuel', `Low fuel! Land at the restaurant on pad ${this.level.restaurant} and hold F or the FUEL button to buy fuel.`);
+      this.lowFuelWarned = true; this.emit('fuel', `Low fuel! Land at the restaurant and hold F or the FUEL button to buy fuel.`);
     }
   }
   service() {

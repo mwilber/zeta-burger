@@ -1,8 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 133 83">
-  <title>Zeta Burger foundation</title>
+  <title>Zeta Burger — orbital station</title>
+  <defs><clipPath id="hull"><path d="M0 0H133L115 33 82.46 73 39.9 54 15 29Z"/></clipPath></defs>
   <path d="M0 0H133L115 33 82.46 73 39.9 54 15 29Z" fill="#160f35" stroke="#b580ff"/>
-  <path d="M0 0H133L115 33L82.46 73L73.15 27L39.9 54L15 29Z" fill="#472176"/>
-  <g fill="none" stroke="#b580ff" stroke-linejoin="round"><ellipse cx="24" cy="19" rx="12" ry="16" fill="#160f35" stroke-width="4"/>
-      <path d="M10 27l29-16M41.23 47L82.46 65L112 29" stroke="#ff76d6" stroke-width="3"/></g>
-  <path d="M2 2H131" stroke="#b580ff" stroke-width="4"/>
+  <g clip-path="url(#hull)" fill="none">
+    <path d="M0 0H133L82.46 73L53.2 34L16 40Z" fill="#472176"/>
+    <path d="M0 0H133" stroke="#ff76d6" stroke-width="8"/>
+    <path d="M6 4H43L37 32H19Z" fill="#312768" stroke="#c6b4ff" stroke-width="2"/>
+      <path d="M17 6L24 31M27 6L30 31M10 15H40M16 24H38" stroke="#997ce0" stroke-width="2"/>
+      <path d="M24 37H41L49 46H34Z" fill="#e0cfff"/>
+      <path d="M18 9H37" stroke="#74faff" stroke-width="5" stroke-dasharray="5 2"/>
+    <g transform="translate(133 0) scale(-1 1)">
+      <path d="M6 4H43L37 32H19Z" fill="#312768" stroke="#c6b4ff" stroke-width="2"/>
+      <path d="M17 6L24 31M27 6L30 31M10 15H40M16 24H38" stroke="#997ce0" stroke-width="2"/>
+      <path d="M24 37H41L49 46H34Z" fill="#e0cfff"/>
+      <path d="M18 9H37" stroke="#74faff" stroke-width="5" stroke-dasharray="5 2"/></g>
+    <path d="M42.56 52L82.46 66L106.4 43" stroke="#ff7ad7" stroke-width="6"/>
+  </g>
 </svg>

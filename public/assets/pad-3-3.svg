@@ -7,9 +7,8 @@
   <g fill="#baff7b" stroke="#100c32" stroke-width="1.5">
     <path transform="translate(0 -7)" d="M0 4Q-8 1 0-6Q8 1 0 4Z"/><path transform="translate(55.2 -7)" d="M0 4Q-8 1 0-6Q8 1 0 4Z"/>
   </g>
-  <g transform="translate(27.6 0)" font-family="monospace" font-weight="bold" text-anchor="middle">
+  <g data-plate="" transform="translate(27.6 0)" font-family="monospace" font-weight="bold" text-anchor="middle">
     <path d="M0 11C26 9 22 38 0 40C-22 38-26 9 0 11Z" fill="#100c32" stroke="#baff7b" stroke-width="2"/>
     <text y="33" font-size="22" fill="#baff7b">3</text>
-    <text y="52" font-size="10" fill="#fffaff" paint-order="stroke" stroke="#100c32" stroke-width="3" stroke-linejoin="round">MOON MOTEL</text>
   </g>
 </svg>

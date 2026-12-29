@@ -1,8 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 83">
-  <title>Coral Cove foundation</title>
+  <title>Coral Cove — coral reef</title>
+  <defs><clipPath id="hull"><path d="M0 0H130L112 33 80.6 73 39 54 15 29Z"/></clipPath></defs>
   <path d="M0 0H130L112 33 80.6 73 39 54 15 29Z" fill="#240e50" stroke="#f773aa"/>
-  <path d="M0 0H130L112 33L80.6 73L71.5 27L39 54L15 29Z" fill="#7d257f"/>
-  <g fill="none" stroke="#f773aa" stroke-linejoin="round"><path d="M28 4V33M17 12Q17 22 28 22M39 8Q39 17 28 17M101 4V36m-11-20q0 11 11 11m10-19q0 9-10 9" stroke-width="5" stroke-linecap="round"/>
-      <circle cx="28" cy="6" r="4" fill="#55ffe3"/><circle cx="101" cy="5" r="4" fill="#55ffe3"/></g>
-  <path d="M2 2H128" stroke="#f773aa" stroke-width="4"/>
+  <g clip-path="url(#hull)" fill="none">
+    <path d="M0 0H130L80.6 73L52 34L16 40Z" fill="#7d257f"/>
+    <path d="M0 0H130" stroke="#55ffe3" stroke-width="8"/>
+    <path d="M8 3Q25 17 38 8T66 9T122 4" stroke="#73fbc5" stroke-width="7"/>
+      <path d="M28 32V6M28 22Q17 22 17 12M28 15Q39 15 39 7" stroke="#ff8260" stroke-width="5" stroke-linecap="round"/>
+      <path d="M32 39Q42 16 48 27L43 43Z" fill="#8cd6b0"/>
+      <circle cx="15" cy="7" r="3" fill="#aaffff"/><circle cx="36" cy="20" r="2" fill="#aaffff"/>
+    <g transform="translate(130 0) scale(-1 1)">
+      <path d="M8 3Q25 17 38 8T66 9T122 4" stroke="#73fbc5" stroke-width="7"/>
+      <path d="M28 32V6M28 22Q17 22 17 12M28 15Q39 15 39 7" stroke="#ff8260" stroke-width="5" stroke-linecap="round"/>
+      <path d="M32 39Q42 16 48 27L43 43Z" fill="#8cd6b0"/>
+      <circle cx="15" cy="7" r="3" fill="#aaffff"/><circle cx="36" cy="20" r="2" fill="#aaffff"/></g>
+    <path d="M28 46Q47 36 58 48T110 39" stroke="#bb67cf" stroke-width="5" stroke-dasharray="4 3"/>
+  </g>
 </svg>

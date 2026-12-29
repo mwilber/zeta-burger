@@ -1,4 +1,4 @@
-import { WORLD_WIDTH, WORLD_HEIGHT, islandArtHeight, padOffset, currentOffset, currentVelocity } from './world.js';
+import { WORLD_WIDTH, WORLD_HEIGHT, islandArtHeight, currentOffset, currentVelocity } from './world.js';
 import type { Pad } from './world.js';
 import { LEVELS, levelAssetNames, levelAssetPath, padBuildingAssetName } from './levels.js';
 import type { Level } from './levels.js';
@@ -188,6 +188,7 @@ export class Renderer {
         const node = this.asset(structure.kind, [0, 0, structure.width, structure.height]);
         move(node, structure.x, structure.y); node.setAttribute('data-structure', structure.id); this.scene.append(node);
       }
+      if (level.terrain) this.scene.append(this.asset('terrain', [0, 0, WORLD_WIDTH, WORLD_HEIGHT]));
       this.scene.append(this.stationLayer);
       this.waiting = this.asset('waiting-order'); this.shadow = this.asset('ship-shadow');
       this.vertical = this.asset('vertical-thrust'); this.horizontal = this.asset('horizontal-thrust');
@@ -263,19 +264,27 @@ export class Renderer {
       const root = this.group(), base = pad.island[0];
       const island = base ? this.asset(`island-${pad.id}`, [0, 0, pad.island[1].x - base.x, islandArtHeight(pad.island[3].y - base.y)]) : this.group();
       if (base) move(island, base.x, base.y);
-      const building = this.image(pad.building.kind, this.asset(padBuildingAssetName(pad, this.level!), [0, 0, pad.building.width, pad.building.height]), 0, 0, pad.building.width, pad.building.height);
-      move(building, pad.building.x, pad.building.y);
+      const building = pad.building ? this.image(pad.building.kind, this.asset(padBuildingAssetName(pad, this.level!), [0, 0, pad.building.width, pad.building.height]), 0, 0, pad.building.width, pad.building.height) : this.group();
+      if (pad.building) move(building, pad.building.x, pad.building.y);
       const box: ArtBox = [-5, -90, pad.width + 10, 160];
       const idle = this.asset(`pad-${pad.id}`, box), active = this.asset(`pad-${pad.id}-active`, box);
       move(idle, pad.x, pad.y); move(active, pad.x, pad.y); root.append(island, building, idle, active); root.setAttribute('data-editor-pad', String(pad.id));
       // Reused SVG templates keep their appearance, but labels reflect the actual pad.
       for (const state of [idle, active]) {
-        const labels = Array.from(state.querySelectorAll('text'));
-        const number = labels.find(node => /^\d+$/.test(node.textContent?.trim() ?? ''));
-        if (number) number.textContent = String(pad.id);
+        const plate = state.querySelector('[data-plate]');
+        if (!plate) continue;
+        if (pad.id === this.level!.restaurant) {
+          if (!plate.querySelector('[data-burger]')) plate.remove();
+        } else {
+          plate.querySelector('[data-burger]')?.remove();
+          const number = plate.querySelector('text') ?? document.createElementNS(SVG, 'text');
+          if (!number.parentNode) attr(number, { y: 33, 'font-size': 22, fill: state === active ? '#100c32' : '#fffaff' });
+          number.textContent = String(pad.id);
+          plate.append(number);
+        }
       }
       this.stationLayer.append(root);
-      this.applyOverride(pad.building.kind);
+      if (pad.building) this.applyOverride(pad.building.kind);
       return { pad, root, island, vines: Array.from(island.querySelectorAll<SVGPathElement>('[data-vine]')), idle, active, beacon: find<SVGElement>(active, '[data-beacon]') };
     });
   }
@@ -384,7 +393,7 @@ export class Renderer {
         const arcs = this.asset('lightning-arcs');
         root.setAttribute('data-lightning', String(strike.id));
         move(warning, strike.x, strike.y);
-        setText(find(warning, '[data-warning-label]'), `PAD ${strike.padId} · LIGHTNING`);
+        setText(find(warning, '[data-warning-label]'), strike.padId === game.level.restaurant ? 'RESTAURANT · LIGHTNING' : `PAD ${strike.padId} · LIGHTNING`);
         for (const path of bolt.querySelectorAll('path')) {
           const points = strike.points.map(p => artPoint(path, p.x, p.y));
           path.setAttribute('d', points.map((p, i) => `${i ? 'L' : 'M'}${p.x} ${p.y}`).join(' '));
@@ -438,7 +447,8 @@ export class Renderer {
       setText(this.currentLabel, `CURRENT ${Math.abs(speed) < 1 ? '· TURNING' : speed > 0 ? '→ EAST' : '← WEST'}`);
     }
     for (const station of this.stations) {
-      const offset = padOffset(station.pad, game.time, game.level.current);
+      const live = game.pads.find(pad => pad.id === station.pad.id)!;
+      const offset = { x: live.x - station.pad.x, y: live.y - station.pad.y };
       move(station.root, offset.x, offset.y);
       const active = station.pad.id === (game.order?.target ?? game.level.restaurant) || (game.fuel <= 25 && station.pad.id === game.level.restaurant);
       visible(station.idle, !active); visible(station.active, active);
@@ -460,7 +470,8 @@ export class Renderer {
     if (waiting) {
       const restaurant = game.pads.find(pad => pad.id === game.level.restaurant)!;
       const bob = this.reducedMotion ? 0 : Math.sin(time * 3) * 3;
-      move(this.waiting, restaurant.building.x + restaurant.building.width / 2, restaurant.building.y - 28 + bob);
+      const anchor = restaurant.building ?? restaurant;
+      move(this.waiting, anchor.x + anchor.width / 2, anchor.y - (restaurant.building ? 28 : 70) + bob);
       this.tip(this.waiting, game.tipFor(waiting)); setText(find(this.waiting, '[data-count]'), `${game.waitingOrders.length} READY`);
     }
     this.saucer(game, controls, time);

@@ -12,11 +12,11 @@ function kelp(id: string, x: number, y: number, height: number, hanging = false)
     outline: hanging ? outline.map(p => ({ x: p.x, y: height - p.y })).reverse() : outline };
 }
 
-// Stationary dividers, with staggered 148- and 128-unit openings.
+// Offset each pair horizontally by the frond width plus one 48-unit ship.
 // Only ship collision uses these structures; fish and stations pass through.
 export const ABYSS_PLANTS: StructureConfig[] = [
-  kelp('west-upper', 446, 0, 346, true),
-  kelp('west-lower', 446, 494, 266),
-  kelp('east-upper', 850, 0, 130, true),
-  kelp('east-lower', 850, 258, 502)
+  kelp('west-upper', 403, 0, 346, true),
+  kelp('west-lower', 489, 494, 266),
+  kelp('east-upper', 807, 0, 130, true),
+  kelp('east-lower', 893, 258, 502)
 ];

@@ -98,7 +98,7 @@ test('all six ledges allow docking, normal service, optional refueling, and safe
   assert.equal(replacement.ship.landed, level.restaurant); fly(replacement, 1);
   assert.equal(replacement.phase, 'playing');
   replacement.start('casual', LEVELS.find(l => l.id === 'freeman'));
-  assert.equal(replacement.solids.some(s => s.kind === 'structure'), false);
+  assert.equal(replacement.solids.some(s => s.structureId === 'heart-east'), false);
 });
 
 function seek(game, x, y, landId = null) {

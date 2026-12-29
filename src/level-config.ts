@@ -1,3 +1,5 @@
+import { ABYSS_PLANTS } from './abyss.js';
+import { TERRAIN, type Terrain } from './terrain.js';
 import type { Point } from './world.js';
 import { GROTTO_BOULDERS } from './grotto.js';
 
@@ -15,12 +17,12 @@ export interface PadConfig {
   y: number;
   width: number;
   color: string;
-  // Optional orbital drift amplitudes (world units) and period (seconds).
-  motion?: { x: number; y: number; period: number };
+  // Orbit radii, period in seconds and initial phase in radians, or free drift in units/s.
+  motion?: { x: number; y: number; period: number; phase?: number } | { vx: number; vy: number };
   // Island and building positions are offsets from the pad's (x, y).
   // Omit for a rooftop pad built directly onto a level structure.
   island?: { x: number; width: number; depth?: number };
-  building: { x: number; width: number; height: number; kind: string };
+  building?: { x: number; width: number; height: number; kind: string };
 }
 export interface StructureConfig {
   id: string;
@@ -80,8 +82,22 @@ export interface LevelConfig {
   // Persistent, intangible cloud hazards. Set to 0 to disable them.
   seekerCount: number;
   // Stationary solid barriers, independent of individual landing pads.
+  terrain?: Terrain;
   structures?: StructureConfig[];
   pads: PadConfig[];
+}
+
+const EVENT_HORIZON = { x: 640, y: 380, radius: 52, strength: 7200000, maxAcceleration: 240 };
+
+// Space the five deck centers around one ellipse, with the hull centered below.
+function orbitalStation(id: number, name: string, color: string, width: number, hull: number, slot: number): PadConfig {
+  const motion = { x: 508, y: 278, period: 120, phase: slot * Math.PI * 2 / 5 };
+  return {
+    id, name, color, width, motion,
+    x: EVENT_HORIZON.x + motion.x * Math.sin(motion.phase) - width / 2,
+    y: EVENT_HORIZON.y + motion.y * Math.cos(motion.phase),
+    island: { x: (width - hull) / 2, width: hull, depth: 36 }
+  };
 }
 
 // Add/remove entries in `pads` to change the total pad count. All pads other
@@ -283,19 +299,15 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     "radiusMax": 24
   },
   "seekerCount": 0,
+  terrain: TERRAIN[12],
   "pads": [
     {
       "id": 0,
       "name": "Zeta Burger",
-      "x": 506.05,
-      "y": 562,
+      "x": 506,
+      "y": 602,
       "width": 75.9,
       "color": "#ffd43b",
-      "island": {
-        "x": -74.05,
-        "width": 158,
-        "depth": 60
-      },
       "building": {
         "x": -68,
         "width": 58,
@@ -306,8 +318,8 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 1,
       "name": "Pinecrest Chalet",
-      "x": 143.8,
-      "y": 286,
+      "x": 267,
+      "y": 240,
       "width": 64.4,
       "color": "#22e5ff",
       "island": {
@@ -325,15 +337,10 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 2,
       "name": "Summit Observatory",
-      "x": 1094.5,
-      "y": 602,
+      "x": 1072,
+      "y": 636,
       "width": 69,
       "color": "#22e5ff",
-      "island": {
-        "x": -8.5,
-        "width": 127,
-        "depth": 60
-      },
       "building": {
         "x": 79,
         "width": 33,
@@ -344,8 +351,8 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 4,
       "name": "Glacier Refuge",
-      "x": 964.1,
-      "y": 291,
+      "x": 858,
+      "y": 248,
       "width": 59.8,
       "color": "#22e5ff",
       "island": {
@@ -363,8 +370,8 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 5,
       "name": "North Ridge Hut",
-      "x": 127.65,
-      "y": 498,
+      "x": 260,
+      "y": 447,
       "width": 66.7,
       "color": "#ffd43b",
       "island": {
@@ -400,12 +407,13 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
   "restaurant": 0,
   "fallingObstacleLimit": 0,
   "seekerCount": 0,
+  terrain: TERRAIN[11],
   "pads": [
     {
       "id": 0,
       "name": "Zeta Burger",
-      "x": 175,
-      "y": 364,
+      "x": 344,
+      "y": 228,
       "width": 92,
       "color": "#ffd43b",
       "island": {
@@ -423,8 +431,8 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 1,
       "name": "Rainwatch",
-      "x": 154,
-      "y": 618,
+      "x": 288,
+      "y": 452,
       "width": 80,
       "color": "#ffb53f",
       "island": {
@@ -442,8 +450,8 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 2,
       "name": "Weather Observatory",
-      "x": 1049,
-      "y": 288,
+      "x": 910,
+      "y": 210,
       "width": 84,
       "color": "#ffb53f",
       "island": {
@@ -461,8 +469,8 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 3,
       "name": "Thunderhead Lodge",
-      "x": 1010,
-      "y": 618,
+      "x": 866,
+      "y": 432,
       "width": 74,
       "color": "#ffd43b",
       "island": {
@@ -481,14 +489,9 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "id": 4,
       "name": "Petrichor Gardens",
       "x": 429,
-      "y": 619,
+      "y": 652,
       "width": 78,
       "color": "#ffb53f",
-      "island": {
-        "x": -8,
-        "width": 124,
-        "depth": 54
-      },
       "building": {
         "x": 88,
         "width": 22,
@@ -500,14 +503,9 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "id": 5,
       "name": "Gale Outpost",
       "x": 769,
-      "y": 619,
+      "y": 652,
       "width": 82,
       "color": "#ffd43b",
-      "island": {
-        "x": -53,
-        "width": 143,
-        "depth": 54
-      },
       "building": {
         "x": -47,
         "width": 37,
@@ -530,11 +528,11 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
   structures: GROTTO_BOULDERS,
   pads: [
     { id: 0, name: 'Zeta Burger', x: 112, y: 210, width: 92, color: '#ffbc32', building: { x: -90, width: 62, height: 72, kind: 'restaurant' } },
-    { id: 1, name: 'Trailhead Lodge', x: 611, y: 180, width: 78, color: '#ffbc32', building: { x: 108, width: 40, height: 57, kind: 'lodge' } },
+    { id: 1, name: 'Trailhead Lodge', x: 548, y: 180, width: 156, color: '#ffbc32', building: { x: 171, width: 40, height: 57, kind: 'lodge' } },
     { id: 2, name: 'Echo Station', x: 1117, y: 355, width: 76, color: '#bf8aff', building: { x: 105, width: 35, height: 56, kind: 'echo' } },
-    { id: 3, name: 'Deepstone Lab', x: 720, y: 710, width: 70, color: '#b16cff', building: { x: -73, width: 38, height: 53, kind: 'lab' } },
-    { id: 4, name: 'Crystal Refuge', x: 1129, y: 665, width: 72, color: '#ffbc32', building: { x: 105, width: 32, height: 55, kind: 'refuge' } },
-    { id: 5, name: 'Cavern Outpost', x: 103, y: 615, width: 84, color: '#bf8aff', building: { x: -85, width: 38, height: 53, kind: 'outpost' } }
+    { id: 3, name: 'Deepstone Lab', x: 685, y: 710, width: 140, color: '#b16cff' },
+    { id: 4, name: 'Crystal Refuge', x: 1075, y: 665, width: 144, color: '#ffbc32', building: { x: 159, width: 32, height: 55, kind: 'refuge' } },
+    { id: 5, name: 'Cavern Outpost', x: 78, y: 615, width: 168, color: '#bf8aff', building: { x: -60, width: 38, height: 53, kind: 'outpost' } }
   ]
 }, {
   "number": 9,
@@ -557,12 +555,13 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
   "restaurant": 0,
   "fallingObstacleLimit": 0,
   "seekerCount": 0,
+  terrain: TERRAIN[9],
   "pads": [
     {
       "id": 0,
       "name": "Zeta Burger",
-      "x": 178,
-      "y": 243,
+      "x": 191,
+      "y": 196,
       "width": 84,
       "color": "#ffd43b",
       "island": {
@@ -580,17 +579,17 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 1,
       "name": "Sunward Habitat",
-      "x": 1132,
-      "y": 485,
+      "x": 1059,
+      "y": 380,
       "width": 72,
       "color": "#ffab29",
       "island": {
-        "x": -38,
+        "x": -8,
         "width": 118,
         "depth": 36
       },
       "building": {
-        "x": -32,
+        "x": 82,
         "width": 22,
         "height": 36,
         "kind": "mushroom"
@@ -599,8 +598,8 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 2,
       "name": "Dyson Observatory",
-      "x": 1075,
-      "y": 201,
+      "x": 1012,
+      "y": 167,
       "width": 76,
       "color": "#ff863b",
       "island": {
@@ -618,17 +617,17 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 3,
       "name": "Daybreak Lodge",
-      "x": 255,
-      "y": 651,
+      "x": 189,
+      "y": 516,
       "width": 70,
       "color": "#ffd43b",
       "island": {
-        "x": -8,
+        "x": -50,
         "width": 126,
         "depth": 36
       },
       "building": {
-        "x": 80,
+        "x": -42,
         "width": 32,
         "height": 41,
         "kind": "motel"
@@ -637,8 +636,8 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 4,
       "name": "Solar Gardens",
-      "x": 880,
-      "y": 655,
+      "x": 990,
+      "y": 593,
       "width": 74,
       "color": "#ffab29",
       "island": {
@@ -698,160 +697,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
   "restaurant": 0,
   "fallingObstacleLimit": 0,
   "seekerCount": 3,
-  "structures": [
-    {
-      "id": "west-upper",
-      "x": 446,
-      "y": 0,
-      "width": 38,
-      "height": 346,
-      "kind": "sea-plant-west-upper",
-      "outline": [
-        {
-          "x": 7,
-          "y": 316
-        },
-        {
-          "x": 0,
-          "y": 180
-        },
-        {
-          "x": 5,
-          "y": 0
-        },
-        {
-          "x": 33,
-          "y": 0
-        },
-        {
-          "x": 38,
-          "y": 180
-        },
-        {
-          "x": 31,
-          "y": 316
-        },
-        {
-          "x": 19,
-          "y": 346
-        }
-      ]
-    },
-    {
-      "id": "west-lower",
-      "x": 446,
-      "y": 494,
-      "width": 38,
-      "height": 266,
-      "kind": "sea-plant-west-lower",
-      "outline": [
-        {
-          "x": 19,
-          "y": 0
-        },
-        {
-          "x": 31,
-          "y": 30
-        },
-        {
-          "x": 38,
-          "y": 128
-        },
-        {
-          "x": 33,
-          "y": 266
-        },
-        {
-          "x": 5,
-          "y": 266
-        },
-        {
-          "x": 0,
-          "y": 128
-        },
-        {
-          "x": 7,
-          "y": 30
-        }
-      ]
-    },
-    {
-      "id": "east-upper",
-      "x": 850,
-      "y": 0,
-      "width": 38,
-      "height": 130,
-      "kind": "sea-plant-east-upper",
-      "outline": [
-        {
-          "x": 7,
-          "y": 100
-        },
-        {
-          "x": 0,
-          "y": 68
-        },
-        {
-          "x": 5,
-          "y": 0
-        },
-        {
-          "x": 33,
-          "y": 0
-        },
-        {
-          "x": 38,
-          "y": 68
-        },
-        {
-          "x": 31,
-          "y": 100
-        },
-        {
-          "x": 19,
-          "y": 130
-        }
-      ]
-    },
-    {
-      "id": "east-lower",
-      "x": 850,
-      "y": 258,
-      "width": 38,
-      "height": 502,
-      "kind": "sea-plant-east-lower",
-      "outline": [
-        {
-          "x": 19,
-          "y": 0
-        },
-        {
-          "x": 31,
-          "y": 30
-        },
-        {
-          "x": 38,
-          "y": 241
-        },
-        {
-          "x": 33,
-          "y": 502
-        },
-        {
-          "x": 5,
-          "y": 502
-        },
-        {
-          "x": 0,
-          "y": 241
-        },
-        {
-          "x": 7,
-          "y": 30
-        }
-      ]
-    }
-  ],
+  structures: ABYSS_PLANTS,
   "pads": [
     {
       "id": 0,
@@ -861,15 +707,9 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "width": 88,
       "color": "#ffd43b",
       "island": {
-        "x": -69,
+        "x": -38.5,
         "width": 165,
         "depth": 54
-      },
-      "building": {
-        "x": -63,
-        "width": 53,
-        "height": 67,
-        "kind": "restaurant"
       }
     },
     {
@@ -880,15 +720,9 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "width": 76,
       "color": "#ff6475",
       "island": {
-        "x": -46,
+        "x": -27,
         "width": 130,
         "depth": 54
-      },
-      "building": {
-        "x": -40,
-        "width": 30,
-        "height": 51,
-        "kind": "mushroom"
       }
     },
     {
@@ -899,15 +733,9 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "width": 82,
       "color": "#e29831",
       "island": {
-        "x": -8,
+        "x": -36.5,
         "width": 155,
         "depth": 54
-      },
-      "building": {
-        "x": 92,
-        "width": 31,
-        "height": 46,
-        "kind": "observatory"
       }
     },
     {
@@ -918,15 +746,9 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "width": 74,
       "color": "#ffd43b",
       "island": {
-        "x": -8,
+        "x": -35,
         "width": 144,
         "depth": 54
-      },
-      "building": {
-        "x": 84,
-        "width": 46,
-        "height": 58,
-        "kind": "motel"
       }
     }
   ]
@@ -937,13 +759,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
   "skillLevel": 3,
   "theme": "Stay on the outer rim. The black hole pulls harder as you approach. Land for safety.",
   "gravity": 0,
-  "blackHole": {
-    "x": 640,
-    "y": 380,
-    "radius": 52,
-    "strength": 7200000,
-    "maxAcceleration": 240
-  },
+  blackHole: EVENT_HORIZON,
   "start": {
     "x": 640,
     "y": 65
@@ -951,102 +767,12 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
   "restaurant": 0,
   "fallingObstacleLimit": 0,
   "seekerCount": 0,
-  "pads": [
-    {
-      "id": 0,
-      "name": "Zeta Burger",
-      "x": 164.35,
-      "y": 310,
-      "width": 71.3,
-      "color": "#ffd43b",
-      "island": {
-        "x": -53.35,
-        "width": 133,
-        "depth": 36
-      },
-      "building": {
-        "x": -47,
-        "width": 37,
-        "height": 47,
-        "kind": "restaurant"
-      }
-    },
-    {
-      "id": 1,
-      "name": "Spore Heights",
-      "x": 1121.1,
-      "y": 420,
-      "width": 59.8,
-      "color": "#9390ff",
-      "island": {
-        "x": -38.1,
-        "width": 106,
-        "depth": 36
-      },
-      "building": {
-        "x": -32,
-        "width": 22,
-        "height": 36,
-        "kind": "mushroom"
-      }
-    },
-    {
-      "id": 3,
-      "name": "Moon Motel",
-      "x": 155.4,
-      "y": 625,
-      "width": 55.2,
-      "color": "#ffd43b",
-      "island": {
-        "x": -8.4,
-        "width": 112,
-        "depth": 36
-      },
-      "building": {
-        "x": 65.2,
-        "width": 32,
-        "height": 41,
-        "kind": "motel"
-      }
-    },
-    {
-      "id": 4,
-      "name": "Crystal Gardens",
-      "x": 888.25,
-      "y": 655,
-      "width": 57.5,
-      "color": "#9390ff",
-      "island": {
-        "x": -8.25,
-        "width": 104,
-        "depth": 36
-      },
-      "building": {
-        "x": 67.5,
-        "width": 22,
-        "height": 31,
-        "kind": "crystal"
-      }
-    },
-    {
-      "id": 5,
-      "name": "Cosmic Outpost",
-      "x": 1099.8,
-      "y": 157,
-      "width": 64.4,
-      "color": "#22e5ff",
-      "island": {
-        "x": -42.8,
-        "width": 116,
-        "depth": 36
-      },
-      "building": {
-        "x": -36,
-        "width": 26,
-        "height": 33,
-        "kind": "outpost"
-      }
-    }
+  pads: [
+    orbitalStation(0, 'Zeta Burger', '#ffd43b', 71.3, 133, 3),
+    orbitalStation(1, 'Spore Heights', '#9390ff', 59.8, 106, 0),
+    orbitalStation(3, 'Moon Motel', '#ffd43b', 55.2, 112, 2),
+    orbitalStation(4, 'Crystal Gardens', '#9390ff', 57.5, 104, 1),
+    orbitalStation(5, 'Cosmic Outpost', '#22e5ff', 64.4, 116, 4)
   ]
 }, {
   "number": 5,
@@ -1072,9 +798,8 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "width": 124,
       "color": "#ffd43b",
       "motion": {
-        "x": 18,
-        "y": 12,
-        "period": 20
+        "vx": -4,
+        "vy": -2
       },
       "island": {
         "x": -75,
@@ -1091,49 +816,35 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 1,
       "name": "Spore Heights",
-      "x": 130,
+      "x": 80,
       "y": 484,
-      "width": 110,
+      "width": 168,
       "color": "#9390ff",
       "motion": {
-        "x": 16,
-        "y": 12,
-        "period": 16
+        "vx": 6,
+        "vy": 3
       },
       "island": {
-        "x": -50,
+        "x": 0,
         "width": 168,
         "depth": 36.5
-      },
-      "building": {
-        "x": -44,
-        "width": 34,
-        "height": 57,
-        "kind": "mushroom"
       }
     },
     {
       "id": 2,
       "name": "Orbit Observatory",
-      "x": 721,
+      "x": 713,
       "y": 284,
-      "width": 116,
+      "width": 174,
       "color": "#22e5ff",
       "motion": {
-        "x": 18,
-        "y": 10,
-        "period": 22
+        "vx": -5,
+        "vy": 3
       },
       "island": {
-        "x": -8,
+        "x": 0,
         "width": 174,
         "depth": 36.5
-      },
-      "building": {
-        "x": 126,
-        "width": 34,
-        "height": 51,
-        "kind": "observatory"
       }
     },
     {
@@ -1153,6 +864,10 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
         "width": 34,
         "height": 57,
         "kind": "mushroom"
+      },
+      "motion": {
+        "vx": 4,
+        "vy": 2
       }
     }
   ],
@@ -1173,19 +888,15 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
   "restaurant": 0,
   "fallingObstacleLimit": 0,
   "seekerCount": 4,
+  terrain: TERRAIN[4],
   "pads": [
     {
       "id": 0,
       "name": "Zeta Burger",
       "x": 676,
-      "y": 635,
+      "y": 655,
       "width": 90,
       "color": "#ff8c20",
-      "island": {
-        "x": -69,
-        "width": 167,
-        "depth": 54
-      },
       "building": {
         "x": -63,
         "width": 53,
@@ -1216,14 +927,9 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "id": 2,
       "name": "Orbit Observatory",
       "x": 112,
-      "y": 596,
+      "y": 614,
       "width": 82,
       "color": "#a3ff12",
-      "island": {
-        "x": -8,
-        "width": 137,
-        "depth": 54
-      },
       "building": {
         "x": 92,
         "width": 31,
@@ -1254,14 +960,9 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "id": 4,
       "name": "Crystal Gardens",
       "x": 1082,
-      "y": 594,
+      "y": 620,
       "width": 78,
       "color": "#ff8c20",
-      "island": {
-        "x": -8,
-        "width": 124,
-        "depth": 54
-      },
       "building": {
         "x": 88,
         "width": 22,
@@ -1284,19 +985,15 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
   "restaurant": 0,
   "fallingObstacleLimit": 0,
   "seekerCount": 4,
+  terrain: TERRAIN[3],
   "pads": [
     {
       "id": 0,
       "name": "Zeta Burger",
-      "x": 232.2,
-      "y": 611,
+      "x": 232,
+      "y": 637,
       "width": 73.6,
       "color": "#ff48cf",
-      "island": {
-        "x": -69.2,
-        "width": 151,
-        "depth": 54
-      },
       "building": {
         "x": -63,
         "width": 53,
@@ -1345,15 +1042,10 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 3,
       "name": "Moon Motel",
-      "x": 1028.4,
-      "y": 598,
+      "x": 1028,
+      "y": 630,
       "width": 55.2,
       "color": "#ffab29",
-      "island": {
-        "x": -8.4,
-        "width": 126,
-        "depth": 54
-      },
       "building": {
         "x": 65.2,
         "width": 46,
@@ -1376,6 +1068,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
   "restaurant": 0,
   "fallingObstacleLimit": 4,
   "seekerCount": 0,
+  terrain: TERRAIN[2],
   "pads": [
     {
       "id": 0,
@@ -1468,6 +1161,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
   "restaurant": 0,
   "fallingObstacleLimit": 0,
   "seekerCount": 0,
+  terrain: TERRAIN[1],
   "pads": [
     {
       "id": 0,

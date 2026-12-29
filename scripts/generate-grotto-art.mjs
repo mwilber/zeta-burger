@@ -92,6 +92,7 @@ for (const pad of level.pads) {
   for (const active of [false, true]) {
     await save(`pad-${pad.id}${active ? '-active' : ''}`, landingPad(pad, active, level.number));
   }
+  if (!pad.building) continue;
   const b = pad.building, h = b.height + 10, bw = b.width;
   const sign = { restaurant: 'ZETA', lodge: 'LODGE', echo: 'ECHO', gas: 'FUEL', lab: 'LAB', refuge: 'REST', outpost: 'POST' }[b.kind];
   await save(b.kind, svg(`0 0 ${bw} ${h}`, `${name} mountain station`, `

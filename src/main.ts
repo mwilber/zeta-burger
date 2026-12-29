@@ -267,8 +267,8 @@ function updateHud() {
   text(get('world-name'), game.level.name.toUpperCase());
   const cavern = game.level.structures.some(structure => structure.outline);
   text(get('help-dwell'), String(game.serviceDelay));
-  text(get('help-restaurant'), `pad ${game.level.restaurant}`);
-  text(get('help-gas'), `Land at the restaurant on pad ${game.level.restaurant} and hold F, or hold the FUEL button on the right on mobile. Fuel fills at ${pump.refillRate}% per second and costs ${money(pump.pricePerUnit * 10)} per 10% of the tank, deducted as you pump. Release to stop; pumping also stops when the tank is full or your bank runs out.`);
+  text(get('help-restaurant'), 'the restaurant marked with a burger');
+  text(get('help-gas'), `Land at the restaurant and hold F, or hold the FUEL button on the right on mobile. Fuel fills at ${pump.refillRate}% per second and costs ${money(pump.pricePerUnit * 10)} per 10% of the tank, deducted as you pump. Release to stop; pumping also stops when the tank is full or your bank runs out.`);
   get('falling-obstacle-help').hidden = game.level.fallingObstacleLimit === 0;
   get('seeker-help').hidden = game.level.seekerCount === 0 || !!game.level.current;
   get('city-help').hidden = game.level.structures.length === 0 || !!game.level.boulders || cavern;
@@ -280,7 +280,7 @@ function updateHud() {
   get('black-hole-help').hidden = !game.level.blackHole;
   get('star-help').hidden = !game.level.star;
   fuelMeter.value = game.fuel;
-  const fuelDescription = `${Math.floor(game.fuel)}% · Hold F at restaurant pad ${game.level.restaurant} · ${money(pump.pricePerUnit * 10)} / 10%`;
+  const fuelDescription = `${Math.floor(game.fuel)}% · Hold F at the restaurant · ${money(pump.pricePerUnit * 10)} / 10%`;
   fuelMeter.setAttribute('aria-valuetext', fuelDescription); fuelMeter.title = fuelDescription;
   fuelMeter.closest('.fuel-readout')!.classList.toggle('low-fuel', game.fuel <= FUEL.low);
   text(hud.bank, money(game.bank)); text(hud.tip, game.order ? money(game.tip) : '—');
@@ -307,7 +307,7 @@ function updateHud() {
     }
     if (game.phase === 'playing' && previousPhase === 'countdown') {
       playLevelJingle();
-      toast(`${game.totalOrders} ${game.totalOrders === 1 ? 'order' : 'orders'} this shift. The first arrives at pad ${game.level.restaurant} in 5 seconds.`);
+      toast(`${game.totalOrders} ${game.totalOrders === 1 ? 'order' : 'orders'} this shift. The first arrives at the restaurant in 5 seconds.`);
     }
     previousPhase = game.phase;
     overlay.hidden = game.phase !== 'paused';

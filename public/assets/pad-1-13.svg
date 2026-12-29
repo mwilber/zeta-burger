@@ -7,9 +7,8 @@
   <g fill="#ffdb78" stroke="#100c32" stroke-width="1.5">
     <path transform="translate(0 -7)" d="M-3 4V-5L5-2L-3 1Z"/><path transform="translate(62.1 -7)" d="M-3 4V-5L5-2L-3 1Z"/>
   </g>
-  <g transform="translate(31.05 0)" font-family="monospace" font-weight="bold" text-anchor="middle">
+  <g data-plate="" transform="translate(31.05 0)" font-family="monospace" font-weight="bold" text-anchor="middle">
     <path d="M-18 12H18V39L0 35L-18 39Z" fill="#100c32" stroke="#ffdb78" stroke-width="2"/>
     <text y="33" font-size="22" fill="#ffdb78">1</text>
-    <text y="52" font-size="10" fill="#fffaff" paint-order="stroke" stroke="#100c32" stroke-width="3" stroke-linejoin="round">WEST RIDGE LODGE</text>
   </g>
 </svg>

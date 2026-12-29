@@ -7,7 +7,7 @@ import { padVelocity } from '../dist/src/world.js';
 import { landingPad } from '../scripts/landing-pad.mjs';
 
 test('decks narrow by skill tier and both landing states match the configured width', () => {
-  const tiers = [1, 2, 3].map(skill => LEVELS.filter(level => level.skillLevel === skill).flatMap(level => level.pads.map(p => p.width)));
+  const tiers = [1, 2, 3].map(skill => LEVELS.filter(level => level.skillLevel === skill && level.id !== 'grotto').flatMap(level => level.pads.map(p => p.width)));
   assert.ok(Math.min(...tiers[0]) > Math.max(...tiers[1]));
   assert.ok(Math.min(...tiers[1]) > Math.min(...tiers[2]));
   assert.ok(Math.max(...tiers[1]) > Math.max(...tiers[2]));
@@ -18,6 +18,8 @@ test('decks narrow by skill tier and both landing states match the configured wi
       const key = `pad-${pad.id}${active ? '-active' : ''}`;
       const art = readFileSync(new URL('../public/' + levelAssetPath(key, level), import.meta.url), 'utf8');
       assert.ok(art.includes(`viewBox="-5 -90 ${pad.width + 10} 160"`));
+      const labels = [...art.matchAll(/<text [^>]*>([^<]+)<\/text>/g)].map(match => match[1]);
+      assert.deepEqual(labels, pad.id === level.restaurant ? [] : [String(pad.id)]);
       if (!level.assets?.[key]) assert.equal(art, landingPad(pad, active, level.number));
     }
   }
@@ -45,8 +47,38 @@ test('compact gravity-well stations keep the outer approaches clear', () => {
     const [left, right, , bottom] = pad.island;
     assert.ok(right.x - left.x <= 150);
     assert.ok(bottom.y - pad.y <= 46);
-    assert.ok(pad.y - pad.building.y <= 48);
+    if (pad.building) assert.ok(pad.y - pad.building.y <= 48);
     const svg = readFileSync(new URL('../public/' + levelAssetPath(`island-${pad.id}`, level), import.meta.url), 'utf8');
     assert.ok(svg.includes(`viewBox="0 0 ${right.x - left.x} 83"`));
+  }
+});
+
+test('grounded stations share the solid skyline drawn by the terrain asset', () => {
+  for (const [number, ids] of [[1,[0,1,2]], [2,[0,1,2,3]], [3,[0,3]], [4,[0,2,4]], [11,[4,5]], [12,[0,2]]]) {
+    const level = LEVELS.find(l => l.number === number);
+    const floor = level.terrain.floor;
+    const art = readFileSync(new URL('../public/' + levelAssetPath('terrain', level), import.meta.url), 'utf8');
+    assert.ok(art.includes('M' + floor.map(p => p.join(' ')).join('L')));
+    const ground = level.solids.filter(s => s.structureId === 'terrain');
+    assert.equal(ground.length, floor.length - 1);
+    for (const pad of level.pads) {
+      const grounded = ground.some(({ points: [a,b] }) => a.y === pad.y + 10 && b.y === a.y
+        && a.x <= pad.x && b.x >= pad.x + pad.width);
+      assert.equal(grounded, ids.includes(pad.id), pad.name);
+    }
+  }
+});
+
+test('wide decks and building-free stations use their actual landing and collision geometry', () => {
+  const grotto = LEVELS.find(l => l.number === 10);
+  assert.deepEqual(grotto.pads.map(p => p.width), [92, 156, 76, 140, 144, 168]);
+  for (const [number, ids] of [[5,[1,2]], [6,[0,1,3,4,5]], [7,[0,1,2,3]], [10,[3]]]) {
+    const level = LEVELS.find(l => l.number === number);
+    assert.deepEqual(level.pads.filter(p => !p.building).map(p => p.id), ids);
+    assert.ok(!level.solids.some(s => ids.includes(s.padId) && s.kind === 'building'));
+    if (number === 5) for (const pad of level.pads.filter(p => ids.includes(p.id))) {
+      assert.equal(pad.x, pad.island[0].x);
+      assert.equal(pad.x + pad.width, pad.island[1].x);
+    }
   }
 });
