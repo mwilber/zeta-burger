@@ -219,7 +219,9 @@ test('a complete Zero G restaurant–delivery–restaurant flight works without 
   navigate(approach(target, 80)); navigate(approach(target, PHYSICS.footY), target);
   assert.equal(game.delivered, 1); assert.ok(game.bank > 0);
   fly(game, .25, { ...idle, up: true });
-  const returnX = game.ship.x; navigate(() => ({ x: returnX, y: 125 }));
+  // Clear the approaching upper station before climbing back to the flight lane.
+  navigate(() => ({ x: 715, y: 365 }));
+  navigate(() => ({ x: 715, y: 125 }));
   navigate(() => ({ x: 1040, y: 125 }));
   navigate(approach(0, 80)); navigate(approach(0, PHYSICS.footY), 0);
   assert.equal(game.lives, 3); assert.ok(game.order); assert.ok(game.fuel > 0);

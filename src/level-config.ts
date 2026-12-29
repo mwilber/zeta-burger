@@ -90,13 +90,13 @@ export interface LevelConfig {
 const EVENT_HORIZON = { x: 640, y: 380, radius: 52, strength: 7200000, maxAcceleration: 240 };
 
 // Space the five deck centers around one ellipse, with the hull centered below.
-function orbitalStation(id: number, name: string, color: string, width: number, hull: number, slot: number): PadConfig {
+function orbitalStation(id: number, name: string, color: string, width: number, slot: number): PadConfig {
   const motion = { x: 508, y: 278, period: 120, phase: slot * Math.PI * 2 / 5 };
   return {
     id, name, color, width, motion,
     x: EVENT_HORIZON.x + motion.x * Math.sin(motion.phase) - width / 2,
     y: EVENT_HORIZON.y + motion.y * Math.cos(motion.phase),
-    island: { x: (width - hull) / 2, width: hull, depth: 36 }
+    island: { x: 0, width, depth: 36 }
   };
 }
 
@@ -318,8 +318,8 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 1,
       "name": "Pinecrest Chalet",
-      "x": 267,
-      "y": 240,
+      "x": 397.8,
+      "y": 323,
       "width": 64.4,
       "color": "#22e5ff",
       "island": {
@@ -351,8 +351,8 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 4,
       "name": "Glacier Refuge",
-      "x": 858,
-      "y": 248,
+      "x": 1039.1,
+      "y": 361,
       "width": 59.8,
       "color": "#22e5ff",
       "island": {
@@ -371,14 +371,9 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "id": 5,
       "name": "North Ridge Hut",
       "x": 260,
-      "y": 447,
+      "y": 600,
       "width": 66.7,
       "color": "#ffd43b",
-      "island": {
-        "x": -56.65,
-        "width": 132,
-        "depth": 60
-      },
       "building": {
         "x": -50,
         "width": 40,
@@ -413,7 +408,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "id": 0,
       "name": "Zeta Burger",
       "x": 344,
-      "y": 228,
+      "y": 294,
       "width": 92,
       "color": "#ffd43b",
       "island": {
@@ -432,14 +427,9 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "id": 1,
       "name": "Rainwatch",
       "x": 288,
-      "y": 452,
+      "y": 652,
       "width": 80,
       "color": "#ffb53f",
-      "island": {
-        "x": -46,
-        "width": 134,
-        "depth": 54
-      },
       "building": {
         "x": -40,
         "width": 30,
@@ -451,7 +441,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "id": 2,
       "name": "Weather Observatory",
       "x": 910,
-      "y": 210,
+      "y": 265,
       "width": 84,
       "color": "#ffb53f",
       "island": {
@@ -470,14 +460,9 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "id": 3,
       "name": "Thunderhead Lodge",
       "x": 866,
-      "y": 432,
+      "y": 652,
       "width": 74,
       "color": "#ffd43b",
-      "island": {
-        "x": -8,
-        "width": 144,
-        "depth": 54
-      },
       "building": {
         "x": 84,
         "width": 46,
@@ -560,7 +545,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 0,
       "name": "Zeta Burger",
-      "x": 191,
+      "x": 94,
       "y": 196,
       "width": 84,
       "color": "#ffd43b",
@@ -579,7 +564,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 1,
       "name": "Sunward Habitat",
-      "x": 1059,
+      "x": 1164,
       "y": 380,
       "width": 72,
       "color": "#ffab29",
@@ -598,7 +583,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 2,
       "name": "Dyson Observatory",
-      "x": 1012,
+      "x": 1117,
       "y": 167,
       "width": 76,
       "color": "#ff863b",
@@ -617,7 +602,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 3,
       "name": "Daybreak Lodge",
-      "x": 189,
+      "x": 92,
       "y": 516,
       "width": 70,
       "color": "#ffd43b",
@@ -636,7 +621,7 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 4,
       "name": "Solar Gardens",
-      "x": 990,
+      "x": 1095,
       "y": 593,
       "width": 74,
       "color": "#ffab29",
@@ -702,12 +687,12 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 0,
       "name": "Zeta Burger",
-      "x": 163,
+      "x": 124.5,
       "y": 560,
-      "width": 88,
+      "width": 165,
       "color": "#ffd43b",
       "island": {
-        "x": -38.5,
+        "x": 0,
         "width": 165,
         "depth": 54
       }
@@ -715,12 +700,12 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 1,
       "name": "Coral Cove",
-      "x": 118,
+      "x": 91,
       "y": 196,
-      "width": 76,
+      "width": 130,
       "color": "#ff6475",
       "island": {
-        "x": -27,
+        "x": 0,
         "width": 130,
         "depth": 54
       }
@@ -728,12 +713,12 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 2,
       "name": "Bathysphere Lab",
-      "x": 676,
+      "x": 639.5,
       "y": 317,
-      "width": 82,
+      "width": 155,
       "color": "#e29831",
       "island": {
-        "x": -36.5,
+        "x": 0,
         "width": 155,
         "depth": 54
       }
@@ -741,12 +726,12 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 3,
       "name": "Nautilus Lodge",
-      "x": 1004,
+      "x": 969,
       "y": 613,
-      "width": 74,
+      "width": 144,
       "color": "#ffd43b",
       "island": {
-        "x": -35,
+        "x": 0,
         "width": 144,
         "depth": 54
       }
@@ -768,11 +753,11 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
   "fallingObstacleLimit": 0,
   "seekerCount": 0,
   pads: [
-    orbitalStation(0, 'Zeta Burger', '#ffd43b', 71.3, 133, 3),
-    orbitalStation(1, 'Spore Heights', '#9390ff', 59.8, 106, 0),
-    orbitalStation(3, 'Moon Motel', '#ffd43b', 55.2, 112, 2),
-    orbitalStation(4, 'Crystal Gardens', '#9390ff', 57.5, 104, 1),
-    orbitalStation(5, 'Cosmic Outpost', '#22e5ff', 64.4, 116, 4)
+    orbitalStation(0, 'Zeta Burger', '#ffd43b', 133, 3),
+    orbitalStation(1, 'Spore Heights', '#9390ff', 106, 0),
+    orbitalStation(3, 'Moon Motel', '#ffd43b', 112, 2),
+    orbitalStation(4, 'Crystal Gardens', '#9390ff', 104, 1),
+    orbitalStation(5, 'Cosmic Outpost', '#22e5ff', 116, 4)
   ]
 }, {
   "number": 5,
@@ -798,8 +783,8 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "width": 124,
       "color": "#ffd43b",
       "motion": {
-        "vx": -4,
-        "vy": -2
+        "vx": -4.8,
+        "vy": -2.4
       },
       "island": {
         "x": -75,
@@ -821,8 +806,8 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "width": 168,
       "color": "#9390ff",
       "motion": {
-        "vx": 6,
-        "vy": 3
+        "vx": 7.2,
+        "vy": 3.6
       },
       "island": {
         "x": 0,
@@ -838,8 +823,8 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "width": 174,
       "color": "#22e5ff",
       "motion": {
-        "vx": -5,
-        "vy": 3
+        "vx": -6,
+        "vy": 3.6
       },
       "island": {
         "x": 0,
@@ -866,8 +851,8 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
         "kind": "mushroom"
       },
       "motion": {
-        "vx": 4,
-        "vy": 2
+        "vx": 4.8,
+        "vy": 2.4
       }
     }
   ],
@@ -990,9 +975,9 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 0,
       "name": "Zeta Burger",
-      "x": 232,
+      "x": 220.96,
       "y": 637,
-      "width": 73.6,
+      "width": 95.68,
       "color": "#ff48cf",
       "building": {
         "x": -63,
@@ -1004,13 +989,13 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 1,
       "name": "Spore Heights",
-      "x": 563.1,
+      "x": 554.13,
       "y": 323,
-      "width": 59.8,
+      "width": 77.74,
       "color": "#ff48cf",
       "island": {
         "x": -46.1,
-        "width": 114,
+        "width": 131.94,
         "depth": 54
       },
       "building": {
@@ -1023,17 +1008,17 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 2,
       "name": "Orbit Observatory",
-      "x": 993.8,
+      "x": 984.14,
       "y": 225,
-      "width": 64.4,
+      "width": 83.72,
       "color": "#22e5ff",
       "island": {
         "x": -8.8,
-        "width": 121,
+        "width": 140.32,
         "depth": 54
       },
       "building": {
-        "x": 74.4,
+        "x": 93.72,
         "width": 31,
         "height": 46,
         "kind": "observatory"
@@ -1042,12 +1027,12 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 3,
       "name": "Moon Motel",
-      "x": 1028,
+      "x": 1019.72,
       "y": 630,
-      "width": 55.2,
+      "width": 71.76,
       "color": "#ffab29",
       "building": {
-        "x": 65.2,
+        "x": 81.76,
         "width": 46,
         "height": 58,
         "kind": "motel"

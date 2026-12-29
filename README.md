@@ -210,7 +210,7 @@ Skill 1 contains Megalopolis, Zero G, and Luna. Skill 2 contains Srormfront, Gro
 
 Edit `src/level-config.ts` to customize levels. Each level has a unique `number` and `id`, a display `name`, a `skillLevel` of 1, 2, or 3, a `theme` tagline, a nonnegative `gravity` acceleration (world units/second²), a ship `start` position, a numeric `fallingObstacleLimit`, a numeric `seekerCount`, a restaurant pad ID, and a `pads` list. New editor drafts default to skill 2; adjust `skillLevel` in the exported configuration as needed. The list length is the total number of pads: add or remove entries to change it. Pad IDs may be nonconsecutive. All pads except the restaurant become delivery destinations automatically; each level requires at least one delivery destination.
 
-Deck widths are tuned per station in `src/level-config.ts`. Most skill 1 decks span 102–124 units and skill 2 decks span 70–92. Zero G has two full-width decks and Grotto has four widened ledges. Skill 3 decks span 55.2–75.9 units. Both feet span 38 units and the hull spans 48. The optional `island.depth` measures from the underside of the deck to the lowest collision vertex and defaults to 73. The renderer and editor scale the 83-unit artboard with it.
+Deck widths are tuned per station in `src/level-config.ts`. Most skill 1 decks span 102–124 units and skill 2 decks span 70–92. Grotto has four widened ledges. Two Zero G decks and all Abyss and Event Horizon decks span their full foundations. Obsession uses 71.76–95.68 units. Both feet span 38 units and the hull spans 48. The optional `island.depth` measures from the underside of the deck to the lowest collision vertex and defaults to 73. The renderer and editor scale the 83-unit artboard with it.
 
 After `npm run build`, run `node scripts/generate-pads.mjs` for both deck states and `node scripts/generate-stations.mjs` for the themed foundations and buildings on levels 2–7, 9 and 11. The latter preserves the Halloween buildings. Run `node scripts/generate-terrain.mjs` to rebuild the mountain ranges, countryside and Dyson sphere walls from the collision profiles in `src/terrain.ts`. Grotto, Blizzard and Avalanche have dedicated art generators.
 
@@ -314,7 +314,7 @@ Six reusable boulder shapes form overlapping solid walls and the large central m
 
 ### Srormfront
 
-**Srormfront (level 11)** follows Blizzard in the development play order, then advances to Grotto. Four stations float above two pads on the plains. Gravity is **100**, thrusters retain full power, and there are no seekers or falling obstacles.
+**Srormfront (level 11)** follows Blizzard in the development play order, then advances to Grotto. Two stations float above four pads on the plains. Gravity is **100**, thrusters retain full power, and there are no seekers or falling obstacles.
 
 Wind uses the ocean current’s drag model, but gusts reach **63.75 world units/second** and abruptly change strength or direction every **1.4 seconds**. Wind carries an airborne saucer with either gear setting, even with empty fuel. Use sideways thrust to brake before lowering gear. Docking stops wind drift without burning fuel; pickup, delivery, and refueling use normal timing.
 
@@ -324,7 +324,7 @@ Lightning always strikes the center of a randomly chosen **landing pad**. Bright
 
 ### Blizzard
 
-**Blizzard (level 12)** follows Avalanche and advances to Srormfront. Snowy granite ledges and warm-lit alpine chalets sit against distant glacier peaks and pine forests. Two pads sit on snowy hills and three float above them. Gravity **100**, full thrust, and abrupt wind gusts are shared with Srormfront. Docking stops wind drift and uses normal service/refueling timing. There are no seekers or lightning.
+**Blizzard (level 12)** follows Avalanche and advances to Srormfront. Snowy granite ledges and warm-lit alpine chalets sit against distant glacier peaks and pine forests. Three pads sit on snowy hills and two align with the nearer peaks. Gravity **100**, full thrust, and abrupt wind gusts are shared with Srormfront. Docking stops wind drift and uses normal service/refueling timing. There are no seekers or lightning.
 
 **560 white sleet streaks** sweep across the foreground without causing damage. Up to **six large, six-branched snowflakes** fall on straight meteor-style trajectories, at **45–70 world units/second** instead of the meteors’ 140–220. Each flake has a radius of **24**, roughly the saucer’s width across. They use the existing falling-obstacle collisions: hull and extended gear hits cost a life, even while docked; scenery, world edges, and other flakes break them without damaging terrain. Snowfall freezes during countdown, pause, the final explosion, and game over, and resets on restart.
 

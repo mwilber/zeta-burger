@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -90 86 160" overflow="visible">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -90 140 160" overflow="visible">
   <title>Coral Cove landing pad — active</title>
   <defs>
     <linearGradient id="approach" x2="0" y2="1">
@@ -6,20 +6,20 @@
       <stop offset="1" stop-color="#ffeb54" stop-opacity=".21"/>
     </linearGradient>
   </defs>
-  <path d="M0 0V-70H76V0Z" fill="url(#approach)"/>
-  <path d="M2 -14V-57M74 -14V-57" stroke="#ffeb54" stroke-width="2" stroke-dasharray="6 6"/>
-  <g data-beacon="" transform="translate(38 -74)" stroke="#100c32" stroke-width="2" stroke-linejoin="round">
+  <path d="M0 0V-70H130V0Z" fill="url(#approach)"/>
+  <path d="M2 -14V-57M128 -14V-57" stroke="#ffeb54" stroke-width="2" stroke-dasharray="6 6"/>
+  <g data-beacon="" transform="translate(65 -74)" stroke="#100c32" stroke-width="2" stroke-linejoin="round">
     <path d="M-13 -8L0 -2 13 -8V-1L0 6 -13 -1Z" fill="#ff8043"/>
     <path d="M-13 1L0 7 13 1V8L0 16 -13 8Z" fill="#ffeb54"/>
   </g>
-  <rect width="76" height="10" rx="2" fill="#100c32"/>
-  <path d="M0 1.5H76" stroke="#ffeb54" stroke-width="3"/>
-  <path d="M5 6.5H71" stroke="#ff9942" stroke-width="3" stroke-dasharray="4 4"/>
-  <path d="M0 6V-7M76 6V-7" stroke="#100c32" stroke-width="5"/>
+  <rect width="130" height="10" rx="2" fill="#100c32"/>
+  <path d="M0 1.5H130" stroke="#ffeb54" stroke-width="3"/>
+  <path d="M5 6.5H125" stroke="#ff9942" stroke-width="3" stroke-dasharray="4 4"/>
+  <path d="M0 6V-7M130 6V-7" stroke="#100c32" stroke-width="5"/>
   <g fill="#ffeb54" stroke="#100c32" stroke-width="1.5">
-    <circle cy="-7" r="3.5"/><circle cx="76" cy="-7" r="3.5"/>
+    <circle cy="-7" r="3.5"/><circle cx="130" cy="-7" r="3.5"/>
   </g>
-  <g data-plate="" transform="translate(38 0)" font-family="monospace" font-weight="bold" text-anchor="middle">
+  <g data-plate="" transform="translate(65 0)" font-family="monospace" font-weight="bold" text-anchor="middle">
     <path d="M-19 12Q0 8 19 12Q19 36 0 41Q-19 36-19 12Z" fill="#ffeb54" stroke="#100c32" stroke-width="2"/>
     <text y="33" font-size="22" fill="#100c32">1</text>
   </g>

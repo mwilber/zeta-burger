@@ -6,12 +6,7 @@ import { LEVELS, levelAssetPath } from '../dist/src/levels.js';
 import { padVelocity } from '../dist/src/world.js';
 import { landingPad } from '../scripts/landing-pad.mjs';
 
-test('decks narrow by skill tier and both landing states match the configured width', () => {
-  const tiers = [1, 2, 3].map(skill => LEVELS.filter(level => level.skillLevel === skill && level.id !== 'grotto').flatMap(level => level.pads.map(p => p.width)));
-  assert.ok(Math.min(...tiers[0]) > Math.max(...tiers[1]));
-  assert.ok(Math.min(...tiers[1]) > Math.min(...tiers[2]));
-  assert.ok(Math.max(...tiers[1]) > Math.max(...tiers[2]));
-  assert.deepEqual([Math.min(...tiers[2]), Math.max(...tiers[2])], [55.2, 75.9]);
+test('both landing states match the configured width and show only delivery numbers', () => {
   for (const level of LEVELS) for (const pad of level.pads) {
     assert.ok(pad.width >= 48);
     for (const active of [false, true]) {
@@ -54,7 +49,7 @@ test('compact gravity-well stations keep the outer approaches clear', () => {
 });
 
 test('grounded stations share the solid skyline drawn by the terrain asset', () => {
-  for (const [number, ids] of [[1,[0,1,2]], [2,[0,1,2,3]], [3,[0,3]], [4,[0,2,4]], [11,[4,5]], [12,[0,2]]]) {
+  for (const [number, ids] of [[1,[0,1,2]], [2,[0,1,2,3]], [3,[0,3]], [4,[0,2,4]], [11,[1,3,4,5]], [12,[0,2,5]]]) {
     const level = LEVELS.find(l => l.number === number);
     const floor = level.terrain.floor;
     const art = readFileSync(new URL('../public/' + levelAssetPath('terrain', level), import.meta.url), 'utf8');
@@ -76,9 +71,20 @@ test('wide decks and building-free stations use their actual landing and collisi
     const level = LEVELS.find(l => l.number === number);
     assert.deepEqual(level.pads.filter(p => !p.building).map(p => p.id), ids);
     assert.ok(!level.solids.some(s => ids.includes(s.padId) && s.kind === 'building'));
-    if (number === 5) for (const pad of level.pads.filter(p => ids.includes(p.id))) {
+    if (number !== 10) for (const pad of level.pads.filter(p => ids.includes(p.id))) {
       assert.equal(pad.x, pad.island[0].x);
       assert.equal(pad.x + pad.width, pad.island[1].x);
     }
   }
+});
+
+test('Blizzard sky decks align with the near peaks and Obsession retains its wider decks', () => {
+  const blizzard = LEVELS.find(level => level.number === 12);
+  for (const [id, x, y] of [[1, 430, 323], [4, 1069, 361]]) {
+    const pad = blizzard.pads.find(p => p.id === id);
+    assert.equal(pad.x + pad.width / 2, x);
+    assert.equal(pad.y, y);
+  }
+  const obsession = LEVELS.find(level => level.number === 3);
+  assert.deepEqual(obsession.pads.map(p => p.width), [95.68, 77.74, 83.72, 71.76]);
 });

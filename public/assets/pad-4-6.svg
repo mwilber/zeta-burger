@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -90 67.5 160" overflow="visible">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -90 114 160" overflow="visible">
   <title>Crystal Gardens landing pad</title>
-  <rect width="57.5" height="10" rx="2" fill="#100c32"/>
-  <path d="M0 1.5H57.5" stroke="#ff91ef" stroke-width="3"/>
-  <path d="M5 6.5H52.5" stroke="#ad56ff" stroke-width="3" stroke-dasharray="1 3"/>
-  <path d="M0 6V-7M57.5 6V-7" stroke="#100c32" stroke-width="5"/>
+  <rect width="104" height="10" rx="2" fill="#100c32"/>
+  <path d="M0 1.5H104" stroke="#ff91ef" stroke-width="3"/>
+  <path d="M5 6.5H99" stroke="#ad56ff" stroke-width="3" stroke-dasharray="1 3"/>
+  <path d="M0 6V-7M104 6V-7" stroke="#100c32" stroke-width="5"/>
   <g fill="#ff91ef" stroke="#100c32" stroke-width="1.5">
-    <path transform="translate(0 -7)" d="M0-5L4 0L0 5L-4 0Z"/><path transform="translate(57.5 -7)" d="M0-5L4 0L0 5L-4 0Z"/>
+    <path transform="translate(0 -7)" d="M0-5L4 0L0 5L-4 0Z"/><path transform="translate(104 -7)" d="M0-5L4 0L0 5L-4 0Z"/>
   </g>
-  <g data-plate="" transform="translate(28.75 0)" font-family="monospace" font-weight="bold" text-anchor="middle">
+  <g data-plate="" transform="translate(52 0)" font-family="monospace" font-weight="bold" text-anchor="middle">
     <path d="M0 10A15 15 0 1 0 0 40A15 15 0 1 0 0 10Z" fill="#100c32" stroke="#ff91ef" stroke-width="2"/>
     <text y="33" font-size="22" fill="#ff91ef">4</text>
   </g>

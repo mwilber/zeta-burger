@@ -220,10 +220,10 @@ test('a continuous restaurant–delivery–restaurant flight remains navigable t
     }
     assert.fail(`Navigation timeout: ${JSON.stringify(game.ship)}`);
   }
-  seek(640, 110); seek(390, 110); seek(390, 206, 0); fly(game, 1);
+  seek(640, 110); seek(390, 110); seek(390, 272, 0); fly(game, 1);
   assert.equal(game.order.target, 1);
-  seek(390, 110); seek(515, 110); seek(515, 360); seek(328, 360); seek(328, 430, 1); fly(game, 1);
+  seek(390, 110); seek(515, 110); seek(515, 450); seek(328, 450); seek(328, 630, 1); fly(game, 1);
   assert.equal(game.delivered, 1);
-  seek(328, 360); seek(515, 360); seek(515, 110); seek(390, 110); seek(390, 206, 0);
+  seek(328, 450); seek(515, 450); seek(515, 110); seek(390, 110); seek(390, 272, 0);
   assert.equal(game.lives, 3); assert.ok(game.fuel > 0);
 });
