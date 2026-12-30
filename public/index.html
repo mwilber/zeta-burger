@@ -19,7 +19,7 @@
       </div>
     </header>
     <main>
-      <p class="joystick-status" id="joystick-status" role="status">USB joystick: connect, then press a button to enable.</p>
+      <div class="splash-viewport" id="splash-viewport">
       <section class="start-screen" id="start-screen" aria-labelledby="start-title">
         <div class="start-copy">
           <p class="eyebrow">NOW HIRING · SECTOR 07</p>
@@ -41,9 +41,12 @@
           <p class="start-record" id="start-best">BEST SHIFT $0.00</p>
         </div>
         <div class="start-art" aria-hidden="true">
-          <div class="start-orbit start-orbit-outer"></div><div class="start-orbit start-orbit-inner"></div>
-          <div class="start-planet"></div>
-          <img class="start-saucer" src="./assets/saucer.svg" alt="">
+          <div class="start-characters">
+            <img class="start-cook" src="./assets/zeta-cook.png" alt="" width="4267" height="4267">
+            <div class="start-delivery">
+              <img src="./assets/zeta-delivery_r2.png" alt="" width="4267" height="4267" fetchpriority="high">
+            </div>
+          </div>
           <span class="start-art-label">SPECIAL DELIVERY. EXTRA TERRESTRIAL.</span>
         </div>
         <div class="start-instructions" aria-label="Your mission">
@@ -52,6 +55,7 @@
           <p><span>03 / CASH IN</span>Fly fast. Land gently. Keep the tip.</p>
         </div>
       </section>
+      </div>
       <section class="result-screen" id="result-screen" aria-labelledby="result-title" hidden>
         <div class="result-art" aria-hidden="true">
           <div class="result-halo"></div>
@@ -135,11 +139,24 @@
           <div class="overlay" id="overlay" hidden></div>
         </div>
       </section>
-      <p class="touch-guide">Touch and swipe on the left to thrust. Hold the FUEL button at the restaurant to buy fuel. Tap elsewhere on the right to toggle gear. Diagonals share thrust equally. Page controls lock during flight.</p>
-      <footer class="flight-manual"><div class="control-guide"><span class="footer-label">FLIGHT MANUAL</span><span><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> <b>Thrust</b></span><span><kbd>G</kbd> / <kbd>SPACE</kbd> <b>Landing gear</b></span><span><kbd>F</kbd> <b>Hold to fuel at restaurant</b></span><span><kbd>P</kbd> <b>Pause</b></span><span><b>USB joystick:</b> stick to thrust · 1 gear · hold 2 fuel · 3 pause/start (gamepad: A / B / Start)</span></div><span class="footer-note">Easy on the landing. The fries are fragile.</span></footer>
-      <div class="bottom-line"><span>HANDCRAFTED FOR THE COSMOS <span>✦</span></span><span id="best">BEST SHIFT $0.00</span></div>
       </div>
     </main>
+    <div class="cabinet-deck">
+      <div class="cabinet-deck-badge" aria-hidden="true"><img src="./assets/icon.svg" alt=""></div>
+      <footer class="flight-manual" aria-label="Flight controls">
+        <div class="deck-manual-heading"><span>FLIGHT MANUAL <span>· HOT BURGERS. COLD SPACE.</span></span><span id="best">BEST SHIFT $0.00</span></div>
+        <div class="control-guide">
+          <span><kbd>↑ ↓ ← →</kbd><b>or WASD · Thrust</b></span>
+          <span><kbd>G / SPACE</kbd><b>Landing gear</b></span>
+          <span><kbd>F</kbd><b>Hold to fuel at restaurant</b></span>
+          <span><kbd>P / ESC</kbd><b>Pause</b></span>
+        </div>
+        <p class="deck-controller-guide">Joystick: stick thrust · 1 gear · hold 2 fuel · 3 pause/start. Gamepad: stick / A / B / Start.</p>
+        <p class="touch-guide">Swipe left side to thrust · Tap right side for gear · Hold FUEL at restaurant.</p>
+        <p class="joystick-status" id="joystick-status" role="status">USB joystick: connect, then press a button to enable.</p>
+      </footer>
+      <div class="cabinet-deck-flight" aria-hidden="true"><img src="./assets/saucer.svg" alt=""></div>
+    </div>
   </div>
   <div id="touch-controls" class="touch-controls" aria-label="Touch flight controls" hidden>
     <button id="touch-fuel" class="touch-fuel" type="button" aria-label="Hold to buy fuel at the restaurant" aria-pressed="false" hidden>HOLD TO FUEL</button>
