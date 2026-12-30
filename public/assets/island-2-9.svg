@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 122 83">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 83">
   <title>Dyson Observatory foundation</title>
-  <path d="M0 0H122L104 33 75.64 73 36.6 54 15 29Z" fill="#391e35" stroke="#ffac38"/>
-  <path d="M0 0H122L104 33L75.64 73L67.1 27L36.6 54L15 29Z" fill="#9c4d29"/>
-  <g fill="none" stroke="#ffac38" stroke-linejoin="round"><path d="M12 5L36.6 50L57.34 6L75.64 68L97.6 6L102 32M8 15H112M22 32H102" stroke-width="3"/>
-      <path d="M36.6 48L75.64 66L99 30" stroke="#fff49a" stroke-width="4"/></g>
-  <path d="M2 2H120" stroke="#ffac38" stroke-width="4"/>
+  <path d="M0 0H130L112 33 80.6 73 39 54 15 29Z" fill="#391e35" stroke="#ffac38"/>
+  <path d="M0 0H130L112 33L80.6 73L71.5 27L39 54L15 29Z" fill="#9c4d29"/>
+  <g fill="none" stroke="#ffac38" stroke-linejoin="round"><path d="M12 5L39 50L61.1 6L80.6 68L104 6L110 32M8 15H120M22 32H110" stroke-width="3"/>
+      <path d="M39 48L80.6 66L107 30" stroke="#fff49a" stroke-width="4"/></g>
+  <path d="M2 2H128" stroke="#ffac38" stroke-width="4"/>
 </svg>

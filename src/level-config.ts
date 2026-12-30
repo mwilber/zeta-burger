@@ -304,9 +304,9 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 0,
       "name": "Zeta Burger",
-      "x": 506,
+      "x": 494.615,
       "y": 602,
-      "width": 75.9,
+      "width": 98.67,
       "color": "#ffd43b",
       "building": {
         "x": -68,
@@ -318,13 +318,13 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 1,
       "name": "Pinecrest Chalet",
-      "x": 397.8,
+      "x": 388.14,
       "y": 323,
-      "width": 64.4,
+      "width": 83.72,
       "color": "#22e5ff",
       "island": {
         "x": -49.8,
-        "width": 123,
+        "width": 142.32,
         "depth": 60
       },
       "building": {
@@ -337,12 +337,12 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 2,
       "name": "Summit Observatory",
-      "x": 1072,
+      "x": 1061.65,
       "y": 636,
-      "width": 69,
+      "width": 89.7,
       "color": "#22e5ff",
       "building": {
-        "x": 79,
+        "x": 99.7,
         "width": 33,
         "height": 49,
         "kind": "observatory"
@@ -351,17 +351,17 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 4,
       "name": "Glacier Refuge",
-      "x": 1039.1,
+      "x": 1030.13,
       "y": 361,
-      "width": 59.8,
+      "width": 77.74,
       "color": "#22e5ff",
       "island": {
         "x": -8.1,
-        "width": 106,
+        "width": 123.94,
         "depth": 60
       },
       "building": {
-        "x": 69.8,
+        "x": 87.74,
         "width": 22,
         "height": 49,
         "kind": "refuge"
@@ -370,9 +370,9 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 5,
       "name": "North Ridge Hut",
-      "x": 260,
+      "x": 249.995,
       "y": 600,
-      "width": 66.7,
+      "width": 86.71,
       "color": "#ffd43b",
       "building": {
         "x": -50,
@@ -426,9 +426,9 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 1,
       "name": "Rainwatch",
-      "x": 288,
+      "x": 100,
       "y": 652,
-      "width": 80,
+      "width": 120,
       "color": "#ffb53f",
       "building": {
         "x": -40,
@@ -459,12 +459,12 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 3,
       "name": "Thunderhead Lodge",
-      "x": 866,
+      "x": 1064.5,
       "y": 652,
-      "width": 74,
+      "width": 111,
       "color": "#ffd43b",
       "building": {
-        "x": 84,
+        "x": 121,
         "width": 46,
         "height": 58,
         "kind": "motel"
@@ -473,12 +473,12 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 4,
       "name": "Petrichor Gardens",
-      "x": 429,
+      "x": 421.5,
       "y": 652,
-      "width": 78,
+      "width": 117,
       "color": "#ffb53f",
       "building": {
-        "x": 88,
+        "x": 127,
         "width": 22,
         "height": 45,
         "kind": "crystal"
@@ -487,9 +487,9 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 5,
       "name": "Gale Outpost",
-      "x": 769,
+      "x": 738.5,
       "y": 652,
-      "width": 82,
+      "width": 123,
       "color": "#ffd43b",
       "building": {
         "x": -47,
@@ -564,17 +564,17 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 1,
       "name": "Sunward Habitat",
-      "x": 1164,
+      "x": 1152,
       "y": 380,
-      "width": 72,
+      "width": 84,
       "color": "#ffab29",
       "island": {
         "x": -8,
-        "width": 118,
+        "width": 130,
         "depth": 36
       },
       "building": {
-        "x": 82,
+        "x": 94,
         "width": 22,
         "height": 36,
         "kind": "mushroom"
@@ -583,17 +583,17 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 2,
       "name": "Dyson Observatory",
-      "x": 1117,
+      "x": 1109,
       "y": 167,
-      "width": 76,
+      "width": 84,
       "color": "#ff863b",
       "island": {
         "x": -8,
-        "width": 122,
+        "width": 130,
         "depth": 36
       },
       "building": {
-        "x": 86,
+        "x": 94,
         "width": 22,
         "height": 32,
         "kind": "observatory"
@@ -604,11 +604,11 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
       "name": "Daybreak Lodge",
       "x": 92,
       "y": 516,
-      "width": 70,
+      "width": 84,
       "color": "#ffd43b",
       "island": {
         "x": -50,
-        "width": 126,
+        "width": 140,
         "depth": 36
       },
       "building": {
@@ -621,17 +621,17 @@ export const LEVEL_CONFIG: LevelConfig[] = [{
     {
       "id": 4,
       "name": "Solar Gardens",
-      "x": 1095,
+      "x": 1085,
       "y": 593,
-      "width": 74,
+      "width": 84,
       "color": "#ffab29",
       "island": {
         "x": -8,
-        "width": 120,
+        "width": 130,
         "depth": 36
       },
       "building": {
-        "x": 84,
+        "x": 94,
         "width": 22,
         "height": 31,
         "kind": "crystal"

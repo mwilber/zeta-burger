@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -90 92 160" overflow="visible">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -90 133 160" overflow="visible">
   <title>Gale Outpost landing pad</title>
-  <rect width="82" height="10" rx="2" fill="#100c32"/>
-  <path d="M0 1.5H82" stroke="#bcfcff" stroke-width="3"/>
-  <path d="M5 6.5H77" stroke="#ab89ff" stroke-width="3" stroke-dasharray="8 2 1 2"/>
-  <path d="M0 6V-7M82 6V-7" stroke="#100c32" stroke-width="5"/>
+  <rect width="123" height="10" rx="2" fill="#100c32"/>
+  <path d="M0 1.5H123" stroke="#bcfcff" stroke-width="3"/>
+  <path d="M5 6.5H118" stroke="#ab89ff" stroke-width="3" stroke-dasharray="8 2 1 2"/>
+  <path d="M0 6V-7M123 6V-7" stroke="#100c32" stroke-width="5"/>
   <g fill="#bcfcff" stroke="#100c32" stroke-width="1.5">
-    <path transform="translate(0 -7)" d="M3-6L-5 1H-1L-3 6L5-1H1Z"/><path transform="translate(82 -7)" d="M3-6L-5 1H-1L-3 6L5-1H1Z"/>
+    <path transform="translate(0 -7)" d="M3-6L-5 1H-1L-3 6L5-1H1Z"/><path transform="translate(123 -7)" d="M3-6L-5 1H-1L-3 6L5-1H1Z"/>
   </g>
-  <g data-plate="" transform="translate(41 0)" font-family="monospace" font-weight="bold" text-anchor="middle">
+  <g data-plate="" transform="translate(61.5 0)" font-family="monospace" font-weight="bold" text-anchor="middle">
     <path d="M-12 11H20L13 39H-20Z" fill="#100c32" stroke="#bcfcff" stroke-width="2"/>
     <text y="33" font-size="22" fill="#bcfcff">5</text>
   </g>

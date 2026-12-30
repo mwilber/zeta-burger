@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -90 88 160" overflow="visible">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -90 127 160" overflow="visible">
   <title>Petrichor Gardens landing pad</title>
-  <rect width="78" height="10" rx="2" fill="#100c32"/>
-  <path d="M0 1.5H78" stroke="#bcfcff" stroke-width="3"/>
-  <path d="M5 6.5H73" stroke="#ab89ff" stroke-width="3" stroke-dasharray="8 2 1 2"/>
-  <path d="M0 6V-7M78 6V-7" stroke="#100c32" stroke-width="5"/>
+  <rect width="117" height="10" rx="2" fill="#100c32"/>
+  <path d="M0 1.5H117" stroke="#bcfcff" stroke-width="3"/>
+  <path d="M5 6.5H112" stroke="#ab89ff" stroke-width="3" stroke-dasharray="8 2 1 2"/>
+  <path d="M0 6V-7M117 6V-7" stroke="#100c32" stroke-width="5"/>
   <g fill="#bcfcff" stroke="#100c32" stroke-width="1.5">
-    <path transform="translate(0 -7)" d="M3-6L-5 1H-1L-3 6L5-1H1Z"/><path transform="translate(78 -7)" d="M3-6L-5 1H-1L-3 6L5-1H1Z"/>
+    <path transform="translate(0 -7)" d="M3-6L-5 1H-1L-3 6L5-1H1Z"/><path transform="translate(117 -7)" d="M3-6L-5 1H-1L-3 6L5-1H1Z"/>
   </g>
-  <g data-plate="" transform="translate(39 0)" font-family="monospace" font-weight="bold" text-anchor="middle">
+  <g data-plate="" transform="translate(58.5 0)" font-family="monospace" font-weight="bold" text-anchor="middle">
     <path d="M-12 11H20L13 39H-20Z" fill="#100c32" stroke="#bcfcff" stroke-width="2"/>
     <text y="33" font-size="22" fill="#bcfcff">4</text>
   </g>

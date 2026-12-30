@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -90 76.7 160" overflow="visible">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -90 96.71 160" overflow="visible">
   <title>North Ridge Hut landing pad</title>
-  <rect width="66.7" height="10" rx="2" fill="#100c32"/>
-  <path d="M0 1.5H66.7" stroke="#f4ffff" stroke-width="3"/>
-  <path d="M5 6.5H61.7" stroke="#46bbff" stroke-width="3" stroke-dasharray="5 3"/>
-  <path d="M0 6V-7M66.7 6V-7" stroke="#100c32" stroke-width="5"/>
+  <rect width="86.71" height="10" rx="2" fill="#100c32"/>
+  <path d="M0 1.5H86.71" stroke="#f4ffff" stroke-width="3"/>
+  <path d="M5 6.5H81.71" stroke="#46bbff" stroke-width="3" stroke-dasharray="5 3"/>
+  <path d="M0 6V-7M86.71 6V-7" stroke="#100c32" stroke-width="5"/>
   <g fill="#f4ffff" stroke="#100c32" stroke-width="1.5">
-    <path transform="translate(0 -7)" d="M-4 2L0-5L4 2Z"/><path transform="translate(66.7 -7)" d="M-4 2L0-5L4 2Z"/>
+    <path transform="translate(0 -7)" d="M-4 2L0-5L4 2Z"/><path transform="translate(86.71 -7)" d="M-4 2L0-5L4 2Z"/>
   </g>
-  <g data-plate="" transform="translate(33.35 0)" font-family="monospace" font-weight="bold" text-anchor="middle">
+  <g data-plate="" transform="translate(43.355 0)" font-family="monospace" font-weight="bold" text-anchor="middle">
     <path d="M-18 12H18L14 34L0 41L-14 34Z" fill="#100c32" stroke="#f4ffff" stroke-width="2"/>
     <text y="33" font-size="22" fill="#f4ffff">5</text>
   </g>

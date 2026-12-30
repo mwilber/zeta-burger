@@ -88,3 +88,16 @@ test('Blizzard sky decks align with the near peaks and Obsession retains its wid
   const obsession = LEVELS.find(level => level.number === 3);
   assert.deepEqual(obsession.pads.map(p => p.width), [95.68, 77.74, 83.72, 71.76]);
 });
+
+test('Blizzard, Srormfront and Freeman have the wider decks and clear building gaps', () => {
+  const level = number => LEVELS.find(l => l.number === number);
+  assert.deepEqual(level(12).pads.map(p => p.width), [98.67, 83.72, 89.7, 77.74, 86.71]);
+  const ground = level(11).pads.filter(p => !p.island.length).sort((a,b) => a.x - b.x);
+  assert.deepEqual(ground.map(p => [p.id, p.x + p.width / 2, p.width]),
+    [[1, 160, 120], [4, 480, 117], [5, 800, 123], [3, 1120, 111]]);
+  assert.ok(level(9).pads.every(p => p.width === 84));
+  for (const number of [9, 11, 12]) for (const pad of level(number).pads) {
+    const b = pad.building;
+    assert.ok(b.x + b.width <= pad.x - 10 || b.x >= pad.x + pad.width + 10, pad.name);
+  }
+});

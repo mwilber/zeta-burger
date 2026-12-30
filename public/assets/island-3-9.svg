@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 126 83">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 83">
   <title>Daybreak Lodge foundation</title>
-  <path d="M0 0H126L108 33 78.12 73 37.8 54 15 29Z" fill="#391e35" stroke="#ffac38"/>
-  <path d="M0 0H126L108 33L78.12 73L69.3 27L37.8 54L15 29Z" fill="#9c4d29"/>
-  <g fill="none" stroke="#ffac38" stroke-linejoin="round"><path d="M12 5L37.8 50L59.22 6L78.12 68L100.8 6L106 32M8 15H116M22 32H106" stroke-width="3"/>
-      <path d="M37.8 48L78.12 66L103 30" stroke="#fff49a" stroke-width="4"/></g>
-  <path d="M2 2H124" stroke="#ffac38" stroke-width="4"/>
+  <path d="M0 0H140L122 33 86.8 73 42 54 15 29Z" fill="#391e35" stroke="#ffac38"/>
+  <path d="M0 0H140L122 33L86.8 73L77 27L42 54L15 29Z" fill="#9c4d29"/>
+  <g fill="none" stroke="#ffac38" stroke-linejoin="round"><path d="M12 5L42 50L65.8 6L86.8 68L112 6L120 32M8 15H130M22 32H120" stroke-width="3"/>
+      <path d="M42 48L86.8 66L117 30" stroke="#fff49a" stroke-width="4"/></g>
+  <path d="M2 2H138" stroke="#ffac38" stroke-width="4"/>
 </svg>

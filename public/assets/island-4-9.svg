@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 83">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 83">
   <title>Solar Gardens foundation</title>
-  <path d="M0 0H120L102 33 74.4 73 36 54 15 29Z" fill="#391e35" stroke="#ffac38"/>
-  <path d="M0 0H120L102 33L74.4 73L66 27L36 54L15 29Z" fill="#9c4d29"/>
-  <g fill="none" stroke="#ffac38" stroke-linejoin="round"><path d="M12 5L36 50L56.4 6L74.4 68L96 6L100 32M8 15H110M22 32H100" stroke-width="3"/>
-      <path d="M36 48L74.4 66L97 30" stroke="#fff49a" stroke-width="4"/></g>
-  <path d="M2 2H118" stroke="#ffac38" stroke-width="4"/>
+  <path d="M0 0H130L112 33 80.6 73 39 54 15 29Z" fill="#391e35" stroke="#ffac38"/>
+  <path d="M0 0H130L112 33L80.6 73L71.5 27L39 54L15 29Z" fill="#9c4d29"/>
+  <g fill="none" stroke="#ffac38" stroke-linejoin="round"><path d="M12 5L39 50L61.1 6L80.6 68L104 6L110 32M8 15H120M22 32H110" stroke-width="3"/>
+      <path d="M39 48L80.6 66L107 30" stroke="#fff49a" stroke-width="4"/></g>
+  <path d="M2 2H128" stroke="#ffac38" stroke-width="4"/>
 </svg>
