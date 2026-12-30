@@ -7,6 +7,7 @@ import { Sound } from './audio.js';
 import { LevelEditor } from './level-editor.js';
 import { TouchControls } from './touch-controls.js';
 import { GamepadControls } from './gamepad-controls.js';
+import { ScreenWakeLock } from './screen-wake-lock.js';
 const get = <T extends Element = HTMLElement>(id: string) => document.querySelector<T>(`#${id}`)!;
 const stage = get<SVGSVGElement>('game');
 const game = new Game();
@@ -16,6 +17,7 @@ const overlay = get<HTMLDivElement>('overlay');
 const dialog = get<HTMLDialogElement>('help-dialog');
 const keys = new Set<string>();
 const joystick = new GamepadControls();
+const screenWakeLock = new ScreenWakeLock();
 const mobileTouch = window.matchMedia('(pointer: coarse)');
 const app = document.querySelector<HTMLElement>('.app')!;
 const touchSurface = get('touch-controls');
@@ -223,9 +225,12 @@ window.addEventListener('keydown', event => {
 });
 window.addEventListener('keyup', event => keys.delete(event.code));
 window.addEventListener('blur', () => { resetInputs(); if (game.phase === 'playing' || game.phase === 'idle' || game.phase === 'countdown' || game.phase === 'crashed') pause(); });
-document.addEventListener('visibilitychange', () => { if (document.hidden) { resetInputs(); if (game.phase === 'playing' || game.phase === 'idle' || game.phase === 'countdown' || game.phase === 'crashed') pause(); } });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { screenWakeLock.setActive(false); resetInputs(); if (game.phase === 'playing' || game.phase === 'idle' || game.phase === 'countdown' || game.phase === 'crashed') pause(); } });
+window.addEventListener('pagehide', () => screenWakeLock.setActive(false));
 window.addEventListener('resize', resetInputs);
 function updateHud() {
+  screenWakeLock.setActive(!document.hidden && document.hasFocus() && !editor.active && !game.designMode && !starting
+    && (game.phase === 'countdown' || game.phase === 'playing' || game.phase === 'crashed'));
   const atStart = game.phase === 'ready' && !editor.active;
   const next = game.phase === 'gameover' && game.endReason === 'delivered' ? nextLevel(game.level, gameLevels) : undefined;
   const atResults = game.phase === 'gameover' && !editor.active && (!next || advanceFailed);
