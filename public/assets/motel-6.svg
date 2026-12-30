@@ -1,15 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 65 93" overflow="visible">
-  <path d="M3 92V12L61 2V92Z" fill="#7135bd" stroke="#150c3b" stroke-width="2"/>
-  <path d="M2 12L63 2" stroke="#ff549a" stroke-width="4"/>
-  <rect x="2" y="14" width="61" height="17" rx="4" fill="#210e48" stroke="#ff60bc" stroke-width="2"/>
-  <text x="32.5" y="26" font-family="monospace" font-weight="bold" font-size="9" fill="#fff9a2" text-anchor="middle">MOON MOTEL</text>
-  <rect x="9" y="38" width="11" height="12" rx="2" fill="#ffdf66" stroke="#170c3d" stroke-width="2"/>
-  <rect x="27" y="38" width="11" height="12" rx="2" fill="#4dfaff" stroke="#170c3d" stroke-width="2"/>
-  <rect x="45" y="38" width="11" height="12" rx="2" fill="#ffdf66" stroke="#170c3d" stroke-width="2"/>
-  <rect x="9" y="59" width="11" height="12" rx="2" fill="#4dfaff" stroke="#170c3d" stroke-width="2"/>
-  <rect x="27" y="59" width="11" height="12" rx="2" fill="#ffdf66" stroke="#170c3d" stroke-width="2"/>
-  <rect x="45" y="59" width="11" height="12" rx="2" fill="#4dfaff" stroke="#170c3d" stroke-width="2"/>
-  <path d="M3 52H61M3 73H61" stroke="#fa6cce" stroke-width="3"/>
-  <path d="M22 93V77H43V93" fill="#180e3b"/>
-  <path d="M32 80V93M17 77H48" stroke="#5cf9ff" stroke-width="2"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 60">
+  <title>Moon Motel</title>
+  <g stroke="#160f35" stroke-width="2" stroke-linejoin="round">
+    <g fill="#472176" stroke="#b580ff"><path d="M2 23H38L31 37L38 58H2L9 37Z"/><path d="M10 25L20 39L30 25"/></g>
+    <g fill="#472176" stroke="#b580ff"><path d="M2 26L6 8L20 1L34 8L38 26Z"/><path d="M6 9L20 24L34 9M20 2V22"/></g>
+    <g fill="#ff76d6" stroke-width="1.4"><path d="M6 25V11H34V25Z"/><path d="M12 22V14L20 21L28 14V22" stroke-width="3" fill="none"/></g>
+    <rect x="5" y="30" width="30" height="11" rx="4" fill="#160f35"/>
+    <path d="M7 35H33" stroke="#ff76d6" stroke-width="5" stroke-dasharray="4 2"/>
+    <path d="M14 59V46H26V59M1 58H39" fill="#472176" stroke-width="3"/>
+    <path d="M7 48H11M29 48H33" stroke="#ff76d6" stroke-width="4"/>
+  </g>
 </svg>

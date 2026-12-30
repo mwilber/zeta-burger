@@ -1,11 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 204 83" overflow="visible">
-  <defs><linearGradient id="hull" x2="0" y2="1"><stop stop-color="#1b6aa0"/><stop offset="1" stop-color="#011831"/></linearGradient></defs>
-  <polygon points="0,0 204,0 186,33 126.48,73 61.199999999999996,54 15,29" fill="url(#hull)" stroke="#65a9d1" stroke-width="1"/>
-  <path d="M3 3H201M17 26L61.199999999999996 51L126.48 69L183 31" fill="none" stroke="#9390ff" stroke-opacity=".65" stroke-width="2"/>
-  <path d="M61.199999999999996 3V50M126.48 3V68M163.20000000000002 3L155.20000000000002 42" fill="none" stroke="#378fc3" stroke-width="2"/>
-  <rect x="81.60000000000001" y="12" width="36.72" height="14" rx="3" fill="#011126" stroke="#3d99c8"/>
-  <path d="M85.67999999999999 19H114.24000000000001" stroke="#9390ff" stroke-width="3" stroke-dasharray="4 3"/>
-  <circle cx="36.72" cy="14" r="3" fill="#9390ff"/>
-  <circle cx="175.44" cy="14" r="3" fill="#9390ff"/>
-  <text x="91.8" y="42" fill="#75bfe8" font-family="monospace" font-size="7" text-anchor="middle">ZG / 01</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 83">
+  <title>Spore Heights foundation</title>
+  <path d="M0 0H168L150 33 104.16 73 50.4 54 15 29Z" fill="#132555" stroke="#deedff"/>
+  <path d="M0 0H168L150 33L104.16 73L92.4 27L50.4 54L15 29Z" fill="#426ca4"/>
+  <g fill="none" stroke="#deedff" stroke-linejoin="round"><path d="M8 6H159L145 30L104.16 67L50.4 48L20 26Z" stroke-width="5"/>
+      <path d="M19 16H150M53.76 40H122.64" stroke="#4afaff" stroke-width="6" stroke-dasharray="8 4"/></g>
+  <path d="M2 2H166" stroke="#deedff" stroke-width="4"/>
 </svg>

@@ -201,7 +201,7 @@ test('weather continues during design mode and replacement delay without killing
 });
 
 test('a continuous restaurant–delivery–restaurant flight remains navigable through gust reversals', () => {
-  const game = new Game(() => .1, level); game.start('casual'); game.step(START_DELAY, idle);
+  const game = new Game(() => .99, level); game.start('casual'); game.step(START_DELAY, idle);
   // Isolate wind and landing navigation; live lightning contacts are covered above.
   game.lightningSpawnTime = 1e6; game.orders.forEach(order => { order.initialTip = 100; });
   const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
@@ -220,10 +220,10 @@ test('a continuous restaurant–delivery–restaurant flight remains navigable t
     }
     assert.fail(`Navigation timeout: ${JSON.stringify(game.ship)}`);
   }
-  seek(640, 110); seek(428, 110); seek(428, 460); seek(428, 538, 0); fly(game, 1);
+  seek(640, 110); seek(390, 110); seek(390, 272, 0); fly(game, 1);
   assert.equal(game.order.target, 1);
-  seek(428, 110); seek(167, 110); seek(167, 240); seek(167, 318, 1); fly(game, 1);
+  seek(390, 110); seek(515, 110); seek(515, 450); seek(160, 450); seek(160, 630, 1); fly(game, 1);
   assert.equal(game.delivered, 1);
-  seek(167, 110); seek(428, 110); seek(428, 460); seek(428, 538, 0);
+  seek(160, 450); seek(515, 450); seek(515, 110); seek(390, 110); seek(390, 272, 0);
   assert.equal(game.lives, 3); assert.ok(game.fuel > 0);
 });

@@ -1,7 +1,7 @@
 import { LEVEL_CONFIG } from './level-config.js';
 import type { LevelConfig, PadConfig, StructureConfig } from './level-config.js';
 import { createLevel, levelAssetNames } from './levels.js';
-import { WORLD_WIDTH, WORLD_HEIGHT } from './world.js';
+import { WORLD_WIDTH, WORLD_HEIGHT, islandArtHeight } from './world.js';
 
 export interface PlatformAsset { key: string; label: string; level: LevelConfig; pad: PadConfig }
 export const PLATFORM_ASSETS: PlatformAsset[] = LEVEL_CONFIG.flatMap(level => level.pads.map(pad => ({
@@ -37,7 +37,7 @@ export class EditorDraft {
     assets[`pad-${id}`] = source(level, `pad-${pad.id}`);
     assets[`pad-${id}-active`] = source(level, `pad-${pad.id}-active`);
     if (pad.island) assets[`island-${id}`] = source(level, `island-${pad.id}`);
-    assets[`building-${id}`] = source(level, level.assets?.[`building-${pad.id}`] ? `building-${pad.id}` : pad.building.kind);
+    if (pad.building) assets[`building-${id}`] = source(level, level.assets?.[`building-${pad.id}`] ? `building-${pad.id}` : pad.building.kind);
   }
   addPlatform(asset = PLATFORM_ASSETS.find(asset => asset.level.number === 1 && asset.pad.id === 0)!): PadConfig {
     const config = this.config;
@@ -76,10 +76,11 @@ export class EditorDraft {
   movePlatform(id: number, x: number, y: number) {
     if (![x, y].every(Number.isFinite)) throw new Error('Positions must be finite numbers.');
     const pad = this.config.pads.find(pad => pad.id === id)!;
-    const left = Math.min(0, pad.island?.x ?? 0, pad.building.x);
-    const right = Math.max(pad.width, (pad.island?.x ?? 0) + (pad.island?.width ?? 0), pad.building.x + pad.building.width);
+    const left = Math.min(0, pad.island?.x ?? 0, pad.building?.x ?? 0);
+    const right = Math.max(pad.width, (pad.island?.x ?? 0) + (pad.island?.width ?? 0), pad.building ? pad.building.x + pad.building.width : 0);
     pad.x = Math.round(Math.max(-left, Math.min(WORLD_WIDTH - right, x)));
-    pad.y = Math.round(Math.max(pad.building.height + 12, Math.min(WORLD_HEIGHT - (pad.island ? 93 : 70), y)));
+    const belowDeck = pad.island ? Math.max(70, 10 + islandArtHeight(pad.island.depth)) : 70;
+    pad.y = Math.round(Math.max((pad.building?.height ?? 0) + 12, Math.min(WORLD_HEIGHT - belowDeck, y)));
   }
   addBarrier(key: string): StructureConfig {
     if (!this.isNew) throw new Error('Barriers can only be added to new levels.');

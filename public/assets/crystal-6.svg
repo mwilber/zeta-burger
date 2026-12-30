@@ -1,9 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 74" overflow="visible">
-<path d="M5 46 H21 Q23 46 23 48 V72 Q23 74 21 74 H5 Q3 74 3 72 V48 Q3 46 5 46 Z" fill="#0e5b91"/>
-<path d="M0 22 L10 2 L16 23 L10 51 Z" fill="#22e5ff"/>
-<path d="M0 22 L10 2 L16 23 L10 51 Z" fill="none" stroke="#d4f6ff" stroke-width="1"/>
-<path d="M13 26 L24 11 L26 36 L17 52 Z" fill="#22e5ff"/>
-<path d="M13 26 L24 11 L26 36 L17 52 Z" fill="none" stroke="#d4f6ff" stroke-width="1"/>
-<path d="M10 3 L10 48" fill="none" stroke="#d4f6ff" stroke-width="1"/>
-<path d="M17 57 A5 2 0 0 1 7 57 A5 2 0 0 1 17 57" fill="#22e5ff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 60">
+  <title>Crystal Gardens</title>
+  <g stroke="#160f35" stroke-width="2" stroke-linejoin="round">
+    <g fill="#472176" stroke="#b580ff"><path d="M2 23H38L31 37L38 58H2L9 37Z"/><path d="M10 25L20 39L30 25"/></g>
+    <g fill="#472176" stroke="#b580ff"><path d="M2 26L6 8L20 1L34 8L38 26Z"/><path d="M6 9L20 24L34 9M20 2V22"/></g>
+    <g fill="#ff76d6" stroke-width="1.4"><path d="M10 17L20 5L30 17L20 28Z"/><path d="M20 6V27"/></g>
+    <rect x="5" y="30" width="30" height="11" rx="4" fill="#160f35"/>
+    <path d="M7 35H33" stroke="#ff76d6" stroke-width="5" stroke-dasharray="8 3"/>
+    <path d="M14 59V46H26V59M1 58H39" fill="#472176" stroke-width="3"/>
+    <path d="M7 48H11M29 48H33" stroke="#ff76d6" stroke-width="4"/>
+  </g>
 </svg>

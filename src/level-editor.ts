@@ -170,7 +170,7 @@ export class LevelEditor {
     get<HTMLSelectElement>('seekers').value = config.seekerCount ? config.assets?.seeker?.match(/-(\d+)$/)?.[1] ?? '3' : '0';
     get<HTMLInputElement>('current').checked = !!config.current;
     this.selection.replaceChildren(new Option('Choose a platform or barrier', ''));
-    for (const pad of config.pads) this.selection.add(new Option(`Pad ${pad.id} · ${pad.id === config.restaurant ? 'Restaurant' : pad.name}`, `pad:${pad.id}`));
+    for (const pad of config.pads) this.selection.add(new Option(pad.id === config.restaurant ? 'Restaurant' : `Pad ${pad.id} · ${pad.name}`, `pad:${pad.id}`));
     if (this.draft.isNew) for (const structure of config.structures ?? []) this.selection.add(new Option(`Barrier · ${structure.kind} (${structure.id})`, `structure:${structure.id}`));
     this.selection.value = this.selected;
     if (!this.selection.value) this.selected = '';

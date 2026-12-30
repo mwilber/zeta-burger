@@ -120,8 +120,8 @@ test('station motion moves its buildings and collisions together, stays in bound
     game.step(dt, idle);
     for (const pad of game.pads) {
       const base = zeroG.pads.find(p => p.id === pad.id), dx = pad.x - base.x, dy = pad.y - base.y;
-      assert.ok(Math.abs(pad.building.x - base.building.x - dx) < 1e-9);
-      assert.ok(Math.abs(pad.building.y - base.building.y - dy) < 1e-9);
+      if (pad.building) assert.ok(Math.abs(pad.building.x - base.building.x - dx) < 1e-9);
+      if (pad.building) assert.ok(Math.abs(pad.building.y - base.building.y - dy) < 1e-9);
       for (const solid of game.solids.filter(s => s.padId === pad.id)) {
         const old = zeroG.solids.find(s => s.padId === pad.id && s.kind === solid.kind);
         solid.points.forEach((p, j) => {
@@ -170,7 +170,7 @@ test('pickup and delivery wait for the landing clamp, and the clamp indicator an
 test('landing limits use speed relative to a moving pad, and its building remains fatal', () => {
   for (const relativeVy of [PHYSICS.safeVertical - PHYSICS.downThrust * dt, PHYSICS.safeVertical + 1]) {
     const game = playing();
-    // Start at an orbital phase where the pad is moving upward.
+    // Match the rising restaurant before touching down.
     game.ship = game.spawnAtStation(); game.dwell = ZERO_G.clingDelay; fly(game, 2);
     const pad = game.pads.find(p => p.id === 0), velocity = padVelocity(pad, game.time);
     game.ship = { x: pad.x + pad.width / 2, y: pad.y - PHYSICS.footY - .05, vx: velocity.x, vy: velocity.y + relativeVy, gear: true, landed: null };
@@ -184,6 +184,7 @@ test('landing limits use speed relative to a moving pad, and its building remain
 
 test('a complete Zero G restaurant–delivery–restaurant flight works without teleporting or losing a life', () => {
   const game = playing();
+  game.orders[0].target = 2;
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
   function navigate(target, landId = null) {
     if (game.ship.gear !== (landId !== null)) game.toggleGear();
@@ -197,7 +198,7 @@ test('a complete Zero G restaurant–delivery–restaurant flight works without 
         up: s.vy > desiredY + .6, down: s.vy < desiredY - .6
       };
       game.step(dt, controls);
-      assert.equal(game.phase, 'playing', game.events.at(-1)?.message);
+      assert.equal(game.phase, 'playing', `${game.events.at(-1)?.message} ${JSON.stringify(s)}`);
       if (landId !== null && game.clinging) return;
       if (landId === null && Math.abs(dx) < 1.5 && Math.abs(dy) < 1.5
         && Math.abs(s.vx - velocity.x) < 3 && Math.abs(s.vy - velocity.y) < 3) return;
@@ -208,18 +209,58 @@ test('a complete Zero G restaurant–delivery–restaurant flight works without 
     return () => { const pad = game.pads.find(p => p.id === id); return { x: pad.x + pad.width / 2, y: pad.y - height, pad }; };
   }
   navigate(() => ({ x: 640, y: 125 }));
-  navigate(() => ({ x: 428, y: 125 }));
+  navigate(() => ({ x: 1040, y: 125 }));
   navigate(approach(0, 80)); navigate(approach(0, PHYSICS.footY), 0);
   while (!game.order) game.step(dt, idle);
   const target = game.order.target;
   fly(game, .25, { ...idle, up: true });
   const x = game.ship.x; navigate(() => ({ x, y: 125 }));
-  navigate(() => ({ x: game.pads.find(p => p.id === target).x + 52, y: 125 }));
+  navigate(() => ({ x: 675, y: 125 }));
   navigate(approach(target, 80)); navigate(approach(target, PHYSICS.footY), target);
   assert.equal(game.delivered, 1); assert.ok(game.bank > 0);
   fly(game, .25, { ...idle, up: true });
-  const returnX = game.ship.x; navigate(() => ({ x: returnX, y: 125 }));
-  navigate(() => ({ x: 428, y: 125 }));
+  // Clear the approaching upper station before climbing back to the flight lane.
+  navigate(() => ({ x: 715, y: 365 }));
+  navigate(() => ({ x: 715, y: 125 }));
+  navigate(() => ({ x: 1040, y: 125 }));
   navigate(approach(0, 80)); navigate(approach(0, PHYSICS.footY), 0);
   assert.equal(game.lives, 3); assert.ok(game.order); assert.ok(game.fuel > 0);
+});
+
+function driftGame(stations) {
+  const config = structuredClone(LEVEL_CONFIG.find(level => level.id === 'zero-g'));
+  config.pads = stations.map(([x, y, vx, vy], id) => ({
+    id, x, y, width: 100, name: 'Test deck', color: '#fff', motion: { vx, vy }
+  }));
+  return playing(createLevel(config));
+}
+
+test('free drift is linear until a wall or another station reverses the normal velocity', () => {
+  const game = driftGame([[1, 300, -4, 2], [500, 400, 6, 2], [604, 400, -4, 2]]);
+  fly(game, .2);
+  for (const pad of game.pads) {
+    const base = game.level.pads[pad.id];
+    assert.ok(Math.abs(pad.x - base.x - .2 * base.motion.vx) < 1e-8);
+    assert.ok(Math.abs(pad.y - base.y - .2 * base.motion.vy) < 1e-8);
+  }
+  fly(game, .3);
+  assert.deepEqual(game.pads.map(p => p.motion), [{ vx: 4, vy: 2 }, { vx: -4, vy: 2 }, { vx: 6, vy: 2 }]);
+  assert.ok(game.pads[0].x > 0);
+  assert.ok(game.pads[1].x + 100 < game.pads[2].x);
+  game.start();
+  assert.deepEqual(game.pads.map(p => p.motion.vx), [-4, 6, -4]);
+});
+
+test('a second station hitting the clamped hull or gear costs a life, even without deck contact', () => {
+  for (const y of [278, 289]) {
+    const game = driftGame([[300, 300, 2, 0], [375, y, -4, 0]]);
+    game.ship = game.spawnAtStation();
+    game.dwell = ZERO_G.clingDelay;
+    fly(game, .1);
+    assert.equal(game.lives, 3);
+    fly(game, 1);
+    assert.equal(game.phase, 'crashed');
+    assert.equal(game.lives, 2);
+    assert.match(game.events.at(-1).message, /Station impact/);
+  }
 });

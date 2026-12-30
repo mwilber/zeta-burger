@@ -1,17 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 74">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 59">
 <title>Blizzard Glacier Refuge — alpine chalet</title>
 
-<rect x="18.98" y="8.879999999999999" width="3.12" height="18.5" fill="#5291b0"/>
-<rect x="18.2" y="8.14" width="4.68" height="3" rx="1" fill="#f4fbfd"/>
-<path d="M2 23.68H24V74H2Z" fill="#b15a30"/>
-<path d="M2 41.440000000000005H24M2 53.28H24M2 65.12H24" stroke="#663b3b" stroke-width="2"/>
-<path d="M1 31.82L13 4 25 31.82Z" fill="#2a6fa3" stroke="#114b7c" stroke-width="2" stroke-linejoin="round"/>
-<path d="M1 29.82L13 2 25 29.82 21 33.82 13 10 5 33.82Z" fill="#eff9fc"/>
-<path d="M10.92 15.54H15.079999999999998V23.68H10.92Z" fill="#fccf79"/>
-<rect x="5.98" y="37.74" width="3.9" height="11.84" rx="1" fill="#fccb74"/><path d="M7.930000000000001 37.74V49.580000000000005" stroke="#ae6331" stroke-width="1"/><rect x="16.900000000000002" y="37.74" width="3.9" height="11.84" rx="1" fill="#fccb74"/><path d="M18.85 37.74V49.580000000000005" stroke="#ae6331" stroke-width="1"/>
-<rect x="11.18" y="55.5" width="4.94" height="18.5" fill="#1e547e"/>
-<circle cx="15.079999999999998" cy="65.86" r="1" fill="#fccf79"/>
-<path d="M1 72H25" stroke="#e7f5f8" stroke-width="4"/>
+<rect x="16.06" y="7.08" width="2.6399999999999997" height="14.75" fill="#5291b0"/>
+<rect x="15.399999999999999" y="6.49" width="3.96" height="3" rx="1" fill="#f4fbfd"/>
+<path d="M2 18.88H20V59H2Z" fill="#b15a30"/>
+<path d="M2 33.040000000000006H20M2 42.48H20M2 51.92H20" stroke="#663b3b" stroke-width="2"/>
+<path d="M1 25.37L11 4 21 25.37Z" fill="#2a6fa3" stroke="#114b7c" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1 23.37L11 2 21 23.37 17 27.37 11 10 5 27.37Z" fill="#eff9fc"/>
+<path d="M9.24 12.389999999999999H12.76V18.88H9.24Z" fill="#fccf79"/>
+<rect x="5.0600000000000005" y="30.09" width="3.3" height="9.44" rx="1" fill="#fccb74"/><path d="M6.710000000000001 30.09V39.53" stroke="#ae6331" stroke-width="1"/><rect x="14.3" y="30.09" width="3.3" height="9.44" rx="1" fill="#fccb74"/><path d="M15.950000000000001 30.09V39.53" stroke="#ae6331" stroke-width="1"/>
+<rect x="9.459999999999999" y="44.25" width="4.18" height="14.75" fill="#1e547e"/>
+<circle cx="12.76" cy="52.51" r="1" fill="#fccf79"/>
+<path d="M1 57H21" stroke="#e7f5f8" stroke-width="4"/>
 
 
 </svg>

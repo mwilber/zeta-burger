@@ -18,7 +18,7 @@ function playing(selected = level) {
 
 test('four kelp fronds form two staggered openings with artwork matching their collision silhouettes', () => {
   assert.deepEqual(level.structures.map(p => [p.x, p.y, p.width, p.height]), [
-    [446, 0, 38, 346], [446, 494, 38, 266], [850, 0, 38, 130], [850, 258, 38, 502]
+    [403, 0, 38, 346], [489, 494, 38, 266], [807, 0, 38, 130], [893, 258, 38, 502]
   ]);
   for (const plant of level.structures) {
     assert.ok(levelAssetNames(level).includes(plant.kind));

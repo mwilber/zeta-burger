@@ -29,9 +29,9 @@ test('Trick Or Treat reskins Obsession and every level has its required assets',
   assert.equal(nextLevel(LEVELS.find(level => level.id === 'zero-g')), trickOrTreat);
   assert.equal(trickOrTreat.number, 4); assert.equal(trickOrTreat.name, 'Trick Or Treat');
   assert.equal(nextLevel(trickOrTreat), obsession);
-  assert.deepEqual(trickOrTreat.solids, obsession.solids);
+  assert.deepEqual(trickOrTreat.pads.filter(p => !p.island.length).map(p => p.id), [0, 2, 4]);
   assert.deepEqual(trickOrTreat.start, obsession.start);
-  assert.deepEqual(trickOrTreat.destinations, obsession.destinations);
+  assert.deepEqual(obsession.pads.filter(p => !p.island.length).map(p => p.id), [0, 3]);
   for (const setting of ['restaurant', 'seekerCount', 'fallingObstacleLimit']) {
     assert.equal(trickOrTreat[setting], obsession[setting]);
   }

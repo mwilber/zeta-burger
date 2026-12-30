@@ -82,16 +82,15 @@ test('configuration order controls progression regardless of level numbers', () 
   }
 });
 
-test('Luna is level 1 and preserves the six non-fuel stations', () => {
+test('Luna is level 1 and preserves the three mountain stations', () => {
   const level = luna;
   assert.equal(level.number, 1);
   assert.equal(level.name, 'Luna');
-  assert.equal(level.padCount, 6);
+  assert.equal(level.padCount, 3);
   assert.deepEqual(level.pads.map(p => [p.id, p.x, p.y]), [
-    [0, 370, 560], [1, 116, 340], [2, 563, 253],
-    [3, 954, 363], [4, 724, 558], [5, 1120, 633]
+    [0, 190, 403], [1, 627, 575], [2, 989, 413]
   ]);
-  assert.deepEqual(level.destinations, [1, 2, 3, 4, 5]);
+  assert.deepEqual(level.destinations, [1, 2]);
 });
 
 test('editing a pad position moves its building, island, and all collisions together', () => {
@@ -109,15 +108,14 @@ test('editing a pad position moves its building, island, and all collisions toge
 
 test('pad list controls count, destinations, collision geometry, and required graphics', () => {
   const config = copyConfig();
-  config.pads = config.pads.filter(p => [0, 1, 5].includes(p.id));
   config.pads[2].id = 42;
   const level = createLevel(config);
   assert.equal(level.padCount, 3);
-  assert.equal(level.solids.length, 9);
+  assert.equal(level.solids.filter(s => s.padId !== null).length, 9);
   assert.deepEqual(level.destinations, [1, 42]);
   const names = levelAssetNames(level);
   assert.ok(names.includes('pad-42') && names.includes('pad-42-active') && names.includes('island-42'));
-  assert.ok(!names.includes('pad-2') && !names.includes('observatory'));
+  assert.ok(!names.includes('pad-2') && !names.includes('island-2'));
 });
 
 test('asset filenames share the saucer, number level artwork, and all Luna assets exist', () => {
@@ -143,7 +141,8 @@ test('configuration rejects duplicate IDs, missing station roles, and undelivera
 test('starting another level replaces spawn, pad roles, destination schedule, and shift state', () => {
   const config = copyConfig();
   config.number = 2; config.id = 'test-world'; config.name = 'Test world';
-  config.pads = config.pads.filter(p => [0, 1, 5].includes(p.id));
+  config.pads = config.pads.filter(p => p.id !== 0);
+  config.pads[1].id = 5;
   config.restaurant = 5; config.start = { x: 600, y: 100 };
   const next = createLevel(config), game = new Game(() => .5);
   game.start(); game.bank = 100; game.lives = 1;

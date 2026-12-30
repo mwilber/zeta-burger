@@ -1,13 +1,25 @@
+import { terrainSolids } from './terrain.js';
 import { LEVEL_CONFIG } from './level-config.js';
 import type { LevelConfig, PadConfig, StructureConfig } from './level-config.js';
 export const WORLD_WIDTH = 1280;
 export const WORLD_HEIGHT = 760;
 export interface Point { x: number; y: number }
-export interface Pad { id: number; name: string; x: number; y: number; width: number; color: string; motion?: PadConfig['motion']; island: Point[]; building: { x: number; y: number; width: number; height: number; kind: string } }
+export interface Pad { id: number; name: string; x: number; y: number; width: number; color: string; motion?: PadConfig['motion']; island: Point[]; building?: { x: number; y: number; width: number; height: number; kind: string } }
+// Island artboards include ten units of transparent space below the 73-unit base.
+export const islandArtHeight = (depth = 73) => depth * 83 / 73;
 export function createPad(config: PadConfig): Pad {
   const { id, name, x, y, width, color, island, building } = config;
   const ix = x + (island?.x ?? 0), iw = island?.width ?? 0;
-  return { id, name, x, y, width, color, motion: config.motion, island: island ? [{ x: ix, y: y + 10 }, { x: ix + iw, y: y + 10 }, { x: ix + iw - 18, y: y + 43 }, { x: ix + iw * .62, y: y + 83 }, { x: ix + iw * .3, y: y + 64 }, { x: ix + 15, y: y + 39 }] : [], building: { x: x + building.x, y: y - building.height, width: building.width, height: building.height + 10, kind: building.kind } };
+  const depth = island?.depth ?? 73, top = y + 10;
+  const outline = island ? [
+    { x: ix, y: top }, { x: ix + iw, y: top },
+    { x: ix + iw - 18, y: top + 33 * depth / 73 },
+    { x: ix + iw * .62, y: top + depth },
+    { x: ix + iw * .3, y: top + 54 * depth / 73 },
+    { x: ix + 15, y: top + 29 * depth / 73 }
+  ] : [];
+  return { id, name, x, y, width, color, motion: config.motion, island: outline,
+    building: building && { x: x + building.x, y: y - building.height, width: building.width, height: building.height + 10, kind: building.kind } };
 }
 type Current = LevelConfig['current'];
 /** Integrate the same reversing flow for stations, fish, and water particles. */
@@ -22,22 +34,26 @@ export function currentVelocity(current: Current, time: number): number {
 /** Move the whole station, keeping artwork and all collision shapes together. */
 export function padOffset(pad: Pad, time: number, current?: Current): Point {
   const drift = currentOffset(current, time);
-  if (!pad.motion) return { x: drift, y: 0 };
-  const angle = time * Math.PI * 2 / pad.motion.period;
-  return { x: drift + Math.sin(angle) * pad.motion.x, y: (Math.cos(angle) - 1) * pad.motion.y };
+  if (!pad.motion || 'vx' in pad.motion) return { x: drift, y: 0 };
+  const phase = pad.motion.phase ?? 0;
+  const angle = phase + time * Math.PI * 2 / pad.motion.period;
+  return { x: drift + (Math.sin(angle) - Math.sin(phase)) * pad.motion.x, y: (Math.cos(angle) - Math.cos(phase)) * pad.motion.y };
 }
 export function padVelocity(pad: Pad, time: number, current?: Current): Point {
   const drift = currentVelocity(current, time);
   if (!pad.motion) return { x: drift, y: 0 };
-  const rate = Math.PI * 2 / pad.motion.period, angle = time * rate;
+  if ('vx' in pad.motion) return { x: pad.motion.vx, y: pad.motion.vy };
+  const rate = Math.PI * 2 / pad.motion.period, angle = (pad.motion.phase ?? 0) + time * rate;
   return { x: drift + Math.cos(angle) * pad.motion.x * rate, y: -Math.sin(angle) * pad.motion.y * rate };
 }
 export function padAtTime(pad: Pad, time: number, current?: Current): Pad {
   if (!pad.motion && !current) return pad;
-  const offset = padOffset(pad, time, current);
+  return translatePad(pad, padOffset(pad, time, current));
+}
+export function translatePad(pad: Pad, offset: Point): Pad {
   return { ...pad, x: pad.x + offset.x, y: pad.y + offset.y,
     island: pad.island.map(p => ({ x: p.x + offset.x, y: p.y + offset.y })),
-    building: { ...pad.building, x: pad.building.x + offset.x, y: pad.building.y + offset.y } };
+    building: pad.building && { ...pad.building, x: pad.building.x + offset.x, y: pad.building.y + offset.y } };
 }
 // Default-level exports retained for physics and route consumers.
 export const PADS: Pad[] = LEVEL_CONFIG[0].pads.map(createPad);
@@ -45,14 +61,14 @@ export interface Solid { points: Point[]; kind: 'pad' | 'island' | 'building' | 
 export function rectangle(x: number, y: number, w: number, h: number): Point[] {
   return [{ x, y }, { x: x + w, y }, { x: x + w, y: y + h }, { x, y: y + h }];
 }
-export function createSolids(pads: Pad[], structures: StructureConfig[] = []): Solid[] { return [...pads.flatMap(pad => [
+export function createSolids(pads: Pad[], structures: StructureConfig[] = [], terrain?: LevelConfig['terrain']): Solid[] { return [...terrainSolids(terrain), ...pads.flatMap(pad => [
   { points: rectangle(pad.x, pad.y, pad.width, 10), kind: 'pad' as const, padId: pad.id },
   ...(pad.island.length ? [{ points: pad.island, kind: 'island' as const, padId: pad.id }] : []),
-  { points: rectangle(pad.building.x, pad.building.y, pad.building.width, pad.building.height), kind: 'building' as const, padId: pad.id }
+  ...(pad.building ? [{ points: rectangle(pad.building.x, pad.building.y, pad.building.width, pad.building.height), kind: 'building' as const, padId: pad.id }] : [])
 ]), ...structures.map(structure => ({ points: structure.outline
   ? structure.outline.map(p => ({ x: structure.x + p.x, y: structure.y + p.y }))
   : rectangle(structure.x, structure.y, structure.width, structure.height), kind: 'structure' as const, padId: null, structureId: structure.id }))]; }
-export const SOLIDS = createSolids(PADS, LEVEL_CONFIG[0].structures);
+export const SOLIDS = createSolids(PADS, LEVEL_CONFIG[0].structures, LEVEL_CONFIG[0].terrain);
 /** Continuous SAT: earliest contact in [0, 1] for two moving convex polygons. */
 export function sweepContact(a: Point[], b: Point[], deltaA: Point, deltaB: Point = { x: 0, y: 0 }): number | null {
   let entry = 0, exit = 1;

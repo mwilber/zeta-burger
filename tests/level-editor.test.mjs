@@ -81,7 +81,7 @@ test('mixed platform themes use separate building slots and export all assets wi
   draft.config.gravity = 35; draft.config.thrustScale = .3;
   const level = exported(draft);
   assertAssetsExist(level);
-  assert.deepEqual(level.pads.map(pad => level.assets[padBuildingAssetName(pad, level)]), ['restaurant-1', 'restaurant-4', 'restaurant-7']);
+  assert.deepEqual(level.pads.map(pad => pad.building && level.assets[padBuildingAssetName(pad, level)]), ['restaurant-1', 'restaurant-4', undefined]);
   assert.equal(levelAssetPath('background', level), './assets/background-8.svg');
   assert.equal(level.gravity, 35); assert.equal(level.thrustScale, .3);
   assert.deepEqual(level.structures.map(structure => [structure.x, structure.y]), [[400, 400]]);

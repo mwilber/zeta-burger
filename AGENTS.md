@@ -31,26 +31,31 @@ Obsession introduces `seekers`: slow, animated cloud hazards that pass through
 scenery and each other. They wander randomly while the ship is landed and pursue
 it in flight. Landed ships are immune to seekers. Keep the generic name in code.
 
-Trick Or Treat is a Halloween reskin of Obsession: identical layout and seeker
+Delivery decks show only the pad number. The restaurant shows a burger icon.
+Luna and Meteor Shower use continuous solid mountain ranges. Obsession and
+Trick Or Treat ground two and three pads respectively. They share seeker
 behavior, with white-sheet ghosts and decorated buildings in level-4 SVG assets.
+Terrain profiles for levels 1–4, 9, 11 and 12 live in `src/terrain.ts`. After
+building, run `node scripts/generate-terrain.mjs` to update the matching SVGs.
 
 
 Gravity is configured per level (`gravity`, world units/second²). Zero G (5)
-uses 0; existing levels use 100. Its pads have optional orbital `motion` and
-move as whole stations, including art and collisions. In zero gravity, hold
+uses 0; existing levels use 100. Its stations drift with `motion: { vx, vy }` and
+bounce off world edges and one another. Other stations can hit a docked
+ship. Pads 1 and 2 span the full foundation width and have no buildings. In zero gravity, hold
 Down on a pad for 250 ms to clamp; releasing early floats away.
 A clamped ship rides the station until upward thrust or gear retraction.
 Zero G alone uses `thrustScale: .3` (70% less acceleration on every thruster).
 
 Event Horizon (6) uses a central `blackHole` gravity well with inverse-square
-pull capped near its fatal event horizon. Its six stationary pads sit on the
-periphery. It has no downward gravity and uses full thrust. Landing immediately
+pull capped near its fatal event horizon. Five full-width decks orbit on a shared ellipse every
+120 seconds. It has no downward gravity and uses full thrust. Landing immediately
 blocks the pull without holding Down or using fuel; upward thrust or gear
 retraction restores it. Pickup/delivery take 250 ms. Keep black-hole artwork
 aligned with its configured radius.
 
 Abyss (7) is underwater with gravity 35 and a reversing horizontal `current`.
-The current moves whole stations, including art and collisions; water drag
+Each deck spans its entire reef. The current moves whole stations, including art and collisions; water drag
 carries airborne ships even without fuel. Docked ships ride pads for free,
 with normal pickup/delivery timing. Its fish use the generic seeker behavior:
 pursue in flight, wander while landed, and never harm a landed ship.
@@ -69,8 +74,8 @@ falling obstacles.
 
 Freeman (9), named for Freeman Dyson, takes place inside a Dyson sphere. Its
 central `star` shares Event Horizon’s inverse-square gravity and immediate free
-docking, with half the strength and acceleration cap. Six stationary pads use
-the same peripheral layout. Gravity is 0 with full thrust, no seekers, and no
+docking, with half the strength and acceleration cap. Five stationary pads sit
+in the concave side walls, leaving the top and bottom open. Gravity is 0 with full thrust, no seekers, and no
 falling obstacles. The star’s visible surface matches its fatal radius; its
 corona is decorative. Level-9 SVG assets show the sphere’s interior collectors.
 
@@ -87,7 +92,7 @@ outdoor sky and recessed rocky cavern backdrop. Boulder geometry lives in
 the matching SVG artwork.
 
 Srormfront (11) is a thunderstorm with gravity 100, full thrust, and stationary
-stations. Its `storm` config drives abrupt horizontal wind gusts using the same
+stations. Pads 1, 3, 4 and 5 sit on the plains below two sky pads. Its `storm` config drives abrupt horizontal wind gusts using the same
 drag model as Abyss, including with empty fuel; docked ships resist the wind.
 Lightning always targets a landing pad and locks its jagged path at warning
 start. Electrical arcs zap outward from that pad for 3.5 seconds, at 1, 2, 4,
@@ -98,8 +103,8 @@ collisions along each bolt segment. Dense, harmless blue rain renders in front o
 uses gameplay time, freezes on pause/countdown/end, and resets on restart.
 Storm tuning and shared bolt geometry live in `src/storm.ts`; artwork uses -11.
 
-Blizzard (12) is alpine with gravity 100, full thrust, and Stormfront's stationary
-station layout and gusts. Its `storm` disables lightning and uses white sleet
+Blizzard (12) is alpine with gravity 100, full thrust, and Stormfront’s gusts.
+Pads 0, 2 and 5 sit on snowy hills. Pads 1 and 4 align with the nearer peaks. Its `storm` disables lightning and uses white sleet
 (short, harmless foreground streaks). Six falling snowflake hazards reuse the
 meteor collision and lifecycle rules, including vulnerability while docked.
 `fallingObstacleConfig` sets radius 24 (ship width) and speed 45–70 units/s;
