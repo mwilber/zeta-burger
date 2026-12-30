@@ -880,3 +880,113 @@ body:not(.touch-playing) .arcade { border-color:#322d49; border-radius:5px; box-
 @media(max-height:600px) and (orientation:landscape) {
   .splash-viewport { width:min(100%,calc((100dvh - 75px) * 1280 / 760)); margin:auto; }
 }
+
+/* The cabinet fits the viewport; its screen fits the space between its panels. */
+body:not(.touch-playing) .app {
+  display:grid;
+  grid-template-areas:"marquee" "screen" "manual";
+  grid-template-rows:auto minmax(0, 1fr) auto;
+  gap:12px;
+  width:calc(100% - 24px);
+  max-width:1920px;
+  height:calc(100dvh - 24px);
+  margin:12px auto;
+  padding:14px 20px;
+}
+body:not(.touch-playing) .header { grid-area:marquee; min-width:0; }
+body:not(.touch-playing) main {
+  grid-area:screen;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  min-width:0;
+  min-height:0;
+  margin:0;
+  container-type:size;
+}
+body:not(.touch-playing) .cabinet-deck { grid-area:manual; min-width:0; margin:0; }
+body:not(.touch-playing) .splash-viewport,body:not(.touch-playing) .arcade {
+  width:min(100%, calc((100cqh - 28px) * 1280 / 760));
+  flex-shrink:0;
+  margin:0 auto;
+}
+body:not(.touch-playing) #gameplay { width:100%; min-width:0; }
+body:not(.touch-playing) .level-heading { margin:0 4px 10px; line-height:12px; }
+body:not(.touch-playing) .result-screen { flex:0 1 auto; min-height:0; max-height:100%; overflow:auto; }
+/* Editing has more tools than the flight surface; scroll those inside the bezel. */
+body.editor-active main { container-type:normal; justify-content:flex-start; overflow:auto; }
+body.editor-active .arcade { width:100%; }
+.touch-playing main > #gameplay { display:block; width:100%; }
+.touch-playing .level-heading { display:none; }
+@media(max-width:850px), (max-height:700px) {
+  body:not(.touch-playing) .app { gap:10px; padding:10px 14px; }
+  body:not(.touch-playing) .header { min-height:80px; padding:12px 18px; }
+  body:not(.touch-playing) .brand { font-size:28px; }
+  body:not(.touch-playing) .brand img { width:38px; height:38px; }
+  body:not(.touch-playing) .brand small { font-size:6px; letter-spacing:1px; }
+}
+@media(max-width:600px) {
+  body:not(.touch-playing) .app { width:calc(100% - 16px); height:calc(100dvh - 16px); margin:8px auto; gap:8px; padding:8px; }
+  body:not(.touch-playing) .header { padding:12px 10px; }
+  body:not(.touch-playing) .brand { font-size:23px; }
+  body:not(.touch-playing) .brand img { width:30px; height:30px; }
+  body:not(.touch-playing) .brand small { font-size:5px; letter-spacing:.6px; }
+}
+@media(max-height:600px) and (orientation:landscape) {
+  body:not(.touch-playing) .app { grid-template-rows:auto minmax(0, 1fr); gap:6px; padding:6px 10px; }
+  body:not(.touch-playing) .header { min-height:0; padding:6px 12px; }
+  body:not(.touch-playing) .brand { font-size:20px; }
+  body:not(.touch-playing) .brand small { display:none; }
+}
+/* Wide cabinets put their illuminated marquee and instruction deck beside the screen. */
+@media(min-width:1200px) and (min-aspect-ratio:3/2) and (min-height:500px) {
+  body:not(.touch-playing) .app {
+    grid-template-areas:"marquee screen manual";
+    grid-template-columns:clamp(170px, 14vw, 220px) minmax(0, 1fr) clamp(200px, 17vw, 260px);
+    grid-template-rows:minmax(0, 1fr);
+    gap:14px;
+  }
+  body:not(.touch-playing) .header { display:flex; flex-direction:column; justify-content:space-between; align-items:stretch; min-height:0; padding:28px 16px; gap:24px; }
+  body:not(.touch-playing) .brand { flex-direction:column; text-align:center; font-size:32px; letter-spacing:-1.5px; gap:18px; }
+  body:not(.touch-playing) .brand img { display:block; width:72px; height:72px; }
+  body:not(.touch-playing) .brand-accent { display:block; }
+  body:not(.touch-playing) .brand small { display:block; margin-top:14px; font-size:7px; line-height:1.7; letter-spacing:1px; }
+  body:not(.touch-playing) .header-right { display:flex; flex-direction:column; align-items:stretch; gap:24px; }
+  body:not(.touch-playing) .header-controls { justify-content:center; flex-wrap:wrap; gap:10px; }
+  body:not(.touch-playing) .sector { display:block; flex-basis:100%; margin:0 0 10px; font-size:8px; text-align:center; letter-spacing:.5px; }
+  body:not(.touch-playing) .header-controls > .live-dot { display:none; }
+  body:not(.touch-playing) .dev-controls { flex-direction:column; align-items:stretch; gap:14px; }
+  body:not(.touch-playing) .shift-options { flex-direction:column; align-items:stretch; gap:12px; }
+  body:not(.touch-playing) .dev-controls label { flex-direction:column; align-items:stretch; gap:6px; }
+  body:not(.touch-playing) .dev-controls select { width:100%; }
+  body:not(.touch-playing) .design-button { min-height:34px; }
+  body:not(.touch-playing) .header::after { inset:18px 0 18px auto; width:2px; height:auto; background:linear-gradient(transparent, #ff8ad8, #7de6f5, transparent); }
+  body:not(.touch-playing) .cabinet-deck { display:flex; height:auto; padding:110px 20px 110px; align-items:center; }
+  .cabinet-deck-badge { display:block; top:24px; left:50%; transform:translateX(-50%) rotate(-6deg); }
+  .cabinet-deck-badge img { width:60px; height:60px; }
+  .cabinet-deck-flight { display:block; top:auto; bottom:24px; right:50%; width:120px; transform:translateX(50%); }
+  .deck-manual-heading { flex-direction:column; gap:12px; margin-bottom:22px; font-size:10px; }
+  .deck-manual-heading > span > span { display:none; }
+  .cabinet-deck .control-guide { grid-template-columns:1fr; gap:18px; }
+  .cabinet-deck .control-guide > span { flex-wrap:wrap; gap:7px; }
+  .cabinet-deck kbd { font-size:11px; padding:4px 6px; }
+  .cabinet-deck .control-guide b { font-size:11px; line-height:1.5; }
+  .deck-controller-guide,.cabinet-deck .touch-guide { margin-top:22px; font-size:10px; line-height:1.7; }
+  .cabinet-deck .joystick-status { white-space:normal; font-size:9px; margin-top:16px; }
+}
+@media(min-width:1200px) and (min-aspect-ratio:3/2) and (min-height:500px) and (max-height:740px) {
+  body:not(.touch-playing) .header { padding:18px 14px; gap:14px; }
+  body:not(.touch-playing) .brand { font-size:28px; gap:10px; }
+  body:not(.touch-playing) .brand img { width:44px; height:44px; }
+  body:not(.touch-playing) .brand small { margin-top:8px; }
+  body:not(.touch-playing) .header-right { gap:14px; }
+  body:not(.touch-playing) .cabinet-deck { padding:20px 16px 80px; }
+  .cabinet-deck-badge { display:none; }
+  .cabinet-deck-flight { bottom:14px; width:85px; }
+  .deck-manual-heading { gap:8px; margin-bottom:12px; font-size:9px; }
+  .cabinet-deck .control-guide { gap:10px; }
+  .cabinet-deck kbd { font-size:9px; padding:3px 5px; }
+  .cabinet-deck .control-guide b { font-size:10px; }
+  .deck-controller-guide,.cabinet-deck .touch-guide { margin-top:12px; font-size:9px; line-height:1.5; }
+  .cabinet-deck .joystick-status { margin-top:8px; font-size:8px; }
+}
