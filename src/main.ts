@@ -25,6 +25,11 @@ const world = get('world-wrap');
 new ResizeObserver(([entry]) => {
   world.style.setProperty('--flight-ui-scale', String(entry.contentRect.width / 1280));
 }).observe(world);
+// Keep the splash composition in the same logical rectangle as the game canvas.
+const splashViewport = get('splash-viewport');
+new ResizeObserver(([entry]) => {
+  if (entry.contentRect.width > 0) splashViewport.style.setProperty('--splash-scale', String(entry.contentRect.width / 1280));
+}).observe(splashViewport);
 mobileTouch.addEventListener('change', () => { resetInputs(); updateHud(); });
 const skillSelect = get<HTMLSelectElement>('skill');
 const levelSelect = get<HTMLSelectElement>('level');
@@ -230,6 +235,7 @@ function updateHud() {
   const next = game.phase === 'gameover' && game.endReason === 'delivered' ? nextLevel(game.level, gameLevels) : undefined;
   const atResults = game.phase === 'gameover' && !editor.active && (!next || advanceFailed);
   get('start-screen').hidden = !atStart; get('result-screen').hidden = !atResults;
+  splashViewport.hidden = !atStart;
   get('gameplay').hidden = atStart || atResults;
   document.body.classList.toggle('at-start-screen', atStart);
   document.body.classList.toggle('at-result-screen', atResults);
